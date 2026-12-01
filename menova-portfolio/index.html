@@ -145,6 +145,16 @@ section{padding-block:96px}
 .thumbs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border:1px solid var(--rose-soft)}
 @media (max-width:760px){.case2{grid-template-columns:1fr}.phone{max-width:180px}}
 
+
+.wide-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.wide-gallery figure{margin:0;position:relative;overflow:hidden;border:1px solid var(--rose-soft);background:var(--cream);cursor:zoom-in}
+.wide-gallery img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s}
+.wide-gallery figure:hover img{transform:scale(1.04)}
+.wide-gallery figcaption{position:absolute;inset:auto 0 0;padding:8px 10px;font-size:.76rem;background:linear-gradient(0deg,rgba(74,26,38,.8),transparent);color:#fff}
+.phones{display:flex;justify-content:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.phones .phone{width:180px;cursor:zoom-in}
+@media (max-width:900px){.wide-gallery{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.phones .phone{width:46%;max-width:180px}}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .step{border-top:1px solid var(--rose);padding-top:22px;display:grid;gap:8px;align-content:start}
@@ -252,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg></span>
         <h3>موقع إلكتروني</h3>
         <p>موقع يعرض منتجاتك وخدماتك بتصميم فاخر، متوافق مع الجوال، والطلب يوصلك على واتساب.</p>
-        <div class="price"><small>يبدأ من</small><b>1,000</b><span>ريال</span></div>
+        <div class="price"><small>يبدأ من</small><b>850</b><span>ريال</span></div>
         <a class="wa-link" data-msg="السلام عليكم، أبي عرض سعر لموقع إلكتروني" href="https://wa.me/966565340403" target="_blank" rel="noopener">اطلب عرض سعر ←</a>
       </article>
       <article class="svc">
@@ -260,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
         <h3>متجر زد أو سلة</h3>
         <p>تجهيز متجرك كامل: التصميم والهوية، ورفع المنتجات، وترتيب الأقسام، وتسليمه جاهز للبيع.</p>
-        <div class="price"><small>يبدأ من</small><b>1,500</b><span>ريال</span></div>
+        <div class="price"><small>يبدأ من</small><b>750</b><span>ريال</span></div>
         <a class="wa-link" data-msg="السلام عليكم، أبي عرض سعر لتجهيز متجر زد أو سلة" href="https://wa.me/966565340403" target="_blank" rel="noopener">اطلب عرض سعر ←</a>
       </article>
       <article class="svc">
@@ -276,7 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10 6h4M9 11h6M9 14h6M9 17h3"/></svg></span>
         <h3>منيو تفاعلي</h3>
         <p>منيو رقمي بالصور والأسعار يفتح من الباركود، سهل التعديل، ويعكس هوية مطعمك أو الكافيه.</p>
-        <div class="price quote"><b>حسب الطلب</b></div>
+        <div class="price"><small>يبدأ من</small><b>650</b><span>ريال</span></div>
         <a class="wa-link" data-msg="السلام عليكم، أبي عرض سعر لمنيو تفاعلي" href="https://wa.me/966565340403" target="_blank" rel="noopener">اطلب عرض سعر ←</a>
       </article>
       <article class="svc">
@@ -284,7 +294,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 8.5 12 16l3.5-7.5"/></svg></span>
         <h3>هوية بصرية</h3>
         <p>شعار وألوان وخطوط ودليل استخدام، يعطي علامتك شخصية واضحة في كل مكان تظهر فيه.</p>
-        <div class="price quote"><b>حسب الطلب</b></div>
+        <div class="price"><small>يبدأ من</small><b>500</b><span>ريال</span></div>
         <a class="wa-link" data-msg="السلام عليكم، أبي عرض سعر لهوية بصرية" href="https://wa.me/966565340403" target="_blank" rel="noopener">اطلب عرض سعر ←</a>
       </article>
       <article class="svc">
@@ -344,12 +354,48 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
       <div>
         <div class="laptop"><img src="img/mirsah-hero.jpg" alt="واجهة موقع مرساة للمحاماة"></div>
         <div class="laptop-base"></div>
-        <div class="thumbs">
-          <img src="img/mirsah-services.jpg" alt="قسم الخدمات في موقع مرساة">
-          <img src="img/mirsah-team.jpg" alt="قسم فريق العمل في موقع مرساة">
-        </div>
       </div>
       <div class="phone"><img src="img/mirsah-mobile.jpg" alt="موقع مرساة على الجوال"></div>
+    </div>
+    <div class="wide-gallery zoomable">
+      <figure><img src="img/mirsah-about.jpg" alt="من نحن" loading="lazy"><figcaption>من نحن</figcaption></figure>
+      <figure><img src="img/mirsah-services.jpg" alt="الخدمات" loading="lazy"><figcaption>الخدمات</figcaption></figure>
+      <figure><img src="img/mirsah-fees.jpg" alt="عقد الأتعاب" loading="lazy"><figcaption>عقد الأتعاب</figcaption></figure>
+      <figure><img src="img/mirsah-banner.jpg" alt="رسالة الشركة" loading="lazy"><figcaption>رسالة الشركة</figcaption></figure>
+      <figure><img src="img/mirsah-process.jpg" alt="منهجية العمل" loading="lazy"><figcaption>منهجية العمل</figcaption></figure>
+      <figure><img src="img/mirsah-team.jpg" alt="فريق العمل" loading="lazy"><figcaption>فريق العمل</figcaption></figure>
+      <figure><img src="img/mirsah-insights.jpg" alt="المدونة القانونية" loading="lazy"><figcaption>المدونة القانونية</figcaption></figure>
+      <figure><img src="img/mirsah-contact.jpg" alt="نموذج الحجز" loading="lazy"><figcaption>نموذج الحجز</figcaption></figure>
+    </div>
+    <div class="phones zoomable">
+      <div class="phone"><img src="img/mirsah-mobile.jpg" alt="الواجهة على الجوال" loading="lazy"></div>
+      <div class="phone"><img src="img/mirsah-m-services.jpg" alt="الخدمات على الجوال" loading="lazy"></div>
+      <div class="phone"><img src="img/mirsah-m-team.jpg" alt="الفريق على الجوال" loading="lazy"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="case" style="margin-bottom:28px">
+      <div class="meta">
+        <p class="label">WEBSITE DESIGN · LAW FIRM</p>
+        <h3>دار الميثاق</h3>
+        <p>موقع مكتب محاماة بهوية خضراء ونحاسية: ميزان عدالة متحرك في الواجهة، وستة تخصصات، وخطوات العمل، والشركاء، والأسئلة الشائعة، ونموذج حجز استشارة.</p>
+        <div class="what"><span>تصميم موقع</span><span>حركة تفاعلية</span><span>محتوى عربي</span><span>متوافق مع الجوال</span></div>
+      </div>
+      <div></div>
+    </div>
+    <div class="case2">
+      <div>
+        <div class="laptop"><img src="img/mithaq-hero.jpg" alt="واجهة موقع دار الميثاق للمحاماة"></div>
+        <div class="laptop-base"></div>
+      </div>
+      <div class="phone"><img src="img/mithaq-m-hero.jpg" alt="موقع دار الميثاق على الجوال"></div>
+    </div>
+    <div class="wide-gallery zoomable">
+      <figure><img src="img/mithaq-areas.jpg" alt="مجالات الممارسة" loading="lazy"><figcaption>مجالات الممارسة</figcaption></figure>
+      <figure><img src="img/mithaq-process.jpg" alt="خطوات العمل" loading="lazy"><figcaption>خطوات العمل</figcaption></figure>
+      <figure><img src="img/mithaq-team.jpg" alt="الشركاء" loading="lazy"><figcaption>الشركاء</figcaption></figure>
+      <figure><img src="img/mithaq-faq.jpg" alt="الأسئلة وحجز الاستشارة" loading="lazy"><figcaption>الأسئلة وحجز الاستشارة</figcaption></figure>
     </div>
   </div>
 </section>
@@ -418,7 +464,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
     try{navigator.clipboard.writeText(t).then(function(){btn.textContent='تم النسخ ✓';setTimeout(function(){btn.textContent='نسخ الرقم'},1800)},sel)}catch(e){sel()}
   });
   var lb=document.getElementById('lb'),li=document.getElementById('lbImg');
-  document.querySelectorAll('#gallery figure').forEach(function(f){
+  document.querySelectorAll('#gallery figure, .zoomable figure, .zoomable .phone').forEach(function(f){
     f.addEventListener('click',function(){var i=f.querySelector('img');li.src=i.src;li.alt=i.alt;lb.hidden=false});
   });
   document.getElementById('lbClose').onclick=function(){lb.hidden=true};
