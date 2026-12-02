@@ -1,159 +1,160 @@
 <title>جمره للمشاوي</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a restaurant landing page, warm and confident
-   IDEA a scroll story of one skewer: raw, spiced, on the coals, served (both reference videos)
-   PICTURE full-bleed photographic keyframes that crossfade as you scroll, behind sticky stages
-   COLOUR charcoal black ground, ember copper accent, gold for numbers, cream band for the kofta
-   TYPE Alexandria throughout: clean, casual, right-to-left
-   LAYOUT hero photo full-bleed with the title in its dark right side; phone: title low over photo */
-:root{color-scheme:dark;--bg:#0e0b09;--bg2:#1a120d;--brown:#3a2418;--ink:#f3e6d3;--mute:#bfae98;--copper:#d07a3c;--gold:#d9b26f;--cream:#f3e6d3;--cink:#2a1a11}
+/* VOICE occasion: a grill restaurant landing page, cinematic and warm
+   IDEA one skewer's journey played by your scroll: spices, fire, the plate
+   PICTURE a pinned full-screen canvas scrubbing 200 real video frames
+   COLOUR charcoal black, ember copper, gold numbers, cream text
+   TYPE Alexandria throughout, right-to-left
+   LAYOUT laptop: film full-bleed, headline on the right over a dark fade; phone: film on top, words below */
+:root{color-scheme:dark;--bg:#0b0908;--bg2:#15100c;--ink:#f4e9da;--mute:#b9a892;--copper:#d6793a;--gold:#e0b56e;--line:rgba(224,181,110,.22)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo{font-family:Alexandria,sans-serif;font-weight:800;line-height:1.25;letter-spacing:-.01em;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Alexandria,"Segoe UI",Tahoma,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.2;margin:0;letter-spacing:-.01em}
 p{margin:0}
 a{color:inherit}
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--copper);color:#1a0f08;font-weight:700;text-decoration:none;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.btn{display:inline-flex;align-items:center;background:var(--copper);color:#170c05;font:600 15px Alexandria,sans-serif;text-decoration:none;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
 .btn:hover{background:var(--gold)}
 .btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(244,233,218,.4)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
-header{position:fixed;inset:0 0 auto 0;z-index:20;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;transition:background .3s}
-header.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
-.bar{display:flex;align-items:center;gap:28px}
-.logo{font-size:32px;color:var(--gold);text-decoration:none;display:flex;align-items:baseline;gap:8px}
-.logo small{font:400 13px Alexandria,sans-serif;color:var(--mute)}
-nav{display:flex;gap:24px;margin-inline-start:auto;font-size:15px}
+header{position:fixed;inset:0 0 auto 0;z-index:30;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:16px;transition:background .3s}
+header.solid{background:rgba(11,9,8,.85);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:32px}
+.logo{font-weight:800;font-size:30px;color:var(--gold);text-decoration:none;line-height:1}
+nav{display:flex;gap:26px;margin-inline-start:auto;font-size:15px}
 nav a{text-decoration:none;color:var(--mute)}
 nav a:hover{color:var(--ink)}
-.hero{position:relative;min-height:min(100svh,940px);display:flex;align-items:center;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% 50%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(14,11,9,.92) 0%,rgba(14,11,9,.6) 40%,rgba(14,11,9,0) 70%),linear-gradient(to top,var(--bg),transparent 25%)}
-.hero .wrap{position:relative;z-index:1;width:100%;padding-block:140px 90px}
-.hero h1{font-size:clamp(44px,7vw,92px);max-width:8ch}
-.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:32ch;margin-block:18px 30px}
-.acts{display:flex;gap:12px;flex-wrap:wrap}
-.facts{display:flex;gap:clamp(20px,4vw,56px);margin-top:56px;flex-wrap:wrap}
-.facts b{display:block;font:800 clamp(26px,3vw,36px) Alexandria,sans-serif;color:var(--gold)}
-.facts span{font-size:14px;color:var(--mute)}
-.story{position:relative}
+.film{position:relative;height:520vh}
 .stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
-.stage img,.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
-.stage img:first-child,.duo img:first-child{opacity:1}
-.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.75),rgba(0,0,0,0) 55%)}
-.chapters{position:relative;margin-top:-100svh;z-index:2}
-.ch{min-height:100svh;display:flex;align-items:center}
-.card{max-width:430px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--gold) 25%,transparent);border-radius:18px;padding:30px 32px}
-.num{font:800 56px/1 Alexandria,sans-serif;color:var(--copper)}
-.card h2{font-size:clamp(32px,4vw,46px);margin-block:8px 12px}
-.card p{color:var(--mute)}
-.rail{position:fixed;inset-inline-end:max(2vw,10px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5;opacity:0;transition:opacity .3s}
-.rail.on{opacity:1}
-.rail i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:background .3s,transform .3s}
-.rail i.act{background:var(--copper);transform:scale(1.5)}
-.band{padding-block:clamp(56px,8vw,110px)}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px);align-items:center}
-.duo{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden}
-.kofta{background:var(--cream);color:var(--cink)}
-.kofta .lead{color:#6b5444}
-.kofta .btn.ghost{color:var(--cink);border-color:#a88a72}
-.band h2{font-size:clamp(38px,5.4vw,72px);margin-bottom:16px}
-.lead{font-size:18px;color:var(--mute);max-width:40ch;margin-bottom:26px}
-.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
-.tags span{border:1px solid currentColor;border-radius:999px;padding:4px 14px;font-size:14px;opacity:.8}
-.wrapb{background:var(--brown)}
-.wrapb .split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-.menu h2{margin-bottom:8px}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,56px);margin-top:44px}
-.cats h3{font-size:26px;color:var(--gold);padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent);margin-bottom:6px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding-block:14px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 15%,transparent)}
-.item b{font-size:18px}
-.item em{font-style:normal;font-weight:700;color:var(--copper);white-space:nowrap}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 38%,rgba(0,0,0,0) 62%),linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 30%);pointer-events:none}
+.copy{position:absolute;inset:0;display:flex;align-items:center;z-index:2}
+.copy .wrap{width:100%;position:relative;min-height:340px}
+.ch{position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);max-width:460px;transition:opacity .45s,transform .45s}
+.ch.off{opacity:0;transform:translateY(-44%);pointer-events:none}
+.ch h1{font-size:clamp(46px,6.6vw,92px)}
+.ch h2{font-size:clamp(40px,5vw,68px)}
+.ch p{color:var(--mute);font-size:clamp(16px,1.4vw,19px);margin-block:16px 28px;max-width:34ch}
+.num{display:block;font-weight:800;font-size:22px;color:var(--copper);margin-bottom:6px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.rail{position:absolute;inset-inline-end:max(5vw,16px);bottom:44px;z-index:3;display:flex;gap:22px;font-size:14px;color:var(--mute)}
+.rail span{display:flex;align-items:center;gap:8px;transition:color .3s}
+.rail span::before{content:"";width:22px;height:2px;background:currentColor;opacity:.5;transition:width .3s,opacity .3s}
+.rail span.act{color:var(--gold)}
+.rail span.act::before{width:40px;opacity:1}
+.prog{position:absolute;inset:auto 0 0 0;height:3px;background:rgba(255,255,255,.08);z-index:3}
+.prog i{display:block;height:100%;width:0;background:var(--copper)}
+.load{position:absolute;inset-inline-start:max(5vw,16px);bottom:44px;z-index:3;font-size:13px;color:var(--mute)}
+.hint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:3;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
+.hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 1.6s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
+.band{padding-block:clamp(64px,9vw,120px)}
+.sig{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.sig img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px}
+.band h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:16px}
+.lead{font-size:18px;color:var(--mute);max-width:42ch;margin-bottom:26px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
+.facts b{display:block;font-weight:800;font-size:clamp(24px,2.6vw,32px);color:var(--gold);line-height:1.3}
+.facts span{font-size:14px;color:var(--mute)}
+.menu{background:var(--bg2)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,64px);margin-top:40px}
+.cats h3{font-size:24px;color:var(--gold);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-block:14px;border-bottom:1px dashed rgba(244,233,218,.12)}
+.item b{font-weight:600;font-size:18px}
+.item em{font-style:normal;font-weight:600;color:var(--copper);white-space:nowrap}
 .item small{grid-column:1/-1;color:var(--mute);font-size:14px}
 .note{font-size:13px;color:var(--mute);margin-top:22px}
-.visit{background:var(--bg2)}
-.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
-.branches{display:grid;gap:16px;margin-top:26px}
-.br{border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);border-radius:14px;padding:18px 20px}
-.br b{font-size:19px}
+.visit{position:relative;overflow:hidden}
+.visit::before{content:"";position:absolute;inset:0;background:url(img/fire.jpg) center/cover;opacity:.18}
+.vgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.branches{display:grid;gap:14px;margin-top:24px}
+.br{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(11,9,8,.6)}
+.br b{font-weight:600;font-size:18px}
 .br p{color:var(--mute);font-size:15px}
-form{background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form{background:rgba(11,9,8,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
 form h3{grid-column:1/-1;font-size:28px}
 label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 .full{grid-column:1/-1}
-input,select{font:16px Alexandria,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+input,select{font:16px Alexandria,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid rgba(244,233,218,.2);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
 input:focus,select:focus{outline:2px solid var(--copper);outline-offset:1px}
-.ok{grid-column:1/-1;background:color-mix(in srgb,var(--copper) 18%,transparent);border-radius:10px;padding:12px 16px;color:var(--ink)}
-footer{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid color-mix(in srgb,var(--gold) 18%,transparent)}
-.fgrid{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-start}
+.ok{grid-column:1/-1;background:rgba(214,121,58,.18);border-radius:12px;padding:12px 16px}
+footer{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.fgrid{display:flex;flex-wrap:wrap;gap:24px 64px}
 .fgrid p{color:var(--mute);font-size:15px}
-.copy{margin-top:30px;font-size:13px;color:var(--mute)}
-@media(max-width:900px){nav{display:none}.bar .btn{margin-inline-start:auto}.split,.wrapb .split,.vgrid{grid-template-columns:minmax(0,1fr)}.wrapb .duo{order:-1}.kofta .duo{order:-1}}
-@media(max-width:600px){.hero{align-items:flex-end}.hero img{object-position:30% 50%}.hero::after{background:linear-gradient(to top,rgba(14,11,9,.97) 10%,rgba(14,11,9,.55) 55%,rgba(14,11,9,.1))}.hero .wrap{padding-block:120px 48px}.facts{margin-top:36px}.logo small{display:none}.card{padding:22px}.stage::after{background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,0) 60%)}.ch{align-items:flex-end;padding-bottom:6svh}.rail{display:none}form{grid-template-columns:minmax(0,1fr)}.btn{padding:11px 20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.fgrid b{font-weight:600}
+.copyr{margin-top:28px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){nav{display:none}.bar .btn{margin-inline-start:auto}.sig,.vgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+.shade{background:linear-gradient(to top,#000 38%,rgba(0,0,0,.4) 55%,rgba(0,0,0,0) 70%)}
+.copy{align-items:flex-end;padding-bottom:84px}
+.copy .wrap{min-height:300px}
+.ch{top:auto;bottom:0;transform:none}
+.ch.off{transform:translateY(12px)}
+.rail{inset-inline:max(5vw,16px);justify-content:space-between;gap:8px;bottom:30px;font-size:13px}
+.rail span::before{width:12px}.rail span.act::before{width:20px}
+.hint,.load{display:none}
+.facts{grid-template-columns:minmax(0,1fr)}
+form{grid-template-columns:minmax(0,1fr)}
+.btn{padding:11px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint::after{animation:none}.ch{transition:none}}
 </style>
 
 <div dir="rtl" lang="ar">
 <header id="hdr" class="pad"><div class="wrap bar">
-  <a class="logo" href="#top">جمره <small>مشاوي على الفحم</small></a>
+  <a class="logo" href="#top">جمره</a>
   <nav><a href="#story">قصتنا</a><a href="#menu">المنيو</a><a href="#visit">الفروع</a><a href="#footer">تواصل معنا</a></nav>
   <a class="btn" href="#visit">احجز طاولتك</a>
 </div></header>
 
-<section class="hero pad" id="top">
-  <img src="img/01-hero.jpg" alt="صالة مطعم جمره وشواية الفحم مشتعلة">
-  <div class="wrap">
-    <h1>وُلِدت من الجمر.</h1>
-    <p>مشاوي على الفحم بنكهة ما نتنازل عنها، تنطبخ على لهب مكشوف قدّام عينك.</p>
-    <div class="acts"><a class="btn" href="#menu">استكشف المنيو</a><a class="btn ghost" href="#story">شوف كيف نشويها</a></div>
-    <div class="facts">
-      <div><b>١٠٠٪</b><span>فحم طبيعي</span></div>
-      <div><b>١٢ ساعة</b><span>تتبيل قبل الشوي</span></div>
-      <div><b>يومياً</b><span>لحم طازج</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="story" id="story">
+<section class="film" id="top">
   <div class="stage" id="stage">
-    <img src="img/02-raw.jpg" alt="سيخ لحم نيّ متبّل">
-    <img src="img/03-spice.jpg" alt="البهارات تتطاير حول السيخ">
-    <img src="img/04-fire.jpg" alt="السيخ فوق الجمر واللهب">
-    <img src="img/07-serve.jpg" alt="صحن مشاوي على خبز الصاج">
-  </div>
-  <div class="chapters pad">
-    <div class="ch wrap"><div class="card"><div class="num">١</div><h2>التحضير</h2><p>لحم طازج يتقطّع كل يوم بيد الجزّار، مكعبات متساوية عشان تنضج سوا، وبينها بصل وفلفل أحمر.</p></div></div>
-    <div class="ch wrap"><div class="card"><div class="num">١</div><h2>خلطة البهارات</h2><p>ملح خشن، فلفل أسود، شطّة وأعشاب. خلطتنا الخاصة، ويرتاح فيها اللحم ١٢ ساعة لين يشرب النكهة.</p></div></div>
-    <div class="ch wrap"><div class="card"><div class="num">٢</div><h2>النار</h2><p>فحم طبيعي وجمر هادي وصبر. هنا يصير اللحم ذهبي من برّا وطري من جوّا، ويطلع منه الدخان اللي تعرفه من بعيد.</p></div></div>
-    <div class="ch wrap"><div class="card"><div class="num">٣</div><h2>التقديم</h2><p>على خبز الصاج الحار، مع طماط مشوي وفلفل أخضر وثومية وطحينة وسماق. وصل لطاولتك وهو يطقطق.</p><div class="acts" style="margin-top:20px"><a class="btn" href="#menu">اطلب الآن</a></div></div></div>
+    <canvas id="cv" aria-label="سيخ لحم من التتبيل إلى الجمر إلى الصحن"></canvas>
+    <div class="shade"></div>
+    <div class="copy pad"><div class="wrap">
+      <div class="ch" data-from="0" data-to=".13">
+        <h1>وُلِدت من الجمر.</h1>
+        <p>مشاوي على الفحم بنكهة ما نتنازل عنها. انزل وشوف رحلة السيخ من التتبيلة لين صحنك.</p>
+        <div class="acts"><a class="btn" href="#menu">استكشف المنيو</a><a class="btn ghost" href="#visit">احجز طاولتك</a></div>
+      </div>
+      <div class="ch off" data-from=".13" data-to=".27" id="story">
+        <span class="num">٠١</span><h2>التحضير</h2>
+        <p>لحم غنم طازج يتقطّع كل يوم، يتبّل بالملح الخشن والفلفل الأسود والشطّة، ويرتاح ١٢ ساعة لين يشرب النكهة.</p>
+      </div>
+      <div class="ch off" data-from=".27" data-to=".55">
+        <span class="num">٠٢</span><h2>النار</h2>
+        <p>فحم طبيعي وجمر هادي. الدهن يقطر على الجمر، واللحم يصير ذهبي من برّا وطري من جوّا.</p>
+      </div>
+      <div class="ch off" data-from=".55" data-to="1.01">
+        <span class="num">٠٣</span><h2>التقديم</h2>
+        <p>على خبز الصاج الحار، مع طماط مشوي وفلفل وبقدونس، وثومية وطحينة على الجنب. يوصلك والدخان طالع منه.</p>
+        <div class="acts"><a class="btn" href="#menu">اطلب الآن</a></div>
+      </div>
+    </div></div>
+    <div class="rail" id="rail"><span>التحضير</span><span>النار</span><span>التقديم</span></div>
+    <div class="load" id="load">جاري التحميل ٠٪</div>
+    <div class="hint" id="hint">انزل</div>
+    <div class="prog"><i id="bar"></i></div>
   </div>
 </section>
-<div class="rail" id="rail"><i></i><i></i><i></i><i></i></div>
 
-<section class="band kofta pad">
-  <div class="wrap split">
+<section class="band pad">
+  <div class="wrap sig">
+    <img src="img/serve.jpg" alt="صحن شيش لحم على خبز الصاج مع طماط مشوي وثومية وطحينة" loading="lazy">
     <div>
-      <h2>كفتة جمره، مشوية للكمال.</h2>
-      <p class="lead">لحم غنم مفروم مع بقدونس وبصل وفلفل أحمر، نلفّه على السيخ العريض بيدنا ويروح للهب مباشرة.</p>
-      <div class="tags"><span>لحم غنم بلدي</span><span>بقدونس طازج</span><span>شطّة حلبية</span></div>
-      <a class="btn" href="#menu">ذوق الفرق</a>
-    </div>
-    <div class="duo scrub"><img src="img/05-kofta.jpg" alt="سيخ كفتة نيّ"><img src="img/06-kofta-fire.jpg" alt="سيخ الكفتة وسط اللهب"></div>
-  </div>
-</section>
-
-<section class="band wrapb pad">
-  <div class="wrap split">
-    <div class="duo scrub"><img src="img/08-wrap.jpg" alt="لفّة صاج فيها كفتة"><img src="img/09-wrap-sauce.jpg" alt="الثومية تنسكب على لفّة الكفتة"></div>
-    <div>
-      <h2>لفّة جمره</h2>
-      <p class="lead">كفتة على الفحم، صاج طازج من التنّور، طماط وفلفل مشوي، وثومية بيتية تذوب عليها.</p>
-      <div class="acts"><a class="btn" href="#menu">شوف المزيد</a><a class="btn ghost" href="#visit">اطلبها سفري</a></div>
+      <h2>صحن جمره</h2>
+      <p class="lead">سيخ لحم غنم على الفحم، فوق صاج حار، مع طماط وفلفل مشوي وبقدونس، وثومية وطحينة بيتية.</p>
+      <div class="facts">
+        <div><b>١٠٠٪</b><span>فحم طبيعي</span></div>
+        <div><b>١٢ ساعة</b><span>تتبيل</span></div>
+        <div><b>يومياً</b><span>لحم طازج</span></div>
+      </div>
+      <div class="acts"><a class="btn" href="#menu">شوف المنيو</a><a class="btn ghost" href="#visit">اطلب سفري</a></div>
     </div>
   </div>
 </section>
@@ -163,7 +164,7 @@ footer{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));border-to
     <h2>المنيو</h2>
     <p class="lead">كل الأطباق تنشوي على الفحم عند الطلب.</p>
     <div class="cats" id="cats"></div>
-    <p class="note">الأسعار للتوضيح وتتغيّر حسب الفرع.</p>
+    <p class="note">الأسعار للتوضيح.</p>
   </div>
 </section>
 
@@ -171,11 +172,11 @@ footer{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));border-to
   <div class="wrap vgrid">
     <div>
       <h2>زورونا</h2>
-      <p class="lead">يومياً من ١ الظهر إلى ١ بعد منتصف الليل، والجمعة من بعد الصلاة.</p>
+      <p class="lead">يومياً من ١ الظهر إلى ١ بعد منتصف الليل.</p>
       <div class="branches">
-        <div class="br"><b>فرع الرياض: حي الملقا</b><p>طريق أنس بن مالك · ٠٥٥٥٥٥٠١٢٣</p></div>
-        <div class="br"><b>فرع جدة: حي الشاطئ</b><p>طريق الكورنيش · ٠٥٥٥٥٥٠٤٥٦</p></div>
-        <div class="br"><b>فرع الدمام: حي الشاطئ الغربي</b><p>طريق الخليج · ٠٥٥٥٥٥٠٧٨٩</p></div>
+        <div class="br"><b>الرياض: حي الملقا</b><p>طريق أنس بن مالك · ٠٥٥٥٥٥٠١٢٣</p></div>
+        <div class="br"><b>جدة: حي الشاطئ</b><p>طريق الكورنيش · ٠٥٥٥٥٥٠٤٥٦</p></div>
+        <div class="br"><b>الدمام: الشاطئ الغربي</b><p>طريق الخليج · ٠٥٥٥٥٥٠٧٨٩</p></div>
       </div>
     </div>
     <form id="book">
@@ -198,54 +199,66 @@ footer{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));border-to
     <div><b>تواصل معنا</b><p>٩٢٠٠٥٥٥٥٥ · hello@jamra.sa</p></div>
     <div><b>تابعنا</b><p>@jamra.grill</p></div>
   </div>
-  <p class="copy">© ٢٠٢٦ جمره. جميع الحقوق محفوظة.</p>
+  <p class="copyr">© ٢٠٢٦ جمره. جميع الحقوق محفوظة.</p>
 </div></footer>
 </div>
 
 <script>
 {
 const menu=[
- ["المشاوي",[["شيش لحم","مكعبات لحم غنم متبّلة مع بصل وفلفل","٤٨"],["كفتة جمره","سيخين كفتة غنم بالبقدونس والشطّة","٤٢"],["شيش طاووق","صدر دجاج بتتبيلة الزبادي والليمون","٣٨"],["ريش غنم","٤ ريش مشوية على الجمر","٦٥"],["مشكّل جمره لشخصين","شيش، كفتة، طاووق، ريش مع الصاج والمقبلات","٩٥"]]],
- ["لفّات ومقبلات",[["لفّة جمره","كفتة بالصاج والثومية والخضار المشوية","٢٢"],["لفّة طاووق","طاووق مع ثومية ومخلل","١٩"],["حمّص باللحمة","حمّص بالطحينة ومكعبات لحم مشوي","٢٨"],["متبّل باذنجان","باذنجان مشوي على الفحم مع طحينة","١٨"],["سلطة الشوي","طماط وبصل وبقدونس وسماق","١٤"]]]
+ ["المشاوي",[["شيش لحم","مكعبات لحم غنم متبّلة مع بصل وفلفل","٤٨"],["كفتة جمره","سيخين كفتة غنم بالبقدونس والشطّة","٤٢"],["شيش طاووق","صدر دجاج بتتبيلة الزبادي والليمون","٣٨"],["ريش غنم","٤ ريش على الجمر","٦٥"],["مشكّل جمره لشخصين","شيش وكفتة وطاووق وريش مع الصاج والمقبلات","٩٥"]]],
+ ["لفّات ومقبلات",[["لفّة جمره","كفتة بالصاج والثومية والخضار المشوية","٢٢"],["لفّة طاووق","طاووق مع ثومية ومخلل","١٩"],["حمّص باللحمة","حمّص بالطحينة ومكعبات لحم مشوي","٢٨"],["متبّل باذنجان","باذنجان على الفحم مع طحينة","١٨"],["سلطة الشوي","طماط وبصل وبقدونس وسماق","١٤"]]]
 ];
 document.getElementById('cats').innerHTML=menu.map(([c,items])=>`<div><h3>${c}</h3>${items.map(([n,d,p])=>`<div class="item"><b>${n}</b><em>${p} ر.س</em><small>${d}</small></div>`).join('')}</div>`).join('');
 
-const hdr=document.getElementById('hdr'),story=document.getElementById('story'),rail=document.getElementById('rail');
-const frames=[...document.querySelectorAll('#stage img')],dots=[...rail.children];
-const scrubs=[...document.querySelectorAll('.scrub')];
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=200,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const film=document.querySelector('.film'),hdr=document.getElementById('hdr');
+const chs=[...document.querySelectorAll('.ch')],rail=[...document.getElementById('rail').children];
+const bar=document.getElementById('bar'),load=document.getElementById('load'),hint=document.getElementById('hint');
+const imgs=new Array(N);let loaded=0,cur=-1,want=0;
+const src=i=>`seq/f${String(i).padStart(3,'0')}.jpg`;
+const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+function size(){const r=devicePixelRatio>1?1.5:1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;cur=-1;draw()}
+function nearest(i){for(let d=0;d<N;d++){if(imgs[i-d]&&imgs[i-d].ok)return imgs[i-d];if(imgs[i+d]&&imgs[i+d].ok)return imgs[i+d]}return null}
+function draw(){
+  const i=Math.round(want);if(i===cur)return;
+  const im=nearest(i);if(!im)return;
+  const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;
+  let s,x,y;
+  if(W/H<0.9){s=W/iw*1.55;x=(W-iw*s)/2;y=H*.36-ih*s/2}
+  else{s=Math.max(W/iw,H/ih);x=(W-iw*s)/2;y=(H-ih*s)/2}
+  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(im,x,y,iw*s,ih*s);
+  if(im.ok&&imgs[i]===im)cur=i;
+}
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 function tick(){
-  const vh=innerHeight;
-  hdr.classList.toggle('solid',scrollY>40);
-  const r=story.getBoundingClientRect();
-  const p=cl(-r.top/(r.height-vh),0,1);
-  const f=p*(frames.length-1);
-  frames.forEach((img,i)=>{
-    const o=cl(1-Math.abs(f-i),0,1);
-    img.style.opacity=i===0&&f<=0?1:o;
-    if(!reduce)img.style.transform=`scale(${1.08-0.08*cl(f-i+1,0,2)/2})`;
-  });
-  const act=Math.round(f);
-  dots.forEach((d,i)=>d.classList.toggle('act',i===act));
-  rail.classList.toggle('on',r.top<vh*.3&&r.bottom>vh*.7);
-  scrubs.forEach(s=>{
-    const b=s.getBoundingClientRect();
-    const q=cl((vh*.85-b.top)/(vh*.6),0,1);
-    s.children[1].style.opacity=q;
-  });
+  hdr.classList.toggle('solid',scrollY>innerHeight*4.4);
+  const r=film.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,1);
+  want=p*(N-1);draw();
+  bar.style.width=(p*100)+'%';
+  chs.forEach(c=>c.classList.toggle('off',!(p>=+c.dataset.from&&p<+c.dataset.to)));
+  const a=p<.13?-1:p<.27?0:p<.55?1:2;
+  rail.forEach((s,k)=>s.classList.toggle('act',k===a));
+  hint.style.opacity=p>.02?0:1;
 }
+function get(i,first){
+  const im=new Image();im.decoding='async';
+  im.onload=()=>{im.ok=true;loaded++;load.textContent=loaded<N?`جاري التحميل ${toAr(Math.round(loaded/N*100))}٪`:'';if(Math.abs(i-want)<3||first){cur=-1;draw()}};
+  im.onerror=()=>{loaded++};
+  im.src=src(i);imgs[i]=im;
+}
+get(0,true);
+for(let step=32;step>=1;step=step>>1)for(let i=0;i<N;i+=step)if(!imgs[i])get(i);
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
-addEventListener('resize',tick);
+new ResizeObserver(size).observe(cv);
 tick();
 
 const form=document.getElementById('book'),ok=document.getElementById('ok');
-const d=document.getElementById('b-date');d.value=new Date(Date.now()+864e5).toISOString().slice(0,10);
+document.getElementById('b-date').value=new Date(Date.now()+864e5).toISOString().slice(0,10);
 form.addEventListener('submit',e=>{
   e.preventDefault();
-  const name=document.getElementById('b-name').value.trim();
-  ok.textContent=`شكراً ${name}، استلمنا طلب حجزك في فرع ${document.getElementById('b-branch').value} لـ ${document.getElementById('b-size').value} أشخاص. بنتواصل معك على الجوال للتأكيد.`;
+  ok.textContent=`شكراً ${document.getElementById('b-name').value.trim()}، وصلنا طلب حجزك في فرع ${document.getElementById('b-branch').value} لـ ${document.getElementById('b-size').value} أشخاص. بنتواصل معك على الجوال للتأكيد.`;
   ok.hidden=false;
 });
 }
