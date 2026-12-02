@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jamra Charcoal Grill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a premium charcoal grill, dark and cinematic like the reference site
+   IDEA four full-screen pages that slide up over each other: fire, preparation, the fire, the serve
+   PICTURE each page is a full-bleed video of the same skewer
+   COLOUR charcoal black, warm cream type, brass gold buttons
+   TYPE Playfair Display uppercase headlines + Jost text
+   LAYOUT headline in a quiet corner of each page; fixed header; page counter on the left edge */
+:root{color-scheme:dark;--ink:#f3e9d8;--mute:rgba(243,233,216,.72);--gold:#c9a36a;--gold2:#e2c38f;--bg:#0a0807}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+img{max-width:100%}
+html{scroll-snap-type:y mandatory;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;font-weight:300;overflow-x:clip}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-weight:500;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;margin:0}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+.gut{padding-left:max(5vw,18px,env(safe-area-inset-left,0px));padding-right:max(5vw,18px,env(safe-area-inset-right,0px))}
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:36px;padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.logo{font-family:"Playfair Display",serif;font-weight:600;font-size:28px;letter-spacing:.04em;line-height:1}
+.logo i{display:block;font-family:"Playfair Display",serif;font-style:italic;font-weight:500;font-size:13px;letter-spacing:.02em;color:var(--gold2);margin-top:3px}
+nav{display:flex;gap:28px;margin-left:auto;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav a{color:var(--mute);transition:color .2s}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:500 12px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;border-radius:999px;padding:13px 26px;background:var(--gold);color:#1a120a;transition:background .25s,transform .25s}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--gold)}
+.btn.line:hover{background:var(--gold);color:#1a120a}
+.page{position:sticky;top:0;height:100svh;overflow:hidden;scroll-snap-align:start;background:#000}
+.page video,.page .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;pointer-events:none}
+.p0 .veil{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0) 35%)}
+.p1 .veil{background:linear-gradient(0deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,0) 60%)}
+.p2 .veil{background:linear-gradient(180deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.15) 40%,rgba(0,0,0,0) 60%),linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 45%)}
+.p3 .veil{background:linear-gradient(180deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.1) 42%,rgba(0,0,0,0) 60%),linear-gradient(0deg,rgba(0,0,0,.7),rgba(0,0,0,0) 22%)}
+.dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+.txt{position:absolute;z-index:2;max-width:560px}
+.p0 .txt{left:max(5vw,18px);top:50%;transform:translateY(-42%)}
+.p1 .txt{left:max(5vw,18px);bottom:max(9vh,64px)}
+.p2 .txt,.p3 .txt{left:max(5vw,18px);top:max(17vh,110px)}
+.page h1{font-size:clamp(52px,7.4vw,116px)}
+.page h2{font-size:clamp(46px,6.4vw,100px)}
+.k{display:block;font-family:"Playfair Display",serif;color:var(--gold2)}
+.lede{font-size:clamp(15px,1.25vw,18px);color:var(--mute);max-width:30ch;margin-top:22px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.in .rise{opacity:1;transform:none}
+.rise{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rise.d1{transition-delay:.12s}.rise.d2{transition-delay:.24s}.rise.d3{transition-delay:.36s}
+.dots{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;gap:9px;z-index:3}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(243,233,216,.35)}
+.dots i:first-child{background:var(--ink)}
+.next{position:absolute;right:max(5vw,18px);top:50%;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(243,233,216,.35);z-index:3;font-size:18px;transition:box-shadow .2s}
+.next:hover{box-shadow:inset 0 0 0 1px var(--gold)}
+.rail{position:fixed;left:max(1.6vw,8px);top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:14px}
+.rail a{width:22px;display:grid;place-items:center;font:500 11px Jost,sans-serif;color:rgba(243,233,216,.4);letter-spacing:.08em;transition:color .3s}
+.rail a::after{content:"";display:block;width:1px;height:0;background:var(--gold);margin-top:6px;transition:height .4s}
+.rail a.act{color:var(--gold2)}
+.rail a.act::after{height:34px}
+.foot{position:absolute;inset:auto 0 0 0;z-index:3;display:flex;align-items:center;gap:30px;flex-wrap:wrap;padding-top:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(201,163,106,.25);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.foot a:hover{color:var(--ink)}
+.foot .r{margin-left:auto;display:flex;gap:30px}
+.tag{position:absolute;right:max(5vw,18px);bottom:max(9vh,64px);z-index:2;text-align:right;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tag b{display:block;font:500 34px "Playfair Display",serif;letter-spacing:0;color:var(--ink);text-transform:none}
+header{transition:background .35s,color .35s}
+body.light header{background:#efe2ce;color:#2a1a10;box-shadow:0 1px 0 rgba(42,26,16,.1)}
+body.light .logo i{color:#9a5a2a}
+body.light nav a{color:rgba(42,26,16,.65)}
+body.light nav a:hover{color:#2a1a10}
+body.light .rail{opacity:0;pointer-events:none}
+.rail{transition:opacity .3s}
+.menu{position:relative;z-index:5;background:#efe2ce;color:#2a1a10;scroll-snap-align:start;padding-block:clamp(90px,11vw,140px) clamp(56px,7vw,90px)}
+.menu .wrap{max-width:1240px;margin-inline:auto}
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.menu h2{font-size:clamp(44px,5.6vw,84px)}
+.menu h2 em{font-style:italic;text-transform:none;color:#9a5a2a}
+.menu .lede{color:rgba(42,26,16,.7);margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:0;border-radius:999px;padding:11px 20px;background:transparent;color:#2a1a10;box-shadow:inset 0 0 0 1px rgba(42,26,16,.3);cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-pressed=true]{background:#2a1a10;color:#efe2ce;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{background:#f7eee0;border-radius:22px;padding:14px 14px 22px;display:flex;flex-direction:column;transition:transform .3s}
+.card:hover{transform:translateY(-4px)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#e6d6bd}
+.card h3{font:500 26px "Playfair Display",serif;margin:18px 6px 4px;line-height:1.15}
+.card p{font-size:14px;color:rgba(42,26,16,.68);margin-inline:6px}
+.row{display:flex;align-items:center;justify-content:space-between;margin:18px 6px 0}
+.price{font:500 22px "Playfair Display",serif;white-space:nowrap}
+.price small{font:400 12px Jost,sans-serif;letter-spacing:.1em;margin-left:4px}
+.add{font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:0;border-radius:999px;padding:11px 20px;background:#2a1a10;color:#efe2ce;cursor:pointer;transition:background .2s}
+.add:hover{background:#9a5a2a}
+.add.done{background:#9a5a2a}
+.mnote{font-size:13px;color:rgba(42,26,16,.6);margin-top:28px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.card h3{font-size:24px}}
+@media(max-width:860px){nav{display:none}.btn{padding:11px 18px;font-size:11px}header .btn{margin-left:auto}.next,.tag{display:none}.foot .r{margin-left:0}.foot{gap:18px}}
+@media(max-width:560px){
+.rail{display:none}
+.p0 .txt{top:auto;bottom:90px;transform:none}
+.p0 .veil{background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.4) 50%,rgba(0,0,0,.1) 75%)}
+.p2 .txt,.p3 .txt{top:96px}
+.lede{margin-top:14px}.acts{margin-top:20px}
+.foot{font-size:11px;letter-spacing:.1em}.foot .r{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}.rise{transition:none;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="gut">
+  <a class="logo" href="#p0">JAMRA<i>Charcoal Grill</i></a>
+  <nav><a href="#p1">About</a><a href="#p2">Our Fire</a><a href="#p3">Menu</a><a href="#p3">Locations</a></nav>
+  <a class="btn" href="#p3">Reserve a table</a>
+</header>
+
+<div class="rail" id="rail"><a href="#p0">01</a><a href="#p1">02</a><a href="#p2">03</a><a href="#p3">04</a></div>
+
+<main>
+  <section class="page p0 in" id="p0">
+    <video src="v/00-hero.mp4" poster="v/00-hero.jpg" muted playsinline loop autoplay preload="auto"></video>
+    <div class="veil"></div><div class="dim"></div>
+    <div class="txt gut-l">
+      <h1 class="rise">Born<br>from fire.</h1>
+      <p class="lede rise d1">Authentic charcoal grilling. Uncompromising flavour. Crafted over open flame.</p>
+      <div class="acts rise d2"><a class="btn line" href="#p3">Explore the menu</a></div>
+    </div>
+    <a class="next" href="#p1" aria-label="Next">›</a>
+    <div class="dots"><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <section class="page p1" id="p1">
+    <video data-src="v/01-spices.mp4" poster="v/01-spices.jpg" muted playsinline preload="auto"></video>
+    <div class="veil"></div><div class="dim"></div>
+    <div class="txt">
+      <h2 class="rise"><span class="k">1.</span>The<br>preparation</h2>
+      <p class="lede rise d1">Fresh lamb, cut by hand every morning. Coarse salt, black pepper and chilli, then twelve hours to rest.</p>
+    </div>
+    <div class="tag rise d2"><b>12 hours</b>marinated</div>
+  </section>
+
+  <section class="page p2" id="p2">
+    <video data-src="v/02-fire.mp4" poster="v/02-fire.jpg" muted playsinline preload="auto"></video>
+    <div class="veil"></div><div class="dim"></div>
+    <div class="txt">
+      <h2 class="rise"><span class="k">2.</span>The fire</h2>
+      <p class="lede rise d1">Natural charcoal, glowing embers and patience. Golden outside, tender within.</p>
+    </div>
+    <div class="tag rise d2"><b>100%</b>natural charcoal</div>
+  </section>
+
+  <section class="page p3" id="p3">
+    <video data-src="v/03-serve.mp4" poster="v/03-serve.jpg" muted playsinline preload="auto"></video>
+    <div class="veil"></div><div class="dim"></div>
+    <div class="txt">
+      <h2 class="rise">Born<br>to serve</h2>
+      <p class="lede rise d1">On warm saj bread, with charred tomato, green chilli, garlic sauce and tahini.</p>
+      <div class="acts rise d2"><a class="btn" href="#p3">Order now</a><a class="btn line" href="#p3">Reserve a table</a></div>
+    </div>
+    <div class="foot gut">
+      <a href="#p0">Home</a><a href="#menu">Dishes &amp; Menu</a><a href="#p1">Our Story</a>
+      <span class="r"><a href="#menu">Riyadh · Jeddah · Dammam</a><a href="#menu">Contact</a></span>
+    </div>
+  </section>
+
+  <section class="menu gut" id="menu">
+    <div class="wrap">
+      <div class="mhead">
+        <div>
+          <h2>Signature <em>dishes</em></h2>
+          <p class="lede">Every plate grilled to order over natural charcoal.</p>
+        </div>
+        <div class="tabs" id="tabs"><button aria-pressed="true" data-c="all">All</button><button aria-pressed="false" data-c="grill">Grills</button><button aria-pressed="false" data-c="wrap">Wraps</button></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="mnote">Prices in Saudi riyals, for illustration.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const pages=[...document.querySelectorAll('.page')],rail=[...document.querySelectorAll('#rail a')];
+pages.forEach(p=>{const v=p.querySelector('video');if(v&&v.dataset.src){v.src=v.dataset.src}});
+let active=0;
+function enter(i){
+  if(i===active&&pages[i].classList.contains('in'))return;
+  active=i;
+  pages.forEach((p,k)=>{
+    const v=p.querySelector('video');
+    if(k===i){
+      p.classList.add('in');
+      if(k>0){try{v.currentTime=0}catch(e){}}
+      const pr=v.play();if(pr)pr.catch(()=>{});
+    }else{
+      p.classList.remove('in');
+      if(k>0)v.pause();
+    }
+  });
+  rail.forEach((a,k)=>a.classList.toggle('act',k===i));
+}
+function tick(){
+  const h=innerHeight,y=scrollY;
+  document.body.classList.toggle('light',document.getElementById('menu').getBoundingClientRect().top<80);
+  const i=Math.min(pages.length-1,Math.max(0,Math.round(y/h)));
+  enter(i);
+  pages.forEach((p,k)=>{
+    const d=p.querySelector('.dim');
+    const over=Math.min(1,Math.max(0,(y-k*h)/h));
+    d.style.opacity=(over*.7).toFixed(3);
+    p.querySelector('video').style.transform=`scale(${1+over*.06})`;
+  });
+}
+let raf=0;
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',tick);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();pages[Math.min(active+1,pages.length-1)].scrollIntoView({behavior:'smooth'})}
+  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();pages[Math.max(active-1,0)].scrollIntoView({behavior:'smooth'})}
+});
+rail[0].classList.add('act');
+tick();
+
+const dishes=[
+ ['p1','grill','Lamb Shish','Hand-cut lamb, red pepper and onion on warm saj bread.',48],
+ ['p2','grill','Jamra Kofta','Minced lamb with parsley and Aleppo chilli, flame-charred.',42],
+ ['p3','grill','Shish Tawook','Yogurt and lemon chicken with garlic sauce and pickles.',38],
+ ['p4','grill','Lamb Chops','Four chops seasoned simply, seared over the embers.',65],
+ ['p5','grill','Jamra Mixed Grill','Shish, kofta, tawook and chops for two, with mezze.',95],
+ ['p6','wrap','Kofta Wrap','Charred kofta in saj with garlic sauce and grilled veg.',22]
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=dishes.map(([id,c,n,d,p])=>`<article class="card" data-c="${c}"><img src="img/${id}.jpg" alt="${n}" loading="lazy"><h3>${n}</h3><p>${d}</p><div class="row"><span class="price">${p}<small>SAR</small></span><button class="add" type="button">Add</button></div></article>`).join('');
+grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;b.classList.toggle('done');b.textContent=b.classList.contains('done')?'Added ✓':'Add'});
+const tabs=[...document.querySelectorAll('#tabs button')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));grid.querySelectorAll('.card').forEach(c=>c.hidden=t.dataset.c!=='all'&&c.dataset.c!==t.dataset.c)}));
+}
+</script>
+</body>
+</html>
