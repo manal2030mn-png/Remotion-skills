@@ -62,6 +62,37 @@ nav a:hover{color:var(--ink)}
 .foot .r{margin-left:auto;display:flex;gap:30px}
 .tag{position:absolute;right:max(5vw,18px);bottom:max(9vh,64px);z-index:2;text-align:right;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .tag b{display:block;font:500 34px "Playfair Display",serif;letter-spacing:0;color:var(--ink);text-transform:none}
+header{transition:background .35s,color .35s}
+body.light header{background:#efe2ce;color:#2a1a10;box-shadow:0 1px 0 rgba(42,26,16,.1)}
+body.light .logo i{color:#9a5a2a}
+body.light nav a{color:rgba(42,26,16,.65)}
+body.light nav a:hover{color:#2a1a10}
+body.light .rail{opacity:0;pointer-events:none}
+.rail{transition:opacity .3s}
+.menu{position:relative;z-index:5;background:#efe2ce;color:#2a1a10;scroll-snap-align:start;padding-block:clamp(90px,11vw,140px) clamp(56px,7vw,90px)}
+.menu .wrap{max-width:1240px;margin-inline:auto}
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,56px)}
+.menu h2{font-size:clamp(44px,5.6vw,84px)}
+.menu h2 em{font-style:italic;text-transform:none;color:#9a5a2a}
+.menu .lede{color:rgba(42,26,16,.7);margin-top:12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:0;border-radius:999px;padding:11px 20px;background:transparent;color:#2a1a10;box-shadow:inset 0 0 0 1px rgba(42,26,16,.3);cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-pressed=true]{background:#2a1a10;color:#efe2ce;box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.card{background:#f7eee0;border-radius:22px;padding:14px 14px 22px;display:flex;flex-direction:column;transition:transform .3s}
+.card:hover{transform:translateY(-4px)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#e6d6bd}
+.card h3{font:500 26px "Playfair Display",serif;margin:18px 6px 4px;line-height:1.15}
+.card p{font-size:14px;color:rgba(42,26,16,.68);margin-inline:6px}
+.row{display:flex;align-items:center;justify-content:space-between;margin:18px 6px 0}
+.price{font:500 22px "Playfair Display",serif;white-space:nowrap}
+.price small{font:400 12px Jost,sans-serif;letter-spacing:.1em;margin-left:4px}
+.add{font:500 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;border:0;border-radius:999px;padding:11px 20px;background:#2a1a10;color:#efe2ce;cursor:pointer;transition:background .2s}
+.add:hover{background:#9a5a2a}
+.add.done{background:#9a5a2a}
+.mnote{font-size:13px;color:rgba(42,26,16,.6);margin-top:28px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.card h3{font-size:24px}}
 @media(max-width:860px){nav{display:none}.btn{padding:11px 18px;font-size:11px}header .btn{margin-left:auto}.next,.tag{display:none}.foot .r{margin-left:0}.foot{gap:18px}}
 @media(max-width:560px){
 .rail{display:none}
@@ -123,8 +154,22 @@ nav a:hover{color:var(--ink)}
       <div class="acts rise d2"><a class="btn" href="#p3">Order now</a><a class="btn line" href="#p3">Reserve a table</a></div>
     </div>
     <div class="foot gut">
-      <a href="#p0">Home</a><a href="#p3">Dishes &amp; Menu</a><a href="#p1">Our Story</a>
-      <span class="r"><a href="#p3">Riyadh · Jeddah · Dammam</a><a href="#p3">Contact</a></span>
+      <a href="#p0">Home</a><a href="#menu">Dishes &amp; Menu</a><a href="#p1">Our Story</a>
+      <span class="r"><a href="#menu">Riyadh · Jeddah · Dammam</a><a href="#menu">Contact</a></span>
+    </div>
+  </section>
+
+  <section class="menu gut" id="menu">
+    <div class="wrap">
+      <div class="mhead">
+        <div>
+          <h2>Signature <em>dishes</em></h2>
+          <p class="lede">Every plate grilled to order over natural charcoal.</p>
+        </div>
+        <div class="tabs" id="tabs"><button aria-pressed="true" data-c="all">All</button><button aria-pressed="false" data-c="grill">Grills</button><button aria-pressed="false" data-c="wrap">Wraps</button></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="mnote">Prices in Saudi riyals, for illustration.</p>
     </div>
   </section>
 </main>
@@ -152,6 +197,7 @@ function enter(i){
 }
 function tick(){
   const h=innerHeight,y=scrollY;
+  document.body.classList.toggle('light',document.getElementById('menu').getBoundingClientRect().top<80);
   const i=Math.min(pages.length-1,Math.max(0,Math.round(y/h)));
   enter(i);
   pages.forEach((p,k)=>{
@@ -170,5 +216,19 @@ addEventListener('keydown',e=>{
 });
 rail[0].classList.add('act');
 tick();
+
+const dishes=[
+ ['p1','grill','Lamb Shish','Hand-cut lamb, red pepper and onion on warm saj bread.',48],
+ ['p2','grill','Jamra Kofta','Minced lamb with parsley and Aleppo chilli, flame-charred.',42],
+ ['p3','grill','Shish Tawook','Yogurt and lemon chicken with garlic sauce and pickles.',38],
+ ['p4','grill','Lamb Chops','Four chops seasoned simply, seared over the embers.',65],
+ ['p5','grill','Jamra Mixed Grill','Shish, kofta, tawook and chops for two, with mezze.',95],
+ ['p6','wrap','Kofta Wrap','Charred kofta in saj with garlic sauce and grilled veg.',22]
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=dishes.map(([id,c,n,d,p])=>`<article class="card" data-c="${c}"><img src="img/${id}.jpg" alt="${n}" loading="lazy"><h3>${n}</h3><p>${d}</p><div class="row"><span class="price">${p}<small>SAR</small></span><button class="add" type="button">Add</button></div></article>`).join('');
+grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;b.classList.toggle('done');b.textContent=b.classList.contains('done')?'Added ✓':'Add'});
+const tabs=[...document.querySelectorAll('#tabs button')];
+tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));grid.querySelectorAll('.card').forEach(c=>c.hidden=t.dataset.c!=='all'&&c.dataset.c!==t.dataset.c)}));
 }
 </script>
