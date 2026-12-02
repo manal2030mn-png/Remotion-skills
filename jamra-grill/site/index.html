@@ -1,0 +1,252 @@
+<title>جمره للمشاوي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a restaurant landing page, warm and confident
+   IDEA a scroll story of one skewer: raw, spiced, on the coals, served (both reference videos)
+   PICTURE full-bleed photographic keyframes that crossfade as you scroll, behind sticky stages
+   COLOUR charcoal black ground, ember copper accent, gold for numbers, cream band for the kofta
+   TYPE Reem Kufi (display) + Tajawal (text), right-to-left
+   LAYOUT hero photo full-bleed with the title in its dark right side; phone: title low over photo */
+:root{color-scheme:dark;--bg:#0e0b09;--bg2:#1a120d;--brown:#3a2418;--ink:#f3e6d3;--mute:#bfae98;--copper:#d07a3c;--gold:#d9b26f;--cream:#f3e6d3;--cink:#2a1a11}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:"Reem Kufi",Tajawal,sans-serif;font-weight:700;line-height:1.15;margin:0}
+p{margin:0}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--copper);color:#1a0f08;font-weight:700;text-decoration:none;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-family:inherit;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.btn:hover{background:var(--gold)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+header{position:fixed;inset:0 0 auto 0;z-index:20;padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px;transition:background .3s}
+header.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px)}
+.bar{display:flex;align-items:center;gap:28px}
+.logo{font-size:32px;color:var(--gold);text-decoration:none;display:flex;align-items:baseline;gap:8px}
+.logo small{font:500 13px Tajawal,sans-serif;color:var(--mute)}
+nav{display:flex;gap:24px;margin-inline-start:auto;font-size:15px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+.hero{position:relative;min-height:min(100svh,940px);display:flex;align-items:center;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:25% 50%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(14,11,9,.92) 0%,rgba(14,11,9,.6) 40%,rgba(14,11,9,0) 70%),linear-gradient(to top,var(--bg),transparent 25%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:140px 90px}
+.hero h1{font-size:clamp(48px,8vw,104px);max-width:7ch}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:32ch;margin-block:18px 30px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:clamp(20px,4vw,56px);margin-top:56px;flex-wrap:wrap}
+.facts b{display:block;font:700 clamp(26px,3vw,36px) "Reem Kufi",sans-serif;color:var(--gold)}
+.facts span{font-size:14px;color:var(--mute)}
+.story{position:relative}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.stage img,.duo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:opacity,transform}
+.stage img:first-child,.duo img:first-child{opacity:1}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.75),rgba(0,0,0,0) 55%)}
+.chapters{position:relative;margin-top:-100svh;z-index:2}
+.ch{min-height:100svh;display:flex;align-items:center}
+.card{max-width:430px;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--gold) 25%,transparent);border-radius:18px;padding:30px 32px}
+.num{font:700 64px/1 "Reem Kufi",sans-serif;color:var(--copper)}
+.card h2{font-size:clamp(32px,4vw,46px);margin-block:8px 12px}
+.card p{color:var(--mute)}
+.rail{position:fixed;inset-inline-end:max(2vw,10px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:5;opacity:0;transition:opacity .3s}
+.rail.on{opacity:1}
+.rail i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 30%,transparent);transition:background .3s,transform .3s}
+.rail i.act{background:var(--copper);transform:scale(1.5)}
+.band{padding-block:clamp(56px,8vw,110px)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px);align-items:center}
+.duo{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden}
+.kofta{background:var(--cream);color:var(--cink)}
+.kofta .lead{color:#6b5444}
+.kofta .btn.ghost{color:var(--cink);border-color:#a88a72}
+.band h2{font-size:clamp(38px,5.4vw,72px);margin-bottom:16px}
+.lead{font-size:18px;color:var(--mute);max-width:40ch;margin-bottom:26px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tags span{border:1px solid currentColor;border-radius:999px;padding:4px 14px;font-size:14px;opacity:.8}
+.wrapb{background:var(--brown)}
+.wrapb .split{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.menu h2{margin-bottom:8px}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,56px);margin-top:44px}
+.cats h3{font-size:26px;color:var(--gold);padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--gold) 35%,transparent);margin-bottom:6px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding-block:14px;border-bottom:1px dashed color-mix(in srgb,var(--ink) 15%,transparent)}
+.item b{font-size:18px}
+.item em{font-style:normal;font-weight:700;color:var(--copper);white-space:nowrap}
+.item small{grid-column:1/-1;color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.visit{background:var(--bg2)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.branches{display:grid;gap:16px;margin-top:26px}
+.br{border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);border-radius:14px;padding:18px 20px}
+.br b{font-size:19px}
+.br p{color:var(--mute);font-size:15px}
+form{background:var(--bg);border:1px solid color-mix(in srgb,var(--gold) 22%,transparent);border-radius:20px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form h3{grid-column:1/-1;font-size:28px}
+label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.full{grid-column:1/-1}
+input,select{font:16px Tajawal,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,select:focus{outline:2px solid var(--copper);outline-offset:1px}
+.ok{grid-column:1/-1;background:color-mix(in srgb,var(--copper) 18%,transparent);border-radius:10px;padding:12px 16px;color:var(--ink)}
+footer{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid color-mix(in srgb,var(--gold) 18%,transparent)}
+.fgrid{display:flex;flex-wrap:wrap;gap:24px 56px;align-items:flex-start}
+.fgrid p{color:var(--mute);font-size:15px}
+.copy{margin-top:30px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){nav{display:none}.bar .btn{margin-inline-start:auto}.split,.wrapb .split,.vgrid{grid-template-columns:minmax(0,1fr)}.wrapb .duo{order:-1}.kofta .duo{order:-1}}
+@media(max-width:600px){.hero{align-items:flex-end}.hero img{object-position:30% 50%}.hero::after{background:linear-gradient(to top,rgba(14,11,9,.97) 10%,rgba(14,11,9,.55) 55%,rgba(14,11,9,.1))}.hero .wrap{padding-block:120px 48px}.facts{margin-top:36px}.logo small{display:none}.card{padding:22px}.stage::after{background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,0) 60%)}.ch{align-items:flex-end;padding-bottom:6svh}.rail{display:none}form{grid-template-columns:minmax(0,1fr)}.btn{padding:11px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<div dir="rtl" lang="ar">
+<header id="hdr" class="pad"><div class="wrap bar">
+  <a class="logo" href="#top">جمره <small>مشاوي على الفحم</small></a>
+  <nav><a href="#story">قصتنا</a><a href="#menu">المنيو</a><a href="#visit">الفروع</a><a href="#footer">تواصل معنا</a></nav>
+  <a class="btn" href="#visit">احجز طاولتك</a>
+</div></header>
+
+<section class="hero pad" id="top">
+  <img src="img/01-hero.jpg" alt="صالة مطعم جمره وشواية الفحم مشتعلة">
+  <div class="wrap">
+    <h1>وُلِدت من الجمر.</h1>
+    <p>مشاوي على الفحم بنكهة ما نتنازل عنها، تنطبخ على لهب مكشوف قدّام عينك.</p>
+    <div class="acts"><a class="btn" href="#menu">استكشف المنيو</a><a class="btn ghost" href="#story">شوف كيف نشويها</a></div>
+    <div class="facts">
+      <div><b>١٠٠٪</b><span>فحم طبيعي</span></div>
+      <div><b>١٢ ساعة</b><span>تتبيل قبل الشوي</span></div>
+      <div><b>يومياً</b><span>لحم طازج</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story">
+  <div class="stage" id="stage">
+    <img src="img/02-raw.jpg" alt="سيخ لحم نيّ متبّل">
+    <img src="img/03-spice.jpg" alt="البهارات تتطاير حول السيخ">
+    <img src="img/04-fire.jpg" alt="السيخ فوق الجمر واللهب">
+    <img src="img/07-serve.jpg" alt="صحن مشاوي على خبز الصاج">
+  </div>
+  <div class="chapters pad">
+    <div class="ch wrap"><div class="card"><div class="num">١</div><h2>التحضير</h2><p>لحم طازج يتقطّع كل يوم بيد الجزّار، مكعبات متساوية عشان تنضج سوا، وبينها بصل وفلفل أحمر.</p></div></div>
+    <div class="ch wrap"><div class="card"><div class="num">١</div><h2>خلطة البهارات</h2><p>ملح خشن، فلفل أسود، شطّة وأعشاب. خلطتنا الخاصة، ويرتاح فيها اللحم ١٢ ساعة لين يشرب النكهة.</p></div></div>
+    <div class="ch wrap"><div class="card"><div class="num">٢</div><h2>النار</h2><p>فحم طبيعي وجمر هادي وصبر. هنا يصير اللحم ذهبي من برّا وطري من جوّا، ويطلع منه الدخان اللي تعرفه من بعيد.</p></div></div>
+    <div class="ch wrap"><div class="card"><div class="num">٣</div><h2>التقديم</h2><p>على خبز الصاج الحار، مع طماط مشوي وفلفل أخضر وثومية وطحينة وسماق. وصل لطاولتك وهو يطقطق.</p><div class="acts" style="margin-top:20px"><a class="btn" href="#menu">اطلب الآن</a></div></div></div>
+  </div>
+</section>
+<div class="rail" id="rail"><i></i><i></i><i></i><i></i></div>
+
+<section class="band kofta pad">
+  <div class="wrap split">
+    <div>
+      <h2>كفتة جمره، مشوية للكمال.</h2>
+      <p class="lead">لحم غنم مفروم مع بقدونس وبصل وفلفل أحمر، نلفّه على السيخ العريض بيدنا ويروح للهب مباشرة.</p>
+      <div class="tags"><span>لحم غنم بلدي</span><span>بقدونس طازج</span><span>شطّة حلبية</span></div>
+      <a class="btn" href="#menu">ذوق الفرق</a>
+    </div>
+    <div class="duo scrub"><img src="img/05-kofta.jpg" alt="سيخ كفتة نيّ"><img src="img/06-kofta-fire.jpg" alt="سيخ الكفتة وسط اللهب"></div>
+  </div>
+</section>
+
+<section class="band wrapb pad">
+  <div class="wrap split">
+    <div class="duo scrub"><img src="img/08-wrap.jpg" alt="لفّة صاج فيها كفتة"><img src="img/09-wrap-sauce.jpg" alt="الثومية تنسكب على لفّة الكفتة"></div>
+    <div>
+      <h2>لفّة جمره</h2>
+      <p class="lead">كفتة على الفحم، صاج طازج من التنّور، طماط وفلفل مشوي، وثومية بيتية تذوب عليها.</p>
+      <div class="acts"><a class="btn" href="#menu">شوف المزيد</a><a class="btn ghost" href="#visit">اطلبها سفري</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band menu pad" id="menu">
+  <div class="wrap">
+    <h2>المنيو</h2>
+    <p class="lead">كل الأطباق تنشوي على الفحم عند الطلب.</p>
+    <div class="cats" id="cats"></div>
+    <p class="note">الأسعار للتوضيح وتتغيّر حسب الفرع.</p>
+  </div>
+</section>
+
+<section class="band visit pad" id="visit">
+  <div class="wrap vgrid">
+    <div>
+      <h2>زورونا</h2>
+      <p class="lead">يومياً من ١ الظهر إلى ١ بعد منتصف الليل، والجمعة من بعد الصلاة.</p>
+      <div class="branches">
+        <div class="br"><b>فرع الرياض: حي الملقا</b><p>طريق أنس بن مالك · ٠٥٥٥٥٥٠١٢٣</p></div>
+        <div class="br"><b>فرع جدة: حي الشاطئ</b><p>طريق الكورنيش · ٠٥٥٥٥٥٠٤٥٦</p></div>
+        <div class="br"><b>فرع الدمام: حي الشاطئ الغربي</b><p>طريق الخليج · ٠٥٥٥٥٥٠٧٨٩</p></div>
+      </div>
+    </div>
+    <form id="book">
+      <h3>احجز طاولتك</h3>
+      <label>الاسم<input id="b-name" required autocomplete="name"></label>
+      <label>الجوال<input id="b-phone" type="tel" required inputmode="tel" placeholder="05xxxxxxxx"></label>
+      <label>الفرع<select id="b-branch"><option>الرياض: الملقا</option><option>جدة: الشاطئ</option><option>الدمام: الشاطئ الغربي</option></select></label>
+      <label>عدد الأشخاص<select id="b-size"><option>٢</option><option>٣</option><option selected>٤</option><option>٥</option><option>٦</option><option>٨+</option></select></label>
+      <label>التاريخ<input id="b-date" type="date" required></label>
+      <label>الوقت<input id="b-time" type="time" value="20:30" required></label>
+      <button class="btn full" type="submit">تأكيد الحجز</button>
+      <div class="ok" id="ok" hidden></div>
+    </form>
+  </div>
+</section>
+
+<footer class="pad" id="footer"><div class="wrap">
+  <div class="fgrid">
+    <div><a class="logo" href="#top">جمره</a><p>مشاوي على الفحم</p></div>
+    <div><b>تواصل معنا</b><p>٩٢٠٠٥٥٥٥٥ · hello@jamra.sa</p></div>
+    <div><b>تابعنا</b><p>@jamra.grill</p></div>
+  </div>
+  <p class="copy">© ٢٠٢٦ جمره. جميع الحقوق محفوظة.</p>
+</div></footer>
+</div>
+
+<script>
+{
+const menu=[
+ ["المشاوي",[["شيش لحم","مكعبات لحم غنم متبّلة مع بصل وفلفل","٤٨"],["كفتة جمره","سيخين كفتة غنم بالبقدونس والشطّة","٤٢"],["شيش طاووق","صدر دجاج بتتبيلة الزبادي والليمون","٣٨"],["ريش غنم","٤ ريش مشوية على الجمر","٦٥"],["مشكّل جمره لشخصين","شيش، كفتة، طاووق، ريش مع الصاج والمقبلات","٩٥"]]],
+ ["لفّات ومقبلات",[["لفّة جمره","كفتة بالصاج والثومية والخضار المشوية","٢٢"],["لفّة طاووق","طاووق مع ثومية ومخلل","١٩"],["حمّص باللحمة","حمّص بالطحينة ومكعبات لحم مشوي","٢٨"],["متبّل باذنجان","باذنجان مشوي على الفحم مع طحينة","١٨"],["سلطة الشوي","طماط وبصل وبقدونس وسماق","١٤"]]]
+];
+document.getElementById('cats').innerHTML=menu.map(([c,items])=>`<div><h3>${c}</h3>${items.map(([n,d,p])=>`<div class="item"><b>${n}</b><em>${p} ر.س</em><small>${d}</small></div>`).join('')}</div>`).join('');
+
+const hdr=document.getElementById('hdr'),story=document.getElementById('story'),rail=document.getElementById('rail');
+const frames=[...document.querySelectorAll('#stage img')],dots=[...rail.children];
+const scrubs=[...document.querySelectorAll('.scrub')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+function tick(){
+  const vh=innerHeight;
+  hdr.classList.toggle('solid',scrollY>40);
+  const r=story.getBoundingClientRect();
+  const p=cl(-r.top/(r.height-vh),0,1);
+  const f=p*(frames.length-1);
+  frames.forEach((img,i)=>{
+    const o=cl(1-Math.abs(f-i),0,1);
+    img.style.opacity=i===0&&f<=0?1:o;
+    if(!reduce)img.style.transform=`scale(${1.08-0.08*cl(f-i+1,0,2)/2})`;
+  });
+  const act=Math.round(f);
+  dots.forEach((d,i)=>d.classList.toggle('act',i===act));
+  rail.classList.toggle('on',r.top<vh*.3&&r.bottom>vh*.7);
+  scrubs.forEach(s=>{
+    const b=s.getBoundingClientRect();
+    const q=cl((vh*.85-b.top)/(vh*.6),0,1);
+    s.children[1].style.opacity=q;
+  });
+}
+let raf=0;
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',tick);
+tick();
+
+const form=document.getElementById('book'),ok=document.getElementById('ok');
+const d=document.getElementById('b-date');d.value=new Date(Date.now()+864e5).toISOString().slice(0,10);
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('b-name').value.trim();
+  ok.textContent=`شكراً ${name}، استلمنا طلب حجزك في فرع ${document.getElementById('b-branch').value} لـ ${document.getElementById('b-size').value} أشخاص. بنتواصل معك على الجوال للتأكيد.`;
+  ok.hidden=false;
+});
+}
+</script>
