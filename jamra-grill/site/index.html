@@ -1,265 +1,142 @@
 <title>جمره للمشاوي</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a grill restaurant landing page, cinematic and warm
-   IDEA one skewer's journey played by your scroll: spices, fire, the plate
-   PICTURE a pinned full-screen canvas scrubbing 200 real video frames
-   COLOUR charcoal black, ember copper, gold numbers, cream text
-   TYPE Alexandria throughout, right-to-left
-   LAYOUT laptop: film full-bleed, headline on the right over a dark fade; phone: film on top, words below */
-:root{color-scheme:dark;--bg:#0b0908;--bg2:#15100c;--ink:#f4e9da;--mute:#b9a892;--copper:#d6793a;--gold:#e0b56e;--line:rgba(224,181,110,.22)}
+/* VOICE occasion: a grill restaurant, warm, casual, appetising
+   IDEA one skewer's journey played by your scroll, the colour panel changes with each stage
+   PICTURE pinned canvas scrubbing 200 real video frames beside a flat colour panel
+   COLOUR per stage: brown + cream, cream + brown, ember red + cream, olive + saffron
+   TYPE Baloo Bhaijaan 2 (headings) + Rubik (text), right-to-left
+   LAYOUT laptop: colour panel 40% on the right, film 60% left; phone: film top half, panel bottom half */
+:root{color-scheme:dark;--pb:#3b1d10;--pi:#fbe9d2;--pa:#f08a3c;--pm:rgba(251,233,210,.75)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 Alexandria,"Segoe UI",Tahoma,sans-serif;font-weight:300;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.2;margin:0;letter-spacing:-.01em}
+html,body{margin:0;background:#000}
+body{font:17px/1.8 Rubik,Tahoma,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo Bhaijaan 2",Rubik,sans-serif;font-weight:800;line-height:1.15;margin:0}
 p{margin:0}
-a{color:inherit}
-.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;background:var(--copper);color:#170c05;font:600 15px Alexandria,sans-serif;text-decoration:none;border:0;border-radius:999px;padding:12px 26px;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
-.btn:hover{background:var(--gold)}
-.btn:active{transform:scale(.97)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(244,233,218,.4)}
-.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
-header{position:fixed;inset:0 0 auto 0;z-index:30;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:16px;transition:background .3s}
-header.solid{background:rgba(11,9,8,.85);backdrop-filter:blur(10px)}
-.bar{display:flex;align-items:center;gap:32px}
-.logo{font-weight:800;font-size:30px;color:var(--gold);text-decoration:none;line-height:1}
-nav{display:flex;gap:26px;margin-inline-start:auto;font-size:15px}
-nav a{text-decoration:none;color:var(--mute)}
-nav a:hover{color:var(--ink)}
-.film{position:relative;height:520vh}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#000}
+.film{height:560vh;position:relative}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);overflow:hidden}
+.panel{position:relative;background:var(--pb);color:var(--pi);transition:background-color .7s,color .7s;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 28px) max(4vw,16px,env(safe-area-inset-right,0px)) 32px max(3vw,16px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--pa);text-decoration:none;transition:color .7s}
+.logo small{display:block;font:500 13px Rubik,sans-serif;color:var(--pm);margin-top:4px;transition:color .7s}
+.btn{display:inline-flex;align-items:center;background:var(--pa);color:var(--pb);font:500 15px Rubik,sans-serif;text-decoration:none;border:0;border-radius:999px;padding:12px 24px;white-space:nowrap;transition:background-color .7s,color .7s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--pi);box-shadow:inset 0 0 0 1.5px var(--pm)}
+.words{position:relative;flex:1;display:grid;align-items:center}
+.ch{grid-area:1/1;transition:opacity .5s,transform .5s}
+.ch.off{opacity:0;transform:translateY(18px);pointer-events:none}
+.num{display:inline-block;font-family:"Baloo Bhaijaan 2",sans-serif;font-weight:800;font-size:20px;color:var(--pb);background:var(--pa);border-radius:999px;padding:2px 16px;margin-bottom:14px;transition:background-color .7s,color .7s}
+.ch h1{font-size:clamp(48px,5.6vw,88px)}
+.ch h2{font-size:clamp(46px,5vw,80px)}
+.ch p{color:var(--pm);font-size:clamp(16px,1.3vw,19px);margin-block:14px 26px;max-width:32ch;transition:color .7s}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.steps span{font:500 14px Rubik,sans-serif;color:var(--pm);padding-top:10px;border-top:3px solid color-mix(in srgb,var(--pi) 22%,transparent);transition:color .4s,border-color .4s}
+.steps span.act{color:var(--pi);border-color:var(--pa)}
+.view{position:relative;background:#000}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.shade{position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 38%,rgba(0,0,0,0) 62%),linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0) 30%);pointer-events:none}
-.copy{position:absolute;inset:0;display:flex;align-items:center;z-index:2}
-.copy .wrap{width:100%;position:relative;min-height:340px}
-.ch{position:absolute;inset-inline-start:0;top:50%;transform:translateY(-50%);max-width:460px;transition:opacity .45s,transform .45s}
-.ch.off{opacity:0;transform:translateY(-44%);pointer-events:none}
-.ch h1{font-size:clamp(46px,6.6vw,92px)}
-.ch h2{font-size:clamp(40px,5vw,68px)}
-.ch p{color:var(--mute);font-size:clamp(16px,1.4vw,19px);margin-block:16px 28px;max-width:34ch}
-.num{display:block;font-weight:800;font-size:22px;color:var(--copper);margin-bottom:6px}
-.acts{display:flex;gap:12px;flex-wrap:wrap}
-.rail{position:absolute;inset-inline-end:max(5vw,16px);bottom:44px;z-index:3;display:flex;gap:22px;font-size:14px;color:var(--mute)}
-.rail span{display:flex;align-items:center;gap:8px;transition:color .3s}
-.rail span::before{content:"";width:22px;height:2px;background:currentColor;opacity:.5;transition:width .3s,opacity .3s}
-.rail span.act{color:var(--gold)}
-.rail span.act::before{width:40px;opacity:1}
-.prog{position:absolute;inset:auto 0 0 0;height:3px;background:rgba(255,255,255,.08);z-index:3}
-.prog i{display:block;height:100%;width:0;background:var(--copper)}
-.load{position:absolute;inset-inline-start:max(5vw,16px);bottom:44px;z-index:3;font-size:13px;color:var(--mute)}
-.hint{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);z-index:3;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .3s}
-.hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 1.6s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
-.band{padding-block:clamp(64px,9vw,120px)}
-.sig{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.sig img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px}
-.band h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:16px}
-.lead{font-size:18px;color:var(--mute);max-width:42ch;margin-bottom:26px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
-.facts b{display:block;font-weight:800;font-size:clamp(24px,2.6vw,32px);color:var(--gold);line-height:1.3}
-.facts span{font-size:14px;color:var(--mute)}
-.menu{background:var(--bg2)}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,4vw,64px);margin-top:40px}
-.cats h3{font-size:24px;color:var(--gold);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding-block:14px;border-bottom:1px dashed rgba(244,233,218,.12)}
-.item b{font-weight:600;font-size:18px}
-.item em{font-style:normal;font-weight:600;color:var(--copper);white-space:nowrap}
-.item small{grid-column:1/-1;color:var(--mute);font-size:14px}
-.note{font-size:13px;color:var(--mute);margin-top:22px}
-.visit{position:relative;overflow:hidden}
-.visit::before{content:"";position:absolute;inset:0;background:url(img/fire.jpg) center/cover;opacity:.18}
-.vgrid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
-.branches{display:grid;gap:14px;margin-top:24px}
-.br{border:1px solid var(--line);border-radius:14px;padding:16px 20px;background:rgba(11,9,8,.6)}
-.br b{font-weight:600;font-size:18px}
-.br p{color:var(--mute);font-size:15px}
-form{background:rgba(11,9,8,.82);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,34px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
-form h3{grid-column:1/-1;font-size:28px}
-label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
-.full{grid-column:1/-1}
-input,select{font:16px Alexandria,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid rgba(244,233,218,.2);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
-input:focus,select:focus{outline:2px solid var(--copper);outline-offset:1px}
-.ok{grid-column:1/-1;background:rgba(214,121,58,.18);border-radius:12px;padding:12px 16px}
-footer{padding-block:48px calc(36px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
-.fgrid{display:flex;flex-wrap:wrap;gap:24px 64px}
-.fgrid p{color:var(--mute);font-size:15px}
-.fgrid b{font-weight:600}
-.copyr{margin-top:28px;font-size:13px;color:var(--mute)}
-@media(max-width:900px){nav{display:none}.bar .btn{margin-inline-start:auto}.sig,.vgrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){
-.shade{background:linear-gradient(to top,#000 38%,rgba(0,0,0,.4) 55%,rgba(0,0,0,0) 70%)}
-.copy{align-items:flex-end;padding-bottom:84px}
-.copy .wrap{min-height:300px}
-.ch{top:auto;bottom:0;transform:none}
-.ch.off{transform:translateY(12px)}
-.rail{inset-inline:max(5vw,16px);justify-content:space-between;gap:8px;bottom:30px;font-size:13px}
-.rail span::before{width:12px}.rail span.act::before{width:20px}
-.hint,.load{display:none}
-.facts{grid-template-columns:minmax(0,1fr)}
-form{grid-template-columns:minmax(0,1fr)}
-.btn{padding:11px 20px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hint::after{animation:none}.ch{transition:none}}
+.load{position:absolute;left:20px;bottom:18px;font:13px Rubik,sans-serif;color:rgba(255,255,255,.7)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:500 14px Rubik,sans-serif;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:6px 16px;transition:opacity .3s}
+@media(max-width:760px){
+.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:46svh minmax(0,1fr)}
+.view{grid-row:1}.panel{grid-row:2;padding:20px max(5vw,16px) calc(18px + env(safe-area-inset-bottom,0px))}
+.top{position:absolute;inset:calc(env(safe-area-inset-top,0px) - 46svh + 14px) max(5vw,16px) auto;z-index:2}
+.logo{font-size:32px;text-shadow:0 2px 12px rgba(0,0,0,.6)}.logo small{display:none}
+.btn{padding:10px 18px;font-size:14px}
+.ch h1,.ch h2{font-size:clamp(38px,11vw,52px)}
+.ch p{margin-block:8px 16px;font-size:15px;line-height:1.7}
+.num{font-size:16px;margin-bottom:8px}
+.hint{display:none}}
+@media(prefers-reduced-motion:reduce){.ch,.panel,.btn,.num,.logo{transition:none}}
 </style>
 
 <div dir="rtl" lang="ar">
-<header id="hdr" class="pad"><div class="wrap bar">
-  <a class="logo" href="#top">جمره</a>
-  <nav><a href="#story">قصتنا</a><a href="#menu">المنيو</a><a href="#visit">الفروع</a><a href="#footer">تواصل معنا</a></nav>
-  <a class="btn" href="#visit">احجز طاولتك</a>
-</div></header>
-
-<section class="film" id="top">
-  <div class="stage" id="stage">
-    <canvas id="cv" aria-label="سيخ لحم من التتبيل إلى الجمر إلى الصحن"></canvas>
-    <div class="shade"></div>
-    <div class="copy pad"><div class="wrap">
-      <div class="ch" data-from="0" data-to=".13">
-        <h1>وُلِدت من الجمر.</h1>
-        <p>مشاوي على الفحم بنكهة ما نتنازل عنها. انزل وشوف رحلة السيخ من التتبيلة لين صحنك.</p>
-        <div class="acts"><a class="btn" href="#menu">استكشف المنيو</a><a class="btn ghost" href="#visit">احجز طاولتك</a></div>
+<section class="film" id="film">
+  <div class="stage">
+    <div class="panel" id="panel">
+      <div class="top">
+        <a class="logo" href="#film">جمره<small>مشاوي على الفحم</small></a>
+        <a class="btn" href="#film">احجز طاولتك</a>
       </div>
-      <div class="ch off" data-from=".13" data-to=".27" id="story">
-        <span class="num">٠١</span><h2>التحضير</h2>
-        <p>لحم غنم طازج يتقطّع كل يوم، يتبّل بالملح الخشن والفلفل الأسود والشطّة، ويرتاح ١٢ ساعة لين يشرب النكهة.</p>
+      <div class="words">
+        <div class="ch" data-from="0" data-to=".12">
+          <h1>وُلِدت من الجمر.</h1>
+          <p>مشاوي على الفحم بنكهة ما نتنازل عنها. انزل وشوف رحلة السيخ من التتبيلة لين صحنك.</p>
+          <div class="acts"><a class="btn" href="#film">اطلب الآن</a><a class="btn ghost" href="#film">المنيو</a></div>
+        </div>
+        <div class="ch off" data-from=".12" data-to=".27">
+          <span class="num">٠١</span><h2>التحضير</h2>
+          <p>لحم غنم طازج يتقطّع كل يوم، يتبّل بالملح الخشن والفلفل الأسود والشطّة، ويرتاح ١٢ ساعة لين يشرب النكهة.</p>
+        </div>
+        <div class="ch off" data-from=".27" data-to=".55">
+          <span class="num">٠٢</span><h2>النار</h2>
+          <p>فحم طبيعي وجمر هادي. الدهن يقطر على الجمر، واللحم يصير ذهبي من برّا وطري من جوّا.</p>
+        </div>
+        <div class="ch off" data-from=".55" data-to="1.01">
+          <span class="num">٠٣</span><h2>التقديم</h2>
+          <p>على خبز الصاج الحار، مع طماط مشوي وفلفل وبقدونس، وثومية وطحينة على الجنب.</p>
+          <div class="acts"><a class="btn" href="#film">اطلب الآن</a><a class="btn ghost" href="#film">احجز طاولتك</a></div>
+        </div>
       </div>
-      <div class="ch off" data-from=".27" data-to=".55">
-        <span class="num">٠٢</span><h2>النار</h2>
-        <p>فحم طبيعي وجمر هادي. الدهن يقطر على الجمر، واللحم يصير ذهبي من برّا وطري من جوّا.</p>
-      </div>
-      <div class="ch off" data-from=".55" data-to="1.01">
-        <span class="num">٠٣</span><h2>التقديم</h2>
-        <p>على خبز الصاج الحار، مع طماط مشوي وفلفل وبقدونس، وثومية وطحينة على الجنب. يوصلك والدخان طالع منه.</p>
-        <div class="acts"><a class="btn" href="#menu">اطلب الآن</a></div>
-      </div>
-    </div></div>
-    <div class="rail" id="rail"><span>التحضير</span><span>النار</span><span>التقديم</span></div>
-    <div class="load" id="load">جاري التحميل ٠٪</div>
-    <div class="hint" id="hint">انزل</div>
-    <div class="prog"><i id="bar"></i></div>
-  </div>
-</section>
-
-<section class="band pad">
-  <div class="wrap sig">
-    <img src="img/serve.jpg" alt="صحن شيش لحم على خبز الصاج مع طماط مشوي وثومية وطحينة" loading="lazy">
-    <div>
-      <h2>صحن جمره</h2>
-      <p class="lead">سيخ لحم غنم على الفحم، فوق صاج حار، مع طماط وفلفل مشوي وبقدونس، وثومية وطحينة بيتية.</p>
-      <div class="facts">
-        <div><b>١٠٠٪</b><span>فحم طبيعي</span></div>
-        <div><b>١٢ ساعة</b><span>تتبيل</span></div>
-        <div><b>يومياً</b><span>لحم طازج</span></div>
-      </div>
-      <div class="acts"><a class="btn" href="#menu">شوف المنيو</a><a class="btn ghost" href="#visit">اطلب سفري</a></div>
+      <div class="steps" id="steps"><span>التحضير</span><span>النار</span><span>التقديم</span></div>
+    </div>
+    <div class="view">
+      <canvas id="cv" aria-label="سيخ لحم من التتبيل إلى الجمر إلى الصحن"></canvas>
+      <div class="load" id="load">جاري التحميل</div>
+      <div class="hint" id="hint">انزل ↓</div>
     </div>
   </div>
 </section>
-
-<section class="band menu pad" id="menu">
-  <div class="wrap">
-    <h2>المنيو</h2>
-    <p class="lead">كل الأطباق تنشوي على الفحم عند الطلب.</p>
-    <div class="cats" id="cats"></div>
-    <p class="note">الأسعار للتوضيح.</p>
-  </div>
-</section>
-
-<section class="band visit pad" id="visit">
-  <div class="wrap vgrid">
-    <div>
-      <h2>زورونا</h2>
-      <p class="lead">يومياً من ١ الظهر إلى ١ بعد منتصف الليل.</p>
-      <div class="branches">
-        <div class="br"><b>الرياض: حي الملقا</b><p>طريق أنس بن مالك · ٠٥٥٥٥٥٠١٢٣</p></div>
-        <div class="br"><b>جدة: حي الشاطئ</b><p>طريق الكورنيش · ٠٥٥٥٥٥٠٤٥٦</p></div>
-        <div class="br"><b>الدمام: الشاطئ الغربي</b><p>طريق الخليج · ٠٥٥٥٥٥٠٧٨٩</p></div>
-      </div>
-    </div>
-    <form id="book">
-      <h3>احجز طاولتك</h3>
-      <label>الاسم<input id="b-name" required autocomplete="name"></label>
-      <label>الجوال<input id="b-phone" type="tel" required inputmode="tel" placeholder="05xxxxxxxx"></label>
-      <label>الفرع<select id="b-branch"><option>الرياض: الملقا</option><option>جدة: الشاطئ</option><option>الدمام: الشاطئ الغربي</option></select></label>
-      <label>عدد الأشخاص<select id="b-size"><option>٢</option><option>٣</option><option selected>٤</option><option>٥</option><option>٦</option><option>٨+</option></select></label>
-      <label>التاريخ<input id="b-date" type="date" required></label>
-      <label>الوقت<input id="b-time" type="time" value="20:30" required></label>
-      <button class="btn full" type="submit">تأكيد الحجز</button>
-      <div class="ok" id="ok" hidden></div>
-    </form>
-  </div>
-</section>
-
-<footer class="pad" id="footer"><div class="wrap">
-  <div class="fgrid">
-    <div><a class="logo" href="#top">جمره</a><p>مشاوي على الفحم</p></div>
-    <div><b>تواصل معنا</b><p>٩٢٠٠٥٥٥٥٥ · hello@jamra.sa</p></div>
-    <div><b>تابعنا</b><p>@jamra.grill</p></div>
-  </div>
-  <p class="copyr">© ٢٠٢٦ جمره. جميع الحقوق محفوظة.</p>
-</div></footer>
 </div>
 
 <script>
 {
-const menu=[
- ["المشاوي",[["شيش لحم","مكعبات لحم غنم متبّلة مع بصل وفلفل","٤٨"],["كفتة جمره","سيخين كفتة غنم بالبقدونس والشطّة","٤٢"],["شيش طاووق","صدر دجاج بتتبيلة الزبادي والليمون","٣٨"],["ريش غنم","٤ ريش على الجمر","٦٥"],["مشكّل جمره لشخصين","شيش وكفتة وطاووق وريش مع الصاج والمقبلات","٩٥"]]],
- ["لفّات ومقبلات",[["لفّة جمره","كفتة بالصاج والثومية والخضار المشوية","٢٢"],["لفّة طاووق","طاووق مع ثومية ومخلل","١٩"],["حمّص باللحمة","حمّص بالطحينة ومكعبات لحم مشوي","٢٨"],["متبّل باذنجان","باذنجان على الفحم مع طحينة","١٨"],["سلطة الشوي","طماط وبصل وبقدونس وسماق","١٤"]]]
-];
-document.getElementById('cats').innerHTML=menu.map(([c,items])=>`<div><h3>${c}</h3>${items.map(([n,d,p])=>`<div class="item"><b>${n}</b><em>${p} ر.س</em><small>${d}</small></div>`).join('')}</div>`).join('');
-
 const N=200,cv=document.getElementById('cv'),ctx=cv.getContext('2d');
-const film=document.querySelector('.film'),hdr=document.getElementById('hdr');
-const chs=[...document.querySelectorAll('.ch')],rail=[...document.getElementById('rail').children];
-const bar=document.getElementById('bar'),load=document.getElementById('load'),hint=document.getElementById('hint');
-const imgs=new Array(N);let loaded=0,cur=-1,want=0;
+const film=document.getElementById('film'),panel=document.getElementById('panel');
+const chs=[...document.querySelectorAll('.ch')],steps=[...document.getElementById('steps').children];
+const load=document.getElementById('load'),hint=document.getElementById('hint');
+const looks=[
+  {pb:'#3b1d10',pi:'#fbe9d2',pa:'#f08a3c',pm:'rgba(251,233,210,.75)'},
+  {pb:'#f6e4c9',pi:'#3a1a0c',pa:'#c8441d',pm:'rgba(58,26,12,.72)'},
+  {pb:'#b8361a',pi:'#fff0dc',pa:'#ffc25a',pm:'rgba(255,240,220,.82)'},
+  {pb:'#2f3d22',pi:'#f7ecd6',pa:'#f2a93b',pm:'rgba(247,236,214,.78)'}
+];
+const imgs=new Array(N);let loaded=0,cur=-1,want=0,look=-1;
 const src=i=>`seq/f${String(i).padStart(3,'0')}.jpg`;
 const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-function size(){const r=devicePixelRatio>1?1.5:1;cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;cur=-1;draw()}
+function size(){const r=Math.min(devicePixelRatio||1,1.5);cv.width=cv.clientWidth*r;cv.height=cv.clientHeight*r;cur=-1;draw()}
 function nearest(i){for(let d=0;d<N;d++){if(imgs[i-d]&&imgs[i-d].ok)return imgs[i-d];if(imgs[i+d]&&imgs[i+d].ok)return imgs[i+d]}return null}
 function draw(){
   const i=Math.round(want);if(i===cur)return;
   const im=nearest(i);if(!im)return;
   const W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight;
-  let s,x,y;
-  if(W/H<0.9){s=W/iw*1.55;x=(W-iw*s)/2;y=H*.36-ih*s/2}
-  else{s=Math.max(W/iw,H/ih);x=(W-iw*s)/2;y=(H-ih*s)/2}
-  ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);ctx.drawImage(im,x,y,iw*s,ih*s);
-  if(im.ok&&imgs[i]===im)cur=i;
+  const s=Math.max(W/iw,H/ih),x=(W-iw*s)/2,y=(H-ih*s)/2;
+  ctx.drawImage(im,x,y,iw*s,ih*s);
+  if(imgs[i]===im)cur=i;
 }
 const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 function tick(){
-  hdr.classList.toggle('solid',scrollY>innerHeight*4.4);
   const r=film.getBoundingClientRect(),p=cl(-r.top/(r.height-innerHeight),0,1);
   want=p*(N-1);draw();
-  bar.style.width=(p*100)+'%';
   chs.forEach(c=>c.classList.toggle('off',!(p>=+c.dataset.from&&p<+c.dataset.to)));
-  const a=p<.13?-1:p<.27?0:p<.55?1:2;
-  rail.forEach((s,k)=>s.classList.toggle('act',k===a));
+  const a=p<.12?0:p<.27?1:p<.55?2:3;
+  steps.forEach((s,k)=>s.classList.toggle('act',k===a-1));
+  if(a!==look){look=a;const L=looks[a];for(const k in L)panel.style.setProperty('--'+k,L[k])}
   hint.style.opacity=p>.02?0:1;
 }
-function get(i,first){
+function get(i){
   const im=new Image();im.decoding='async';
-  im.onload=()=>{im.ok=true;loaded++;load.textContent=loaded<N?`جاري التحميل ${toAr(Math.round(loaded/N*100))}٪`:'';if(Math.abs(i-want)<3||first){cur=-1;draw()}};
+  im.onload=()=>{im.ok=true;loaded++;load.textContent=loaded<N?`جاري التحميل ${toAr(Math.round(loaded/N*100))}٪`:'';if(Math.abs(i-want)<4){cur=-1;draw()}};
   im.onerror=()=>{loaded++};
   im.src=src(i);imgs[i]=im;
 }
-get(0,true);
+get(0);
 for(let step=32;step>=1;step=step>>1)for(let i=0;i<N;i+=step)if(!imgs[i])get(i);
 let raf=0;
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
 new ResizeObserver(size).observe(cv);
 tick();
-
-const form=document.getElementById('book'),ok=document.getElementById('ok');
-document.getElementById('b-date').value=new Date(Date.now()+864e5).toISOString().slice(0,10);
-form.addEventListener('submit',e=>{
-  e.preventDefault();
-  ok.textContent=`شكراً ${document.getElementById('b-name').value.trim()}، وصلنا طلب حجزك في فرع ${document.getElementById('b-branch').value} لـ ${document.getElementById('b-size').value} أشخاص. بنتواصل معك على الجوال للتأكيد.`;
-  ok.hidden=false;
-});
 }
 </script>
