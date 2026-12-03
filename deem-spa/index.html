@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ديم سبا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap">
+<style>
+:root{
+  --ivory:#F7F2EA; --paper:#FBF8F3; --sand:#EADFD0; --nude:#D9C2B0; --ink:#2B211C;
+  --muted:#8A7A6E; --gold:#B39064; --gold-soft:#D9C3A0; --line:rgba(43,33,28,.12);
+  --polish:#7A1428;
+  --ar:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --ruqaa:"Aref Ruqaa",serif;
+  --lat:"Cormorant Garamond",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--ivory);color:var(--ink);font-family:var(--ar);font-weight:400;line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+.lat{font-family:var(--lat);font-style:italic;letter-spacing:.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:.8rem;letter-spacing:.08em;color:var(--gold);font-weight:500}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+
+/* intro */
+.intro{position:fixed;inset:0;z-index:100;background:var(--ivory);display:grid;place-items:center;transition:opacity .9s ease .2s,visibility .9s .2s}
+.intro.done{opacity:0;visibility:hidden}
+.intro .mark{text-align:center;animation:rise 1.4s cubic-bezier(.2,.7,.2,1) both}
+.intro .mark b{display:block;font-family:var(--ruqaa);font-size:clamp(4rem,12vw,7rem);line-height:1;color:var(--ink)}
+.intro .mark span{font-family:var(--lat);font-style:italic;letter-spacing:.5em;color:var(--gold);font-size:1rem;padding-inline-start:.5em}
+@keyframes rise{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+
+/* header */
+header{position:fixed;top:0;inset-inline:0;z-index:50;transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(247,242,234,.88);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo b{font-family:var(--ruqaa);font-size:2.1rem;line-height:1;font-weight:700}
+.logo span{font-family:var(--lat);font-style:italic;font-size:.85rem;letter-spacing:.35em;color:var(--gold)}
+.links{display:flex;gap:34px;font-size:.92rem;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 26px;border-radius:999px;font-size:.92rem;font-weight:500;transition:.3s}
+.btn-dark{background:var(--ink);color:var(--ivory)}
+.btn-dark:hover{background:#4a3a31}
+.btn-line{border:1px solid var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--ivory)}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);place-items:center}
+@media(max-width:900px){.links,.nav .btn{display:none}.menu-btn{display:grid}}
+.drawer{position:fixed;inset:0;z-index:60;background:var(--ivory);display:flex;flex-direction:column;justify-content:center;gap:22px;padding:40px;transform:translateY(-100%);visibility:hidden;transition:transform .6s cubic-bezier(.7,0,.2,1),visibility 0s .6s}
+.drawer.open{transform:none;visibility:visible;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.drawer a{font-family:var(--ruqaa);font-size:2.4rem}
+.drawer .close{position:absolute;top:22px;left:24px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line)}
+
+/* hero / try-on */
+.hero{position:relative;padding:96px 0 40px;min-height:100vh;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 30% 45%,rgba(255,255,255,.75),transparent 70%),var(--ivory)}
+.ghost{position:absolute;inset-inline:0;top:46%;transform:translateY(-50%);text-align:center;font-family:var(--ruqaa);font-size:clamp(8rem,22vw,22rem);line-height:1;color:var(--polish);opacity:.07;white-space:nowrap;pointer-events:none;transition:color .7s,opacity .5s}
+.ghost.swap{opacity:0}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;grid-template-areas:'copy stage' 'shelf shelf';gap:18px 56px;align-items:center}
+.hero-copy{grid-area:copy}.stage{grid-area:stage}.shelf{grid-area:shelf}
+.bottles>:first-child{margin-inline-start:auto}.bottles>:last-child{margin-inline-end:auto}
+.hero-copy h1{font-weight:300;font-size:clamp(1.05rem,1.5vw,1.2rem);color:var(--muted);margin:18px 0 8px;line-height:1.9;max-width:34ch}
+.shade{margin:26px 0 6px;min-height:170px}
+.shade small{font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+.shade .name{font-family:var(--ruqaa);font-size:clamp(3.6rem,7vw,6rem);line-height:1.15;color:var(--polish);transition:color .6s;display:block}
+.shade .en{font-family:var(--lat);font-style:italic;font-size:1.25rem;color:var(--gold)}
+.shade p{font-size:.95rem;color:var(--muted);max-width:40ch;margin-top:6px}
+.shade .name,.shade .en,.shade p{transition:opacity .35s,transform .35s,color .6s}
+.shade.swap .name,.shade.swap .en,.shade.swap p{opacity:0;transform:translateY(8px)}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.8rem;color:var(--muted);background:rgba(255,255,255,.5)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--polish);transition:background .6s}
+
+.stage{position:relative;justify-self:center;width:min(100%,410px,calc((100vh - 300px)*.75))}
+.arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--sand);box-shadow:0 40px 80px -40px rgba(70,45,30,.45),0 0 0 1px rgba(179,144,100,.25)}
+.arch::after{content:"";position:absolute;inset:12px;border-radius:999px 999px 20px 20px;border:1px solid rgba(255,255,255,.55);pointer-events:none}
+.arch canvas,.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s ease}
+.arch canvas.off{opacity:0}
+.stage .tag{position:absolute;bottom:34px;inset-inline-start:-34px;background:var(--paper);border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(70,45,30,.35);display:flex;gap:12px;align-items:center;font-size:.82rem}
+.stage .tag b{display:block;font-weight:600;font-size:.9rem}
+.stage .tag i{width:38px;height:38px;border-radius:50%;background:var(--polish);box-shadow:inset -6px -6px 12px rgba(0,0,0,.25),inset 6px 6px 10px rgba(255,255,255,.35);transition:background .6s}
+
+.shelf{position:relative;min-width:0}
+.shelf-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:10px}
+.shelf-head small{color:var(--muted);font-size:.82rem}
+.bottles{display:flex;gap:18px;align-items:flex-end;overflow-x:auto;padding:18px 6px 18px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.bottles::-webkit-scrollbar{display:none}
+.bottle{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;gap:8px;scroll-snap-align:center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bottle .cap{width:22px;height:40px;border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#1c1613,#4a3a31 45%,#1c1613)}
+.bottle .neck{width:30px;height:6px;background:linear-gradient(90deg,#9c7a4e,#e8d3a9 50%,#9c7a4e);margin-top:-8px}
+.bottle .glass{width:50px;height:54px;border-radius:12px 12px 14px 14px;background:var(--c);position:relative;box-shadow:inset 0 -8px 14px rgba(0,0,0,.25),0 10px 16px -8px rgba(0,0,0,.35);margin-top:-8px}
+.bottle .glass::before{content:"";position:absolute;top:8px;right:9px;width:7px;height:30px;border-radius:6px;background:rgba(255,255,255,.55)}
+.bottle span{font-size:.72rem;color:var(--muted);white-space:nowrap;transition:color .3s}
+.bottle:hover{transform:translateY(-6px)}
+.bottle.on{transform:translateY(-12px)}
+.bottle.on span{color:var(--ink);font-weight:600}
+.bottle.on .glass{outline:1.5px solid var(--gold);outline-offset:4px}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.marquee .track{display:flex;gap:56px;width:max-content;padding:22px 0;animation:mq 38s linear infinite;font-family:var(--ruqaa);font-size:1.6rem;color:var(--ink)}
+.marquee .track span{display:flex;align-items:center;gap:56px}
+.marquee .track span::after{content:"✦";font-size:.9rem;color:var(--gold)}
+@keyframes mq{to{transform:translateX(50%)}}
+
+section{padding:120px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head h2{font-family:var(--ruqaa);font-weight:400;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.5;margin-top:12px}
+.sec-head p{max-width:42ch;color:var(--muted)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:70px;align-items:center}
+.about-img{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/11;background:var(--sand)}
+.about-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.about-img.in img{transform:scale(1)}
+.about-copy h2{font-family:var(--ruqaa);font-weight:400;font-size:clamp(2.2rem,4vw,3.2rem);line-height:1.3;margin:14px 0 18px}
+.about-copy p{color:var(--muted);margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px;border-top:1px solid var(--line);padding-top:26px}
+.stats b{display:block;font-family:var(--lat);font-size:2.6rem;line-height:1;font-weight:500}
+.stats span{font-size:.82rem;color:var(--muted)}
+
+/* services */
+.svc-list{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:70px 1.1fr 1.4fr auto;gap:24px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .4s,background .4s}
+.svc:hover{padding-inline:18px;background:var(--paper)}
+.svc .n{font-family:var(--lat);font-style:italic;color:var(--gold);font-size:1.2rem}
+.svc h3{font-family:var(--ruqaa);font-weight:400;font-size:1.9rem;line-height:1.2}
+.svc h3 small{display:block;font-family:var(--lat);font-style:italic;font-size:.95rem;color:var(--muted)}
+.svc p{color:var(--muted);font-size:.93rem}
+.svc .pr{text-align:left;white-space:nowrap}
+.svc .pr b{font-family:var(--lat);font-size:1.9rem;font-weight:500}
+.svc .pr small{display:block;color:var(--muted);font-size:.78rem}
+
+/* ritual builder */
+.ritual{background:var(--ink);color:var(--ivory);border-radius:36px;padding:70px;position:relative;overflow:hidden}
+.ritual::before{content:"ديم";position:absolute;left:-30px;bottom:-110px;font-family:var(--ruqaa);font-size:22rem;line-height:1;color:rgba(255,255,255,.035);pointer-events:none}
+.ritual .sec-head p{color:#B9AA9C}
+.ritual .eyebrow{color:var(--gold-soft)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.step h4{font-weight:500;font-size:.85rem;color:var(--gold-soft);margin-bottom:14px;letter-spacing:.04em}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:right;padding:16px 18px;border:1px solid rgba(255,255,255,.14);border-radius:16px;font-size:.93rem;transition:.25s}
+.opt small{color:#B9AA9C;font-size:.78rem;white-space:nowrap}
+.opt:hover{border-color:rgba(255,255,255,.35)}
+.opt.on{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
+.opt.on small{color:var(--muted)}
+.summary{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:30px}
+.summary .tot{display:flex;gap:40px}
+.summary .tot small{display:block;color:#B9AA9C;font-size:.8rem}
+.summary .tot b{font-family:var(--lat);font-size:2.6rem;font-weight:500;line-height:1.1}
+.summary .chosen{color:#B9AA9C;font-size:.88rem;flex-basis:100%;order:3}
+.btn-light{background:var(--ivory);color:var(--ink)}
+.btn-light:hover{background:var(--gold-soft)}
+
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pack{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:38px 32px;display:flex;flex-direction:column;gap:14px;transition:transform .4s,box-shadow .4s}
+.pack:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(70,45,30,.45)}
+.pack .lat{color:var(--gold)}
+.pack h3{font-family:var(--ruqaa);font-weight:400;font-size:2.2rem;line-height:1.2}
+.pack ul{list-style:none;display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.92rem;flex:1}
+.pack li::before{content:"—";color:var(--gold);margin-inline-end:10px}
+.pack .price{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--line);padding-top:18px}
+.pack .price b{font-family:var(--lat);font-size:2.4rem;font-weight:500;line-height:1}
+.pack.feat{background:linear-gradient(160deg,#EFE3D3,#E3D0BA);border-color:transparent}
+
+/* quote */
+.quote{text-align:center;padding:130px 0}
+.quote blockquote{font-family:var(--ruqaa);font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.5;max-width:20ch;margin:0 auto}
+.quote cite{display:block;margin-top:22px;font-style:normal;color:var(--muted);font-size:.9rem}
+
+/* reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rev{border-top:1px solid var(--ink);padding-top:24px}
+.rev .stars{color:var(--gold);letter-spacing:4px;font-size:.9rem}
+.rev p{margin:12px 0 16px;font-size:1rem}
+.rev b{font-weight:600;font-size:.9rem}
+.rev small{color:var(--muted);font-size:.8rem;margin-inline-start:6px}
+
+/* booking */
+.book{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:start}
+.book-card{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:40px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field label{font-size:.82rem;color:var(--muted)}
+.field input,.field select{width:100%;min-width:0;height:52px;border:1px solid var(--line);border-radius:14px;background:var(--ivory);padding:0 16px;font:inherit;color:var(--ink);outline:none;transition:border .25s}
+.field input:focus,.field select:focus{border-color:var(--gold)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chosen-shade{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--ivory);border:1px dashed var(--gold-soft);margin-bottom:18px;font-size:.9rem}
+.chosen-shade i{width:26px;height:26px;border-radius:50%;background:var(--polish);transition:background .6s}
+.info-list{display:flex;flex-direction:column;gap:22px;margin-top:30px}
+.info-list div{display:flex;gap:16px;align-items:flex-start}
+.info-list svg{flex:none;margin-top:5px}
+.info-list b{display:block;font-weight:600}
+.info-list span{color:var(--muted);font-size:.93rem}
+
+footer{border-top:1px solid var(--line);padding:50px 0 40px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot small{color:var(--muted)}
+.social{display:flex;gap:10px}
+.social a{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+.social a:hover{background:var(--ink);color:var(--ivory)}
+
+.float-wa{position:fixed;bottom:22px;left:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--ink);color:var(--ivory);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:1000px){
+  .hero{padding-top:100px}
+  .hero-grid,.about-grid,.book{grid-template-columns:minmax(0,1fr);gap:40px}
+  .hero-grid{grid-template-areas:'stage' 'shelf' 'copy';gap:10px}
+  .stage{width:min(100%,360px)}
+  .shelf-head small{display:none}
+  .stage .tag{inset-inline-start:-8px}
+  .shade{min-height:0;margin-top:6px}
+  .ghost{top:30%}
+  .steps,.packs,.reviews{grid-template-columns:1fr}
+  .ritual{padding:44px 26px;border-radius:28px}
+  .svc{grid-template-columns:44px 1fr auto;gap:8px 16px}
+  .svc p{grid-column:2/4}
+  section{padding:84px 0}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 32px)}
+  .stats b{font-size:2rem}
+  .summary .tot{gap:26px}
+  .row2{grid-template-columns:1fr}
+  .book-card{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro"><div class="mark"><b>ديم</b><span>DEEM SPA</span></div></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><b>ديم</b><span>SPA</span></a>
+    <nav class="links">
+      <a href="#tryon">جرّبي اللون</a>
+      <a href="#services">الخدمات</a>
+      <a href="#ritual">صمّمي جلستك</a>
+      <a href="#packages">الباقات</a>
+      <a href="#book">الحجز</a>
+    </nav>
+    <a href="#book" class="btn btn-dark">احجزي موعدك</a>
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة"><svg width="18" height="12" viewBox="0 0 18 12"><path d="M0 1h18M0 6h18M6 11h12" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <button class="close" id="closeBtn" aria-label="إغلاق">✕</button>
+  <a href="#tryon">جرّبي اللون</a><a href="#services">الخدمات</a><a href="#ritual">صمّمي جلستك</a><a href="#packages">الباقات</a><a href="#book">الحجز</a>
+</div>
+
+<main id="top">
+<!-- HERO / TRY-ON -->
+<section class="hero" id="tryon">
+  <div class="ghost" id="ghost">عنّاب</div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">جرّبي قبل لا تحجزين</span>
+      <h1>شوفي اللون على يدك قبل ما تلمس الفرشاة ظفرك. اختاري من مجموعة ألوان ديم، واحجزي جلستك باللون الي عجبك.</h1>
+      <div class="shade" id="shade">
+        <small>اللون المختار</small>
+        <span class="name" id="shName">عنّاب</span>
+        <span class="en" id="shEn">Jujube</span>
+        <p id="shDesc">أحمر داكن دافئ بلمعة مخملية، أناقة ما تغيب عن المناسبات.</p>
+      </div>
+      <div class="meta-row">
+        <span class="pill">جل يدوم ٣ أسابيع</span>
+        <span class="pill">تركيبات خالية من ١٠ مواد ضارة</span>
+        <span class="pill">أدوات معقّمة لكل عميلة</span>
+      </div>
+      <div class="cta-row">
+        <a href="#book" class="btn btn-dark" id="bookShade"><span class="dot" id="ctaDot"></span>احجزي بهذا اللون</a>
+        <a href="#services" class="btn btn-line">كل الخدمات</a>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="arch" id="arch">
+        <img src="hand.jpg" alt="يد بأظافر مطلية" id="handImg">
+        <canvas id="cvA" width="1200" height="1600"></canvas>
+        <canvas id="cvB" width="1200" height="1600" class="off"></canvas>
+      </div>
+      <div class="tag"><i id="tagDot"></i><div><b id="tagName">عنّاب</b>مانيكير جل · ٦٠ دقيقة</div></div>
+    </div>
+    <div class="shelf">
+      <div class="shelf-head"><span class="eyebrow">مجموعة ألوان ديم</span><small>اضغطي على أي علبة</small></div>
+      <div class="bottles" id="bottles"></div>
+    </div>
+  </div>
+
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-img reveal" id="aboutImg"><img src="interior.jpg" alt="صالة الاسترخاء في ديم سبا"></div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">عن ديم</span>
+      <h2>مساحة هادية،<br>صُممت لكِ أنتِ</h2>
+      <p>اسمنا من «الديمة»، المطر الهادي الي يجي بخير. وهذا الإحساس الي نبيه لكل عميلة: تدخلين متعبة، وتطلعين خفيفة.</p>
+      <p>فريق نسائي متخصص، ومنتجات عالمية مختارة، وتفاصيل صغيرة تهتم فيك من أول فنجال قهوة لين آخر لمسة.</p>
+      <div class="stats">
+        <div><b data-count="12">0</b><span>خبيرة تجميل</span></div>
+        <div><b data-count="40">0</b><span>لون حصري</span></div>
+        <div><b data-count="4.9" data-dec="1">0</b><span>تقييم العميلات</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">قائمة الخدمات</span><h2>عناية من الرأس<br>لأطراف الأصابع</h2></div>
+      <p>كل الخدمات تشمل قهوة سعودية وتمر، وغرفة خاصة عند الطلب.</p>
+    </div>
+    <div class="svc-list reveal">
+      <div class="svc"><span class="n">01</span><h3>مانيكير جل<small>Gel Manicure</small></h3><p>تنظيف وتشكيل وعناية بالجلد، مع لون من مجموعة ديم يدوم لين ٣ أسابيع.</p><div class="pr"><b>180</b><small>ريال · ٦٠ دقيقة</small></div></div>
+      <div class="svc"><span class="n">02</span><h3>باديكير ملكي<small>Royal Pedicure</small></h3><p>نقع بالحليب والورد، تقشير، مساج للقدم والساق، ولون من اختيارك.</p><div class="pr"><b>220</b><small>ريال · ٧٥ دقيقة</small></div></div>
+      <div class="svc"><span class="n">03</span><h3>حمّام مغربي<small>Moroccan Hammam</small></h3><p>صابون بلدي وكيس تقشير ولفافة غسول، مع بخار دافئ ينعش البشرة.</p><div class="pr"><b>350</b><small>ريال · ٩٠ دقيقة</small></div></div>
+      <div class="svc"><span class="n">04</span><h3>مساج الاسترخاء<small>Signature Massage</small></h3><p>زيوت دافئة بخلاصة العود والورد الطائفي، وضغط تختارينه أنتِ.</p><div class="pr"><b>380</b><small>ريال · ٦٠ دقيقة</small></div></div>
+      <div class="svc"><span class="n">05</span><h3>هيدرافيشل<small>HydraFacial</small></h3><p>تنظيف عميق وترطيب ونضارة فورية، يناسب قبل المناسبات بيوم.</p><div class="pr"><b>450</b><small>ريال · ٥٠ دقيقة</small></div></div>
+      <div class="svc"><span class="n">06</span><h3>علاج الشعر<small>Hair Ritual</small></h3><p>حمام زيت وماسك بروتين وتصفيف ناعم يرجع للشعر لمعته.</p><div class="pr"><b>250</b><small>ريال · ٦٠ دقيقة</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL BUILDER -->
+<section id="ritual" style="padding-top:0">
+  <div class="wrap">
+    <div class="ritual reveal">
+      <div class="sec-head">
+        <div><span class="eyebrow">صمّمي جلستك</span><h2>رتّبي يومك<br>على مزاجك</h2></div>
+        <p>اختاري خطوة من كل مرحلة، ونحسب لك الوقت والسعر على طول، وترسلين الطلب بضغطة.</p>
+      </div>
+      <div class="steps" id="steps"></div>
+      <div class="summary">
+        <div class="tot"><div><small>المدة</small><b id="tTime">0</b> <small style="display:inline">دقيقة</small></div><div><small>الإجمالي</small><b id="tPrice">0</b> <small style="display:inline">ريال</small></div></div>
+        <a class="btn btn-light" id="ritualBtn" href="#" target="_blank" rel="noopener">أرسلي الطلب عبر واتساب</a>
+        <div class="chosen" id="chosen">اختاري خطوة واحدة على الأقل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><span class="eyebrow">الباقات</span><h2>لحظات تستاهل<br>تنحجز لها</h2></div>
+      <p>باقات جاهزة للمناسبات والجمعات، وتقدرين تعدلين عليها بالتواصل معنا.</p>
+    </div>
+    <div class="packs">
+      <div class="pack reveal"><span class="lat">Deem Escape</span><h3>استرخاء ديم</h3><ul><li>مساج الاسترخاء ٦٠ دقيقة</li><li>مانيكير جل بلون من اختيارك</li><li>شاي أعشاب وحلا</li></ul><div class="price"><b>490</b><span>ريال</span></div><a href="#book" class="btn btn-line">احجزي الباقة</a></div>
+      <div class="pack feat reveal"><span class="lat">The Bride</span><h3>باقة العروس</h3><ul><li>حمّام مغربي وهيدرافيشل</li><li>مانيكير وباديكير ملكي</li><li>علاج الشعر وجلسة تصوير خفيفة</li><li>غرفة خاصة لكِ ولصديقاتك</li></ul><div class="price"><b>1,650</b><span>ريال</span></div><a href="#book" class="btn btn-dark">احجزي الباقة</a></div>
+      <div class="pack reveal"><span class="lat">Girls Day</span><h3>جلسة صديقات</h3><ul><li>لثلاث أشخاص</li><li>مانيكير وباديكير لكل وحدة</li><li>ضيافة وطاولة تصوير</li></ul><div class="price"><b>1,100</b><span>ريال</span></div><a href="#book" class="btn btn-line">احجزي الباقة</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="quote reveal"><div class="wrap"><blockquote>«الجمال يبدأ لحظة ما تقررين إنك تستاهلين وقت لنفسك»</blockquote><cite>— ديم سبا</cite></div></div>
+
+<!-- REVIEWS -->
+<section id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal"><div><span class="eyebrow">آراء العميلات</span><h2>كلامهن عنّا</h2></div></div>
+    <div class="reviews">
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>جربت لون «ورد طائفي» بالموقع قبل الحجز، وطلع على يدي نفس الي شفته بالضبط. صرت أختار كل مرة من هنا.</p><b>نوف</b><small>عميلة دائمة</small></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>المكان هادي ونظيف بشكل مو طبيعي، والحمّام المغربي عندهم أفضل تجربة سويتها.</p><b>ريم</b><small>حجزت باقة استرخاء</small></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>سويت باقة العروس معهم، كل شي كان مرتب ومن غير أي توتر. شكراً ديم.</p><b>لمى</b><small>باقة العروس</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" style="padding-top:20px">
+  <div class="wrap book">
+    <div class="reveal">
+      <span class="eyebrow">الحجز</span>
+      <div class="sec-head" style="margin-bottom:10px"><h2>احجزي موعدك<br>بخطوة وحدة</h2></div>
+      <p style="color:var(--muted);max-width:40ch">عبّي البيانات، ويوصلنا طلبك على واتساب ونأكد لك الموعد خلال دقائق.</p>
+      <div class="info-list">
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B39064" stroke-width="1.5"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p><b>الموقع</b><span>الرياض، حي الياسمين</span></p></div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B39064" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><p><b>أوقات العمل</b><span>يومياً من ١١ صباحاً إلى ١١ مساءً</span></p></div>
+        <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B39064" stroke-width="1.5"><path d="M4 5h16v14H4z"/><path d="M4 7l8 6 8-6"/></svg><p><b>للنساء فقط</b><span>فريق نسائي بالكامل وخصوصية تامة</span></p></div>
+      </div>
+    </div>
+    <form class="book-card reveal" id="bookForm">
+      <div class="chosen-shade"><i id="formDot"></i><span>اللون المختار: <b id="formShade">عنّاب</b></span></div>
+      <div class="field"><label for="fName">الاسم</label><input id="fName" required placeholder="اسمك الكريم"></div>
+      <div class="field"><label for="fSvc">الخدمة</label>
+        <select id="fSvc"><option>مانيكير جل</option><option>باديكير ملكي</option><option>حمّام مغربي</option><option>مساج الاسترخاء</option><option>هيدرافيشل</option><option>علاج الشعر</option><option>باقة استرخاء ديم</option><option>باقة العروس</option><option>جلسة صديقات</option></select></div>
+      <div class="row2">
+        <div class="field"><label for="fDate">التاريخ</label><input id="fDate" type="date" required></div>
+        <div class="field"><label for="fTime">الوقت</label><select id="fTime"><option>١١:٠٠ ص</option><option>١:٠٠ م</option><option>٣:٠٠ م</option><option>٥:٠٠ م</option><option>٧:٠٠ م</option><option>٩:٠٠ م</option></select></div>
+      </div>
+      <button class="btn btn-dark" style="width:100%;height:56px" type="submit">تأكيد الحجز عبر واتساب</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a href="#top" class="logo"><b>ديم</b><span>SPA</span></a>
+    <small>© ٢٠٢٦ ديم سبا. جميع الحقوق محفوظة.</small>
+    <div class="social">
+      <a href="#" aria-label="انستقرام"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+      <a href="#" aria-label="تيك توك"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.8 2.4 4.6 5 5"/></svg></a>
+      <a href="#" aria-label="سناب شات"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c3 0 5 2.2 5 5v3l2 .8-1.6 1.4c.6 1.6 2 2.6 3.6 3-1 .8-2.4.8-3 1.2-.3.8-.3 1.6-1.4 1.6-1 0-1.8-.6-4.6-.6S8 19.6 7 19.6c-1.1 0-1.1-.8-1.4-1.6-.6-.4-2-.4-3-1.2 1.6-.4 3-1.4 3.6-3L4.6 11.8l2-.8V8c0-2.8 2-5 5.4-5z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" id="floatWa" href="#" target="_blank" rel="noopener" aria-label="واتساب"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>
+
+<script>
+// رقم واتساب السبا (غيّريه لرقم العميل)
+const WA='966500000000';
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+document.getElementById('floatWa').href=wa('السلام عليكم، حابة أستفسر عن خدمات ديم سبا');
+
+/* ---------- shades ---------- */
+const SHADES=[
+  {ar:'عنّاب',en:'Jujube',c:'#7A1428',d:'أحمر داكن دافئ بلمعة مخملية، أناقة ما تغيب عن المناسبات.'},
+  {ar:'ورد طائفي',en:'Taif Rose',c:'#C46A7A',d:'وردي ناعم مستوحى من ورد الطائف، رقيق ويناسب كل يوم.'},
+  {ar:'زعفران',en:'Saffron',c:'#B5482A',d:'برتقالي محمر دافئ، جريء ويضوي مع الذهب.'},
+  {ar:'تمر سكري',en:'Sukkari Date',c:'#7B4426',d:'بني عسلي دافئ مثل لون التمر، فخم وهادي.'},
+  {ar:'قهوة',en:'Arabic Coffee',c:'#B48A62',d:'بيج ذهبي بلون القهوة السعودية، نود راقي للدوام.'},
+  {ar:'لؤلؤ',en:'Gulf Pearl',c:'#E9D9CF',d:'أبيض لؤلؤي بلمعة خفيفة، مستوحى من لؤلؤ الخليج.'},
+  {ar:'رمّان',en:'Pomegranate',c:'#A1162E',d:'أحمر كلاسيكي صافي، اللون الي ما يخيب أبداً.'},
+  {ar:'عود',en:'Oud',c:'#3A211B',d:'بني غامق قريب من الأسود، غامض وفخم مثل ريحة العود.'},
+  {ar:'ليل نجد',en:'Najd Night',c:'#1F2540',d:'كحلي عميق مثل سما نجد بالليل، لمن تحب التميّز.'},
+  {ar:'نخيل',en:'Palm',c:'#2F4A36',d:'أخضر زيتوني داكن، هادي وغير متوقع.'},
+  {ar:'حنّاء',en:'Henna',c:'#8E3B1E',d:'لون الحنّا بعد ما يثبت، دافئ ويحمل ذكريات العيد.'},
+  {ar:'مشمش',en:'Apricot',c:'#E39A7E',d:'خوخي فاتح منعش، يحلّي اليد بالصيف.'}
+];
+const bottles=document.getElementById('bottles');
+SHADES.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='bottle';b.style.setProperty('--c',s.c);b.setAttribute('aria-label',s.ar);
+  b.innerHTML='<div class="cap"></div><div class="neck"></div><div class="glass"></div><span>'+s.ar+'</span>';
+  b.onclick=()=>pick(i,true);bottles.appendChild(b);
+});
+
+/* ---------- canvas recolor ---------- */
+const cvA=document.getElementById('cvA'),cvB=document.getElementById('cvB');
+let base=null,mask=null,box=null,front=cvA,ready=false,pending=0;
+function load(src){return new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src})}
+Promise.all([load('hand.jpg'),load('nails.png')]).then(([h,m])=>{
+  const W=1200,H=1600,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(h,0,0,W,H);base=x.getImageData(0,0,W,H);
+  x.clearRect(0,0,W,H);x.drawImage(m,0,0,W,H);const md=x.getImageData(0,0,W,H).data;
+  mask=new Uint8ClampedArray(W*H);let x0=W,y0=H,x1=0,y1=0;
+  for(let i=0;i<W*H;i++){const v=md[i*4];mask[i]=v;if(v>2){const px=i%W,py=(i/W)|0;if(px<x0)x0=px;if(px>x1)x1=px;if(py<y0)y0=py;if(py>y1)y1=py}}
+  box={x0,y0,x1,y1};
+  [cvA,cvB].forEach(cv=>cv.getContext('2d').putImageData(base,0,0));
+  ready=true;paint(cvA,SHADES[pending].c);document.getElementById('handImg').style.opacity=0;
+}).catch(()=>{});
+function hex(c){return[1,3,5].map(k=>parseInt(c.slice(k,k+2),16))}
+function paint(cv,color){
+  const [tr,tg,tb]=hex(color),W=1200,src=base.data;
+  const ctx=cv.getContext('2d');const {x0,y0,x1,y1}=box;const w=x1-x0+1,h=y1-y0+1;
+  const out=ctx.createImageData(w,h),o=out.data;
+  const light=(tr*.299+tg*.587+tb*.114)>170;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const gi=(y+y0)*W+(x+x0),si=gi*4,di=(y*w+x)*4,m=mask[gi]/255;
+    const r=src[si],g=src[si+1],b=src[si+2];
+    if(m<=0){o[di]=r;o[di+1]=g;o[di+2]=b;o[di+3]=255;continue}
+    const L=(r*.299+g*.587+b*.114)/242;
+    const k=Math.pow(Math.min(L,1.08),light?1.2:1.7);
+    const sp=Math.max(0,L*242-234)*(light?1.2:4.2);
+    const nr=Math.min(255,tr*k+sp),ng=Math.min(255,tg*k+sp),nb=Math.min(255,tb*k+sp);
+    o[di]=r+(nr-r)*m;o[di+1]=g+(ng-g)*m;o[di+2]=b+(nb-b)*m;o[di+3]=255;
+  }
+  ctx.putImageData(base,0,0);ctx.putImageData(out,x0,y0);
+}
+function swapCanvas(color){
+  if(!ready)return;
+  const back=front===cvA?cvB:cvA;paint(back,color);
+  back.classList.remove('off');front.classList.add('off');front=back;
+}
+
+/* ---------- pick shade ---------- */
+const $=id=>document.getElementById(id);
+let cur=0;
+function pick(i,user){
+  cur=i;pending=i;const s=SHADES[i];
+  document.querySelectorAll('.bottle').forEach((b,k)=>b.classList.toggle('on',k===i));
+  document.documentElement.style.setProperty('--polish',s.c);
+  const sh=$('shade'),gh=$('ghost');sh.classList.add('swap');gh.classList.add('swap');
+  setTimeout(()=>{$('shName').textContent=s.ar;$('shEn').textContent=s.en;$('shDesc').textContent=s.d;gh.textContent=s.ar;
+    $('tagName').textContent=s.ar;$('formShade').textContent=s.ar;sh.classList.remove('swap');gh.classList.remove('swap')},300);
+  swapCanvas(s.c);
+  if(user){const el=bottles.children[i];bottles.scrollTo({left:el.offsetLeft-bottles.clientWidth/2+el.clientWidth/2,behavior:'smooth'})}
+}
+pick(0,false);
+// auto-play shades until the visitor picks one
+let auto=setInterval(()=>pick((cur+1)%SHADES.length,false),3200);
+bottles.addEventListener('click',()=>{clearInterval(auto)},{once:true});
+
+/* ---------- marquee ---------- */
+const words=['مانيكير','باديكير','حمّام مغربي','مساج','هيدرافيشل','علاج الشعر','باقة العروس'];
+$('mq').innerHTML=[...words,...words,...words,...words].map(w=>'<span>'+w+'</span>').join('');
+
+/* ---------- ritual builder ---------- */
+const STEPS=[
+  {t:'١. البداية',o:[['حمّام مغربي',350,90],['بخار وتقشير خفيف',190,40],['بدون',0,0]]},
+  {t:'٢. الاسترخاء',o:[['مساج الاسترخاء',380,60],['هيدرافيشل',450,50],['علاج الشعر',250,60]]},
+  {t:'٣. اللمسة الأخيرة',o:[['مانيكير جل',180,60],['مانيكير وباديكير',360,120],['بدون',0,0]]}
+];
+const sel=[0,0,0];
+const stepsEl=$('steps');
+STEPS.forEach((s,si)=>{
+  const d=document.createElement('div');d.className='step';d.innerHTML='<h4>'+s.t+'</h4><div class="opts"></div>';
+  const box=d.querySelector('.opts');
+  s.o.forEach((o,oi)=>{const b=document.createElement('button');b.type='button';b.className='opt';
+    b.innerHTML='<span>'+o[0]+'</span><small>'+(o[1]?o[1]+' ريال · '+o[2]+' د':'—')+'</small>';
+    b.onclick=()=>{sel[si]=oi;render()};box.appendChild(b)});
+  stepsEl.appendChild(d);
+});
+let shown={p:0,t:0};
+function tween(el,from,to){const st=performance.now();const f=n=>{const p=Math.min(1,(n-st)/600),v=from+(to-from)*(1-Math.pow(1-p,3));el.textContent=Math.round(v).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function render(){
+  let p=0,t=0,names=[];
+  STEPS.forEach((s,si)=>{const o=s.o[sel[si]];p+=o[1];t+=o[2];if(o[1])names.push(o[0]);
+    stepsEl.children[si].querySelectorAll('.opt').forEach((b,k)=>b.classList.toggle('on',k===sel[si]))});
+  tween($('tPrice'),shown.p,p);tween($('tTime'),shown.t,t);shown={p,t};
+  const nail=names.some(n=>n.includes('مانيكير'));
+  $('chosen').textContent=names.length?'جلستك: '+names.join(' ← ')+(nail?' · باللون «'+SHADES[cur].ar+'»':''):'اختاري خطوة واحدة على الأقل';
+  $('ritualBtn').href=wa('السلام عليكم، حابة أحجز جلسة مخصصة في ديم سبا:\n'+names.join(' + ')+(nail?'\nاللون: '+SHADES[cur].ar:'')+'\nالمدة: '+t+' دقيقة\nالإجمالي: '+p+' ريال');
+}
+render();
+
+/* ---------- booking ---------- */
+$('bookShade').addEventListener('click',()=>{clearInterval(auto)});
+$('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const msg='السلام عليكم، حابة أحجز موعد في ديم سبا:\nالاسم: '+$('fName').value+'\nالخدمة: '+$('fSvc').value+'\nاللون: '+SHADES[cur].ar+'\nالتاريخ: '+$('fDate').value+'\nالوقت: '+$('fTime').value;
+  window.open(wa(msg),'_blank');
+});
+const today=new Date();$('fDate').min=today.toISOString().slice(0,10);
+
+/* ---------- ui ---------- */
+window.addEventListener('load',()=>setTimeout(()=>$('intro').classList.add('done'),900));
+setTimeout(()=>$('intro').classList.add('done'),3000);
+const hdr=$('hdr');addEventListener('scroll',()=>hdr.classList.toggle('solid',scrollY>30),{passive:true});
+$('menuBtn').onclick=()=>$('drawer').classList.add('open');
+$('closeBtn').onclick=()=>$('drawer').classList.remove('open');
+document.querySelectorAll('#drawer a').forEach(a=>a.onclick=()=>$('drawer').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count,dec=+el.dataset.dec||0,st=performance.now();
+    const f=n=>{const p=Math.min(1,(n-st)/1400);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
