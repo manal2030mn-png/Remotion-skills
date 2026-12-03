@@ -11,7 +11,7 @@
 :root{
   --ivory:#F7F2EA; --paper:#FBF8F3; --sand:#EADFD0; --nude:#D9C2B0; --ink:#2B211C;
   --muted:#8A7A6E; --gold:#B39064; --gold-soft:#D9C3A0; --line:rgba(43,33,28,.12);
-  --polish:#7A1428;
+  --polish:#5A0A1A;
   --ar:"IBM Plex Sans Arabic",system-ui,sans-serif;
   --ruqaa:"Aref Ruqaa",serif;
   --lat:"Cormorant Garamond",serif;
@@ -261,16 +261,16 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px}
 <main id="top">
 <!-- HERO / TRY-ON -->
 <section class="hero" id="tryon">
-  <div class="ghost" id="ghost">عنّاب</div>
+  <div class="ghost" id="ghost">برغندي</div>
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">جرّبي قبل لا تحجزين</span>
       <h1>شوفي اللون على يدك قبل ما تلمس الفرشاة ظفرك. اختاري من مجموعة ألوان ديم، واحجزي جلستك باللون الي عجبك.</h1>
       <div class="shade" id="shade">
         <small>اللون المختار</small>
-        <span class="name" id="shName">عنّاب</span>
-        <span class="en" id="shEn">Jujube</span>
-        <p id="shDesc">أحمر داكن دافئ بلمعة مخملية، أناقة ما تغيب عن المناسبات.</p>
+        <span class="name" id="shName">برغندي</span>
+        <span class="en" id="shEn">Burgundy</span>
+        <p id="shDesc">أحمر غامق مخملي، فخامة هادية تناسب كل المناسبات.</p>
       </div>
       <div class="meta-row">
         <span class="pill">جل يدوم ٣ أسابيع</span>
@@ -289,7 +289,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px}
         <canvas id="cvA" width="1200" height="1600"></canvas>
         <canvas id="cvB" width="1200" height="1600" class="off"></canvas>
       </div>
-      <div class="tag"><i id="tagDot"></i><div><b id="tagName">عنّاب</b>مانيكير جل · ٦٠ دقيقة</div></div>
+      <div class="tag"><i id="tagDot"></i><div><b id="tagName">برغندي</b>مانيكير جل · ٦٠ دقيقة</div></div>
     </div>
     <div class="shelf">
       <div class="shelf-head"><span class="eyebrow">مجموعة ألوان ديم</span><small>اضغطي على أي علبة</small></div>
@@ -377,7 +377,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px}
   <div class="wrap">
     <div class="sec-head reveal"><div><span class="eyebrow">آراء العميلات</span><h2>كلامهن عنّا</h2></div></div>
     <div class="reviews">
-      <div class="rev reveal"><div class="stars">★★★★★</div><p>جربت لون «ورد طائفي» بالموقع قبل الحجز، وطلع على يدي نفس الي شفته بالضبط. صرت أختار كل مرة من هنا.</p><b>نوف</b><small>عميلة دائمة</small></div>
+      <div class="rev reveal"><div class="stars">★★★★★</div><p>جربت لون «برغندي» بالموقع قبل الحجز، وطلع على يدي نفس الي شفته بالضبط. صرت أختار كل مرة من هنا.</p><b>نوف</b><small>عميلة دائمة</small></div>
       <div class="rev reveal"><div class="stars">★★★★★</div><p>المكان هادي ونظيف بشكل مو طبيعي، والحمّام المغربي عندهم أفضل تجربة سويتها.</p><b>ريم</b><small>حجزت باقة استرخاء</small></div>
       <div class="rev reveal"><div class="stars">★★★★★</div><p>سويت باقة العروس معهم، كل شي كان مرتب ومن غير أي توتر. شكراً ديم.</p><b>لمى</b><small>باقة العروس</small></div>
     </div>
@@ -398,7 +398,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px}
       </div>
     </div>
     <form class="book-card reveal" id="bookForm">
-      <div class="chosen-shade"><i id="formDot"></i><span>اللون المختار: <b id="formShade">عنّاب</b></span></div>
+      <div class="chosen-shade"><i id="formDot"></i><span>اللون المختار: <b id="formShade">برغندي</b></span></div>
       <div class="field"><label for="fName">الاسم</label><input id="fName" required placeholder="اسمك الكريم"></div>
       <div class="field"><label for="fSvc">الخدمة</label>
         <select id="fSvc"><option>مانيكير جل</option><option>باديكير ملكي</option><option>حمّام مغربي</option><option>مساج الاسترخاء</option><option>هيدرافيشل</option><option>علاج الشعر</option><option>باقة استرخاء ديم</option><option>باقة العروس</option><option>جلسة صديقات</option></select></div>
@@ -434,18 +434,18 @@ document.getElementById('floatWa').href=wa('السلام عليكم، حابة �
 
 /* ---------- shades ---------- */
 const SHADES=[
-  {ar:'عنّاب',en:'Jujube',c:'#7A1428',d:'أحمر داكن دافئ بلمعة مخملية، أناقة ما تغيب عن المناسبات.'},
-  {ar:'ورد طائفي',en:'Taif Rose',c:'#C46A7A',d:'وردي ناعم مستوحى من ورد الطائف، رقيق ويناسب كل يوم.'},
-  {ar:'زعفران',en:'Saffron',c:'#B5482A',d:'برتقالي محمر دافئ، جريء ويضوي مع الذهب.'},
-  {ar:'تمر سكري',en:'Sukkari Date',c:'#7B4426',d:'بني عسلي دافئ مثل لون التمر، فخم وهادي.'},
-  {ar:'قهوة',en:'Arabic Coffee',c:'#B48A62',d:'بيج ذهبي بلون القهوة السعودية، نود راقي للدوام.'},
-  {ar:'لؤلؤ',en:'Gulf Pearl',c:'#E9D9CF',d:'أبيض لؤلؤي بلمعة خفيفة، مستوحى من لؤلؤ الخليج.'},
-  {ar:'رمّان',en:'Pomegranate',c:'#A1162E',d:'أحمر كلاسيكي صافي، اللون الي ما يخيب أبداً.'},
-  {ar:'عود',en:'Oud',c:'#3A211B',d:'بني غامق قريب من الأسود، غامض وفخم مثل ريحة العود.'},
-  {ar:'ليل نجد',en:'Najd Night',c:'#1F2540',d:'كحلي عميق مثل سما نجد بالليل، لمن تحب التميّز.'},
-  {ar:'نخيل',en:'Palm',c:'#2F4A36',d:'أخضر زيتوني داكن، هادي وغير متوقع.'},
-  {ar:'حنّاء',en:'Henna',c:'#8E3B1E',d:'لون الحنّا بعد ما يثبت، دافئ ويحمل ذكريات العيد.'},
-  {ar:'مشمش',en:'Apricot',c:'#E39A7E',d:'خوخي فاتح منعش، يحلّي اليد بالصيف.'}
+  {ar:'برغندي',en:'Burgundy',c:'#5A0A1A',d:'أحمر غامق مخملي، فخامة هادية تناسب كل المناسبات.'},
+  {ar:'ياقوت',en:'Ruby',c:'#7D0C1E',d:'أحمر داكن عميق بلمعة زجاجية، يخطف النظر بهدوء.'},
+  {ar:'كرزي',en:'Cherry',c:'#98102A',d:'أحمر كرزي غني، الكلاسيكي الي ما يخيب.'},
+  {ar:'أحمر ملكي',en:'Royal Red',c:'#B0101F',d:'أحمر صافي وجريء، توقيع الإطلالة الواثقة.'},
+  {ar:'مخملي',en:'Velvet',c:'#6E1030',d:'أحمر يميل للبنفسجي بلمسة مخملية دافئة.'},
+  {ar:'توتي',en:'Berry',c:'#5C1838',d:'توتي غامق أنيق، مثالي للمسا والشتا.'},
+  {ar:'روز',en:'Rosé',c:'#A84A60',d:'وردي غامق ناعم، أنوثة بدون مبالغة.'},
+  {ar:'بودرة',en:'Powder',c:'#D9A5A8',d:'وردي بودري فاتح، نظيف ورقيق لكل يوم.'},
+  {ar:'نود',en:'Nude',c:'#CFA48F',d:'لون البشرة الناعم، أناقة بسيطة تناسب الدوام.'},
+  {ar:'موف',en:'Mauve',c:'#8A5468',d:'موف دافي هادي، بين الوردي والبنفسجي.'},
+  {ar:'عاجي',en:'Ivory',c:'#EEE3D8',d:'أبيض عاجي حليبي، نظافة وفخامة بنفس الوقت.'},
+  {ar:'شوكولا',en:'Chocolate',c:'#3E1E19',d:'بني شوكولا غامق، جريء وراقي.'}
 ];
 const bottles=document.getElementById('bottles');
 SHADES.forEach((s,i)=>{
