@@ -109,8 +109,6 @@ section.s{padding:140px 0}
 .prod p{font-size:.92rem;color:var(--muted);flex:1}
 .prod .add{margin-top:22px;height:48px;border:1px solid var(--ink);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;transition:.3s}
 .prod .add:hover,.prod .add.ok{background:var(--ink);color:var(--cream)}
-.ph.v-oud img{filter:brightness(.66) contrast(1.18) saturate(1.15) hue-rotate(-6deg)}
-.ph.v-amber img{filter:sepia(.22) saturate(1.25) hue-rotate(6deg)}
 
 /* quiz */
 .quiz{background:var(--ink);color:var(--cream);padding:120px 0;position:relative;overflow:hidden}
@@ -259,8 +257,8 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px}
     <div class="head rv"><div><span class="k">The collection</span><h2>Three <em>signatures</em></h2></div><p>Free delivery across the Kingdom, with a complimentary sample on every order.</p></div>
     <div class="coll">
       <div class="prod rv"><div class="ph"><img src="img/bottle.jpg" alt="ABAQ Rose Oud"></div><div class="t"><h3>Rose Oud</h3><span class="pr">690</span></div><div class="sub">Signature · 100 ml</div><p>Taif rose wrapped in smoky oud and a thread of saffron.</p><button class="add" data-name="Rose Oud">Add to bag</button></div>
-      <div class="prod rv"><div class="ph v-oud"><img src="img/bottle.jpg" alt="ABAQ Midnight Oud"></div><div class="t"><h3>Midnight Oud</h3><span class="pr">790</span></div><div class="sub">Intense · 100 ml</div><p>Dark agarwood, leather and incense for the evening.</p><button class="add" data-name="Midnight Oud">Add to bag</button></div>
-      <div class="prod rv"><div class="ph v-amber"><img src="img/bottle.jpg" alt="ABAQ Golden Amber"></div><div class="t"><h3>Golden Amber</h3><span class="pr">590</span></div><div class="sub">Soft · 100 ml</div><p>Warm amber, vanilla and a touch of musk, light and cosy.</p><button class="add" data-name="Golden Amber">Add to bag</button></div>
+      <div class="prod rv"><div class="ph"><img src="img/bottle-oud.jpg" alt="ABAQ Midnight Oud"></div><div class="t"><h3>Midnight Oud</h3><span class="pr">790</span></div><div class="sub">Intense · 100 ml</div><p>Dark agarwood, leather and incense for the evening.</p><button class="add" data-name="Midnight Oud">Add to bag</button></div>
+      <div class="prod rv"><div class="ph"><img src="img/bottle-amber.jpg" alt="ABAQ Golden Amber"></div><div class="t"><h3>Golden Amber</h3><span class="pr">590</span></div><div class="sub">Soft · 100 ml</div><p>Warm amber, vanilla and a touch of musk, light and cosy.</p><button class="add" data-name="Golden Amber">Add to bag</button></div>
     </div>
   </div>
 </section>
@@ -355,7 +353,7 @@ const Q=[
   {q:'Pick a colour.',o:[['Blush','Gentle and romantic','rose'],['Black','Bold and mysterious','oud'],['Gold','Warm and glowing','amber']]},
   {q:'How should your scent feel?',o:[['Elegant','Noticed, never loud','rose'],['Powerful','Remembered long after','oud'],['Comforting','Like a warm embrace','amber']]}
 ];
-const R={rose:['Rose Oud','Your signature is soft yet unforgettable: Taif rose wrapped in smoky oud.','','690'],oud:['Midnight Oud','You leave a trace. Dark agarwood, leather and incense made for the evening.','v-oud','790'],amber:['Golden Amber','Warm, glowing and easy to love. Amber, vanilla and a touch of musk.','v-amber','590']};
+const R={rose:['Rose Oud','Your signature is soft yet unforgettable: Taif rose wrapped in smoky oud.','img/bottle.jpg','690'],oud:['Midnight Oud','You leave a trace. Dark agarwood, leather and incense made for the evening.','img/bottle-oud.jpg','790'],amber:['Golden Amber','Warm, glowing and easy to love. Amber, vanilla and a touch of musk.','img/bottle-amber.jpg','590']};
 let qi=0,score={rose:0,oud:0,amber:0};
 function qRender(){
   const box=$('qbox');
@@ -364,7 +362,7 @@ function qRender(){
     box.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>{score[b.dataset.k]++;qi++;qRender()});
   }else{
     const top=Object.keys(score).sort((a,b)=>score[b]-score[a])[0],r=R[top];
-    box.innerHTML=`<div class="qstep on result"><div class="ph ${r[2]}"><img src="img/bottle.jpg" alt="${r[0]}"></div><div><div class="qcount">YOUR SIGNATURE</div><h3>ABAQ ${r[0]}</h3><p>${r[1]}</p><div class="btns"><a class="btn btn-cream" target="_blank" rel="noopener" href="${wa('Hello ABAQ, my quiz result is '+r[0]+'. I would like to order it.')}">Order · ${r[3]} SAR</a><button class="btn btn-ghost" id="again">Retake</button></div></div></div>`;
+    box.innerHTML=`<div class="qstep on result"><div class="ph"><img src="${r[2]}" alt="${r[0]}"></div><div><div class="qcount">YOUR SIGNATURE</div><h3>ABAQ ${r[0]}</h3><p>${r[1]}</p><div class="btns"><a class="btn btn-cream" target="_blank" rel="noopener" href="${wa('Hello ABAQ, my quiz result is '+r[0]+'. I would like to order it.')}">Order · ${r[3]} SAR</a><button class="btn btn-ghost" id="again">Retake</button></div></div></div>`;
     $('again').onclick=()=>{qi=0;score={rose:0,oud:0,amber:0};qRender()};
   }
 }
