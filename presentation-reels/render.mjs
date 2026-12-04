@@ -3,10 +3,11 @@ import {renderMedia, selectComposition, renderStill} from '@remotion/renderer';
 import path from 'node:path';
 const stills = process.argv.includes('--stills');
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
-for (const id of ['ReelDesert', 'ReelSpace']) {
+const ids = process.argv.filter(a => a.startsWith('Reel'));
+for (const id of ids.length ? ids : ['ReelDesert', 'ReelSpace', 'ReelRiyadh', 'ReelJeddah']) {
   const composition = await selectComposition({serveUrl, id});
   if (stills) {
-    for (const fr of [230, 330, 420]) {
+    for (const fr of [50, 160, 230, 330, 420]) {
       await renderStill({composition, serveUrl, frame: fr, output: path.resolve('out', `${id}-${fr}.png`), chromiumOptions: {gl: 'swangle'}});
     }
   } else {

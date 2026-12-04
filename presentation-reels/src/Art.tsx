@@ -1,5 +1,6 @@
 import React from 'react';
 import {random} from 'remotion';
+import {RiyadhArt, JeddahArt} from './CityArt';
 
 const W = 1920, H = 1080;
 
@@ -161,5 +162,5 @@ export const SpaceArt: React.FC<{t: number; flat?: boolean; pan?: number}> = ({t
   );
 };
 
-export const ThemeArt: React.FC<{id: 'desert' | 'space'; t: number; flat?: boolean; pan?: number}> = ({id, ...rest}) =>
-  id === 'desert' ? <DesertArt {...rest} /> : <SpaceArt {...rest} />;
+export const ThemeArt: React.FC<{id: string; t: number; flat?: boolean; pan?: number}> = ({id, ...rest}) =>
+  id === 'desert' ? <DesertArt {...rest} /> : id === 'space' ? <SpaceArt {...rest} /> : id === 'riyadh' ? <RiyadhArt {...rest} /> : <JeddahArt {...rest} />;
