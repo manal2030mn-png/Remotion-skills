@@ -99,7 +99,7 @@ section.s{padding:140px 0}
 .coll{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .prod{background:var(--cream);padding:28px 28px 30px;display:flex;flex-direction:column;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
 .prod:hover{transform:translateY(-6px);box-shadow:0 34px 60px -38px rgba(60,40,20,.45)}
-.prod .ph{aspect-ratio:1;overflow:hidden;background:#F1E2CC;margin-bottom:24px}
+.prod .ph{aspect-ratio:3/4;overflow:hidden;background:#F1E2CC;margin-bottom:24px}
 .prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
 .prod:hover .ph img{transform:scale(1.05)}
 .prod .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
@@ -126,7 +126,7 @@ section.s{padding:140px 0}
 .qopt:hover{border-color:var(--gold-l);background:rgba(255,255,255,.04)}
 .qcount{font-size:.7rem;letter-spacing:.3em;color:#B9A891;margin-bottom:12px}
 .qstep.on.result{display:grid;grid-template-columns:260px 1fr;gap:44px;align-items:center}
-.result .ph{aspect-ratio:1;overflow:hidden}
+.result .ph{aspect-ratio:3/4;overflow:hidden}
 .result img{width:100%;height:100%;object-fit:cover}
 .result h3{margin-bottom:8px}
 .result p{color:#B9A891;max-width:44ch;margin-bottom:20px}
@@ -256,9 +256,9 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px}
   <div class="wrap">
     <div class="head rv"><div><span class="k">The collection</span><h2>Three <em>signatures</em></h2></div><p>Free delivery across the Kingdom, with a complimentary sample on every order.</p></div>
     <div class="coll">
-      <div class="prod rv"><div class="ph"><img src="img/bottle.jpg" alt="ABAQ Rose Oud"></div><div class="t"><h3>Rose Oud</h3><span class="pr">690</span></div><div class="sub">Signature · 100 ml</div><p>Taif rose wrapped in smoky oud and a thread of saffron.</p><button class="add" data-name="Rose Oud">Add to bag</button></div>
-      <div class="prod rv"><div class="ph"><img src="img/bottle-oud.jpg" alt="ABAQ Midnight Oud"></div><div class="t"><h3>Midnight Oud</h3><span class="pr">790</span></div><div class="sub">Intense · 100 ml</div><p>Dark agarwood, leather and incense for the evening.</p><button class="add" data-name="Midnight Oud">Add to bag</button></div>
-      <div class="prod rv"><div class="ph"><img src="img/bottle-amber.jpg" alt="ABAQ Golden Amber"></div><div class="t"><h3>Golden Amber</h3><span class="pr">590</span></div><div class="sub">Soft · 100 ml</div><p>Warm amber, vanilla and a touch of musk, light and cosy.</p><button class="add" data-name="Golden Amber">Add to bag</button></div>
+      <div class="prod rv"><div class="ph"><img src="img/p-rose.jpg" alt="ABAQ Rose Oud"></div><div class="t"><h3>Rose Oud</h3><span class="pr">690</span></div><div class="sub">Signature · 100 ml</div><p>Taif rose wrapped in smoky oud and a thread of saffron.</p><button class="add" data-name="Rose Oud">Add to bag</button></div>
+      <div class="prod rv"><div class="ph"><img src="img/p-oud.jpg" alt="ABAQ Midnight Oud"></div><div class="t"><h3>Midnight Oud</h3><span class="pr">790</span></div><div class="sub">Intense · 100 ml</div><p>Dark agarwood, leather and incense for the evening.</p><button class="add" data-name="Midnight Oud">Add to bag</button></div>
+      <div class="prod rv"><div class="ph"><img src="img/p-amber.jpg" alt="ABAQ Golden Amber"></div><div class="t"><h3>Golden Amber</h3><span class="pr">590</span></div><div class="sub">Soft · 100 ml</div><p>Warm amber, vanilla and a touch of musk, light and cosy.</p><button class="add" data-name="Golden Amber">Add to bag</button></div>
     </div>
   </div>
 </section>
@@ -353,7 +353,7 @@ const Q=[
   {q:'Pick a colour.',o:[['Blush','Gentle and romantic','rose'],['Black','Bold and mysterious','oud'],['Gold','Warm and glowing','amber']]},
   {q:'How should your scent feel?',o:[['Elegant','Noticed, never loud','rose'],['Powerful','Remembered long after','oud'],['Comforting','Like a warm embrace','amber']]}
 ];
-const R={rose:['Rose Oud','Your signature is soft yet unforgettable: Taif rose wrapped in smoky oud.','img/bottle.jpg','690'],oud:['Midnight Oud','You leave a trace. Dark agarwood, leather and incense made for the evening.','img/bottle-oud.jpg','790'],amber:['Golden Amber','Warm, glowing and easy to love. Amber, vanilla and a touch of musk.','img/bottle-amber.jpg','590']};
+const R={rose:['Rose Oud','Your signature is soft yet unforgettable: Taif rose wrapped in smoky oud.','img/p-rose.jpg','690'],oud:['Midnight Oud','You leave a trace. Dark agarwood, leather and incense made for the evening.','img/p-oud.jpg','790'],amber:['Golden Amber','Warm, glowing and easy to love. Amber, vanilla and a touch of musk.','img/p-amber.jpg','590']};
 let qi=0,score={rose:0,oud:0,amber:0};
 function qRender(){
   const box=$('qbox');
