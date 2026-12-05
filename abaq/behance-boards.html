@@ -1,0 +1,230 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ABAQ Behance</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#F6EEE3;--cream:#EFE4D4;--sand:#E4D3BC;--gold:#B08A52;--ink:#2A1F17;--dark:#211812;--muted:#8a7a6a;--serif:'Cormorant Garamond',serif;--sans:'Jost',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#999;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.board{width:1400px;position:relative;overflow:hidden;background:var(--ivory);padding:130px 110px}
+.dark{background:var(--dark);color:var(--cream)}
+.k{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:22px;margin-right:14px;letter-spacing:0;text-transform:none}
+h2{font-family:var(--serif);font-weight:300;font-size:92px;line-height:.98;letter-spacing:-.01em;margin-top:26px}
+h2 em,h1 em,h3 em{font-style:italic;color:var(--gold)}
+p.lead{font-size:19px;line-height:1.75;font-weight:300;color:#5b4c3e;max-width:520px}
+.dark p.lead{color:#cbbba6}
+.row{display:flex;justify-content:space-between;align-items:flex-end;gap:60px}
+.rule{height:1px;background:rgba(42,31,23,.14);margin:70px 0}
+.dark .rule{background:rgba(239,228,212,.14)}
+/* browser */
+.br{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 50px 90px -30px rgba(60,38,18,.35),0 12px 30px -10px rgba(60,38,18,.18),0 0 0 1px rgba(42,31,23,.06)}
+.br .bar{height:40px;background:#f3ede5;display:flex;align-items:center;padding:0 18px;gap:8px;border-bottom:1px solid rgba(0,0,0,.05)}
+.br .bar i{width:11px;height:11px;border-radius:50%;background:#d9cfc3}
+.br .bar span{margin:0 auto;background:#fff;border-radius:7px;padding:5px 90px;font-size:12px;color:#9b8c7c;letter-spacing:.04em;transform:translateX(-20px)}
+.br img{display:block;width:100%}
+/* phone */
+.ph{width:300px;border-radius:50px;background:#16110d;padding:11px;box-shadow:0 50px 80px -30px rgba(40,25,10,.5),0 0 0 1px rgba(255,255,255,.06) inset;position:relative}
+.ph img{display:block;width:100%;border-radius:40px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.ph::before{content:"";position:absolute;top:22px;left:50%;width:92px;height:27px;border-radius:20px;background:#0b0907;transform:translateX(-50%);z-index:2}
+.cap{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:22px}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;pointer-events:none}
+</style></head><body>
+
+<!-- 01 COVER -->
+<section class="board" id="b01" style="padding-bottom:0;background:radial-gradient(120% 80% at 50% 0%,#FBF5EC 0%,#F2E6D5 55%,#E8D6BE 100%)">
+  <div class="row" style="align-items:center"><div class="k">MENOVA · Digital Studio</div><div class="k" style="color:var(--muted)">Web Design &amp; Development · 2026</div></div>
+  <h1 style="font-family:var(--serif);font-weight:300;font-size:250px;letter-spacing:.3em;text-align:center;margin:70px 0 0 .3em;line-height:1">ABAQ</h1>
+  <p style="text-align:center;font-family:var(--serif);font-style:italic;font-size:34px;color:#6d5a47;margin-top:18px">A scroll-film website for a Saudi luxury perfume house</p>
+  <div style="display:flex;justify-content:center;gap:26px;margin-top:34px">
+    <span class="k" style="color:var(--muted)">UI/UX Design</span><span class="k">·</span><span class="k" style="color:var(--muted)">Front-end</span><span class="k">·</span><span class="k" style="color:var(--muted)">Motion</span><span class="k">·</span><span class="k" style="color:var(--muted)">E-commerce</span>
+  </div>
+  <div style="position:relative;margin:90px auto 0;width:1080px;height:640px">
+    <div class="br" style="width:1000px;position:absolute;left:0;top:0"><div class="bar"><i></i><i></i><i></i><span>abaq.sa</span></div><img src="behance-src/raw/d-hero.jpg"></div>
+    <div class="ph" style="position:absolute;right:-30px;top:150px;width:250px"><img src="behance-src/raw/m-film.jpg"></div>
+  </div>
+</section>
+
+<!-- 02 OVERVIEW -->
+<section class="board" id="b02">
+  <div class="k"><span class="num">01</span>Overview</div>
+  <div class="row" style="align-items:flex-start;margin-top:10px">
+    <h2>A perfume,<br>told as a <em>film</em>.</h2>
+    <p class="lead" style="margin-top:40px">ABAQ is a concept for a Riyadh perfume house built on four notes of Arabia: Taif rose, oud, saffron and amber. Instead of a catalogue, the website opens like a short film. As you scroll, the bottle forms from its own ingredients, then the page walks you through the notes, the story, the collection and a quiz that finds your signature.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:80px;padding-top:40px;border-top:1px solid rgba(42,31,23,.14)">
+    <div><div class="k">Client</div><p style="font-family:var(--serif);font-size:30px;margin-top:14px">ABAQ Parfums<br><span style="font-size:20px;color:var(--muted);font-style:italic">Concept project</span></p></div>
+    <div><div class="k">Role</div><p style="font-family:var(--serif);font-size:30px;margin-top:14px;line-height:1.15">UI/UX Design<br>Front-end<br>Motion</p></div>
+    <div><div class="k">Year</div><p style="font-family:var(--serif);font-size:30px;margin-top:14px">2026</p></div>
+    <div><div class="k">Built with</div><p style="font-family:var(--serif);font-size:30px;margin-top:14px;line-height:1.15">HTML · CSS · JS<br>Canvas · AI film</p></div>
+  </div>
+  <div style="margin-top:90px;border-radius:18px;overflow:hidden;height:640px"><img src="behance-src/a/f121.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 60%"></div>
+</section>
+
+<!-- 03 CHALLENGE / SOLUTION -->
+<section class="board dark" id="b03">
+  <div class="glow" style="width:600px;height:600px;background:#8a5a2b;right:-200px;top:-200px;opacity:.35"></div>
+  <div class="k"><span class="num">02</span>Challenge &amp; Solution</div>
+  <h2 style="color:var(--cream)">You can't smell<br>a <em>website</em>.</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:80px">
+    <div style="border:1px solid rgba(239,228,212,.16);border-radius:16px;padding:50px">
+      <div class="k" style="color:#9d8a74">The challenge</div>
+      <p style="font-family:var(--serif);font-size:34px;line-height:1.25;margin:22px 0 22px;color:var(--cream)">Most perfume brands in the region sell through Instagram DMs, and their sites feel like templates.</p>
+      <p class="lead" style="font-size:17px">A fragrance is emotion, memory and craft, but a product grid cannot carry any of that. The brand needed a site that feels as rare as the scent, and still makes ordering effortless.</p>
+    </div>
+    <div style="border-radius:16px;padding:50px;background:linear-gradient(160deg,#3a2a1d,#2a1f17)">
+      <div class="k">The solution</div>
+      <p style="font-family:var(--serif);font-size:34px;line-height:1.25;margin:22px 0 22px;color:var(--cream)">Let the visitor <em style="color:var(--gold)">feel</em> the scent before they read about it.</p>
+      <p class="lead" style="font-size:17px">A cinematic scroll film builds the bottle from its notes. Every section is staged like a boutique: the notes, the story, three signatures, a scent quiz, and one-tap ordering on WhatsApp, the way Saudi customers already shop.</p>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);margin-top:90px;border-top:1px solid rgba(239,228,212,.14)">
+    <div style="padding:40px 0 0"><b style="font-family:var(--serif);font-weight:300;font-size:84px;color:var(--gold)">121</b><p class="cap" style="color:#a8977f">Frame scroll film</p></div>
+    <div style="padding:40px 0 0"><b style="font-family:var(--serif);font-weight:300;font-size:84px;color:var(--gold)">04</b><p class="cap" style="color:#a8977f">Signature notes</p></div>
+    <div style="padding:40px 0 0"><b style="font-family:var(--serif);font-weight:300;font-size:84px;color:var(--gold)">03</b><p class="cap" style="color:#a8977f">Step scent quiz</p></div>
+    <div style="padding:40px 0 0"><b style="font-family:var(--serif);font-weight:300;font-size:84px;color:var(--gold)">01</b><p class="cap" style="color:#a8977f">Tap to order</p></div>
+  </div>
+</section>
+
+<!-- 04 MOODBOARD -->
+<section class="board" id="b04" style="background:var(--cream)">
+  <div class="row"><div><div class="k"><span class="num">03</span>Moodboard</div><h2>Gathered from<br>the <em>land</em>.</h2></div>
+  <p class="lead">Warm desert light, travertine stone, rose petals and smoked wood. Every visual was art-directed to feel like late afternoon in Taif: soft, golden and slow.</p></div>
+  <div style="display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:330px 330px;gap:18px;margin-top:80px">
+    <img src="behance-src/a/f060.jpg" style="grid-row:1/3;width:100%;height:100%;object-fit:cover;border-radius:14px">
+    <img src="behance-src/a/rose.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:14px">
+    <img src="behance-src/a/oud.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:14px">
+    <img src="behance-src/a/saffron.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:14px">
+    <img src="behance-src/a/amber.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:14px">
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px">
+    <div style="font-family:var(--serif);font-size:28px"><i style="color:var(--gold);font-size:20px">i.</i> Taif Rose</div>
+    <div style="font-family:var(--serif);font-size:28px"><i style="color:var(--gold);font-size:20px">ii.</i> Oud</div>
+    <div style="font-family:var(--serif);font-size:28px"><i style="color:var(--gold);font-size:20px">iii.</i> Saffron</div>
+    <div style="font-family:var(--serif);font-size:28px"><i style="color:var(--gold);font-size:20px">iv.</i> Amber</div>
+  </div>
+</section>
+
+<!-- 05 STYLE GUIDE -->
+<section class="board" id="b05">
+  <div class="k"><span class="num">04</span>Visual language</div>
+  <h2>Colour &amp; <em>type</em></h2>
+  <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:16px;margin-top:70px;height:380px">
+    <div style="background:#F6EEE3;border-radius:14px;padding:30px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:inset 0 0 0 1px rgba(42,31,23,.1)"><b style="font-family:var(--serif);font-weight:400;font-size:30px">Ivory</b><span class="cap" style="margin-top:6px">#F6EEE3</span></div>
+    <div style="background:#E4D3BC;border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end"><b style="font-family:var(--serif);font-weight:400;font-size:26px">Sand</b><span class="cap" style="margin-top:6px">#E4D3BC</span></div>
+    <div style="background:#B08A52;border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff"><b style="font-family:var(--serif);font-weight:400;font-size:26px">Gold</b><span class="cap" style="margin-top:6px;color:#f3e6d2">#B08A52</span></div>
+    <div style="background:#D99A9A;border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff"><b style="font-family:var(--serif);font-weight:400;font-size:26px">Petal</b><span class="cap" style="margin-top:6px;color:#fbeaea">#D99A9A</span></div>
+    <div style="background:#2A1F17;border-radius:14px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--cream)"><b style="font-family:var(--serif);font-weight:400;font-size:26px">Oud ink</b><span class="cap" style="margin-top:6px;color:#a8977f">#2A1F17</span></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:16px">
+    <div style="background:var(--cream);border-radius:14px;padding:50px;position:relative;overflow:hidden">
+      <div class="k">Display · Cormorant Garamond</div>
+      <div style="font-family:var(--serif);font-weight:300;font-size:230px;line-height:.9;margin-top:20px">Aa<em style="color:var(--gold)">a</em></div>
+      <p style="font-family:var(--serif);font-size:40px;font-weight:300;margin-top:20px;line-height:1.1">Born from <em style="color:var(--gold)">rare</em> notes.</p>
+      <p class="cap">Light 300 · Regular 400 · Italic</p>
+    </div>
+    <div style="background:var(--dark);color:var(--cream);border-radius:14px;padding:50px;display:flex;flex-direction:column">
+      <div class="k">Text · Jost</div>
+      <div style="font-family:var(--sans);font-weight:300;font-size:150px;line-height:.9;margin-top:20px">Aa</div>
+      <p style="font-weight:300;font-size:17px;line-height:1.7;color:#cbbba6;margin-top:24px">Picked at dawn in the Taif highlands, soft, honeyed and luminous.</p>
+      <div style="margin-top:auto;display:flex;gap:12px">
+        <span style="background:var(--cream);color:var(--ink);font-size:12px;letter-spacing:.24em;padding:16px 24px">ORDER ON WHATSAPP</span>
+        <span style="border:1px solid rgba(239,228,212,.4);font-size:12px;letter-spacing:.24em;padding:16px 24px">DISCOVER</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 SCROLL FILM -->
+<section class="board" id="b06" style="background:linear-gradient(#F6EEE3,#EEDFCB)">
+  <div class="row"><div><div class="k"><span class="num">05</span>The scroll film</div><h2>The bottle <em>forms</em><br>as you scroll.</h2></div>
+  <p class="lead">An AI-generated film is broken into 121 frames and painted onto a canvas, frame by frame, as the visitor scrolls. Text chapters fade in on top, so the story moves at the reader's own pace.</p></div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:80px">
+    <figure><img src="behance-src/a/f001.jpg" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px"><p class="cap" style="margin-top:12px">Frame 001</p></figure>
+    <figure><img src="behance-src/a/f030.jpg" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px"><p class="cap" style="margin-top:12px">Frame 030</p></figure>
+    <figure><img src="behance-src/a/f060.jpg" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px"><p class="cap" style="margin-top:12px">Frame 060</p></figure>
+    <figure><img src="behance-src/a/f090.jpg" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px"><p class="cap" style="margin-top:12px">Frame 090</p></figure>
+    <figure><img src="behance-src/a/f121.jpg" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px"><p class="cap" style="margin-top:12px">Frame 121</p></figure>
+  </div>
+  <div style="position:relative;height:42px;margin:20px 0 0"><div style="position:absolute;left:0;right:0;top:20px;height:1px;background:rgba(176,138,82,.5)"></div><div style="position:absolute;right:0;top:14px;width:13px;height:13px;border-radius:50%;background:var(--gold)"></div><span class="k" style="position:absolute;left:0;top:-4px;background:#F0E3D1;padding-right:14px">Scroll</span></div>
+  <div class="br" style="margin-top:70px"><div class="bar"><i></i><i></i><i></i><span>abaq.sa</span></div><img src="behance-src/raw/d-film30.jpg"></div>
+  <div class="br" style="margin-top:50px"><div class="bar"><i></i><i></i><i></i><span>abaq.sa</span></div><img src="behance-src/raw/d-film85.jpg"></div>
+</section>
+
+<!-- 07 PAGES -->
+<section class="board" id="b07">
+  <div class="k"><span class="num">06</span>Desktop</div>
+  <h2>A boutique,<br>section by <em>section</em>.</h2>
+  <div class="br" style="margin-top:80px"><div class="bar"><i></i><i></i><i></i><span>abaq.sa/#notes</span></div><img src="behance-src/raw/d-notes.jpg"></div>
+  <div class="row" style="margin:70px 0;align-items:flex-start"><div class="k" style="color:var(--muted)">The notes</div><p class="lead">Four ingredient cards float gently in arched frames, each with its origin and character, so the visitor learns the scent before choosing it.</p></div>
+  <div class="br"><div class="bar"><i></i><i></i><i></i><span>abaq.sa/#story</span></div><img src="behance-src/raw/d-story.jpg"></div>
+  <div class="row" style="margin-top:70px;align-items:flex-start"><div class="k" style="color:var(--muted)">The story</div><p class="lead">An editorial chapter with the founder's words gives the brand a human voice and the quiet confidence of a luxury house.</p></div>
+</section>
+
+<!-- 08 COLLECTION -->
+<section class="board" id="b08" style="background:var(--cream)">
+  <div class="row"><div><div class="k"><span class="num">07</span>The collection</div><h2>Three <em>signatures</em>.</h2></div>
+  <p class="lead">Each bottle has its own mood, pedestal and light. On desktop the cards tilt in 3D under the cursor with a soft light sheen, like turning a bottle in your hand.</p></div>
+  <div class="br" style="margin-top:80px"><div class="bar"><i></i><i></i><i></i><span>abaq.sa/#collection</span></div><img src="behance-src/raw/d-tilt.jpg"></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:70px">
+    <figure><img src="behance-src/a/p-rose.jpg" style="width:100%;border-radius:12px;display:block"><div class="row" style="margin-top:18px;align-items:baseline"><b style="font-family:var(--serif);font-weight:400;font-size:32px">Rose Oud</b><span style="font-family:var(--serif);font-size:24px;color:var(--gold)">690</span></div><p class="cap" style="margin-top:6px">Signature · 100 ml</p></figure>
+    <figure><img src="behance-src/a/p-oud.jpg" style="width:100%;border-radius:12px;display:block"><div class="row" style="margin-top:18px;align-items:baseline"><b style="font-family:var(--serif);font-weight:400;font-size:32px">Midnight Oud</b><span style="font-family:var(--serif);font-size:24px;color:var(--gold)">790</span></div><p class="cap" style="margin-top:6px">Intense · 100 ml</p></figure>
+    <figure><img src="behance-src/a/p-amber.jpg" style="width:100%;border-radius:12px;display:block"><div class="row" style="margin-top:18px;align-items:baseline"><b style="font-family:var(--serif);font-weight:400;font-size:32px">Golden Amber</b><span style="font-family:var(--serif);font-size:24px;color:var(--gold)">590</span></div><p class="cap" style="margin-top:6px">Soft · 100 ml</p></figure>
+  </div>
+</section>
+
+<!-- 09 QUIZ -->
+<section class="board dark" id="b09">
+  <div class="glow" style="width:700px;height:700px;background:#7a4e26;left:-300px;bottom:-200px;opacity:.3"></div>
+  <div class="row"><div><div class="k"><span class="num">08</span>Scent finder</div><h2 style="color:var(--cream)">Three questions,<br><em>one</em> signature.</h2></div>
+  <p class="lead">Choosing a perfume online is hard. A short, playful quiz asks about your evening, your mood and your style, then reveals the ABAQ that suits you, with a direct order button.</p></div>
+  <div style="position:relative;height:1180px;margin-top:80px">
+    <div class="br" style="width:900px;position:absolute;left:0;top:0"><div class="bar"><i></i><i></i><i></i><span>abaq.sa/#quiz</span></div><img src="behance-src/raw/d-quizq.jpg"></div>
+    <div class="br" style="width:900px;position:absolute;right:0;top:500px"><div class="bar"><i></i><i></i><i></i><span>abaq.sa/#quiz</span></div><img src="behance-src/raw/d-quizres.jpg"></div>
+  </div>
+</section>
+
+<!-- 10 MOBILE -->
+<section class="board" id="b10" style="background:radial-gradient(90% 70% at 50% 40%,#F7EEE2,#E7D3B9)">
+  <div style="text-align:center"><div class="k"><span class="num">09</span>Mobile</div><h2>Made for the <em>thumb</em>.</h2>
+  <p class="lead" style="margin:28px auto 0;text-align:center">Most perfume buyers in Saudi shop from their phones. The film fills the top of the screen, the text sits below it, and every action is one thumb away.</p></div>
+  <div style="display:flex;justify-content:center;gap:26px;margin-top:100px;align-items:flex-start">
+    <div class="ph" style="width:225px;margin-top:120px"><img src="behance-src/raw/m-hero.jpg"></div>
+    <div class="ph" style="width:225px;margin-top:40px"><img src="behance-src/raw/m-film.jpg"></div>
+    <div class="ph" style="width:225px"><img src="behance-src/raw/m-notes.jpg"></div>
+    <div class="ph" style="width:225px;margin-top:40px"><img src="behance-src/raw/m-collection.jpg"></div>
+    <div class="ph" style="width:225px;margin-top:120px"><img src="behance-src/raw/m-quiz.jpg"></div>
+  </div>
+</section>
+
+<!-- 11 MOTION -->
+<section class="board" id="b11">
+  <div class="row"><div><div class="k"><span class="num">10</span>Motion details</div><h2>Quiet, <em>crafted</em><br>movement.</h2></div>
+  <p class="lead">Motion is used like perfume: a little goes a long way. Four small details make the page feel alive without ever getting in the way.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:80px">
+    <div style="background:var(--cream);border-radius:16px;overflow:hidden"><div style="height:330px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:0 50px;font-family:var(--serif);font-weight:300;font-size:64px;line-height:1.05">
+<div><span style="display:inline-block;overflow:hidden;vertical-align:top"><span style="display:inline-block">Gathered</span></span> <span style="display:inline-block;overflow:hidden;vertical-align:top"><span style="display:inline-block;transform:translateY(18%);opacity:.75">from</span></span></div>
+<div><span style="display:inline-block;overflow:hidden;vertical-align:top;height:1.05em"><span style="display:inline-block;transform:translateY(12%);opacity:.85">the</span></span> <span style="display:inline-block;overflow:hidden;vertical-align:top;height:1.05em"><span style="display:inline-block;transform:translateY(30%);font-style:italic;color:var(--gold);opacity:.4">land</span></span> <span style="display:inline-block;overflow:hidden;vertical-align:top;height:1.05em"><span style="display:inline-block;transform:translateY(52%);opacity:.45">we love</span></span></div>
+<div style="display:flex;gap:10px;margin-top:26px"><i style="width:60px;height:2px;background:var(--gold)"></i><i style="width:40px;height:2px;background:rgba(176,138,82,.5)"></i><i style="width:24px;height:2px;background:rgba(176,138,82,.25)"></i></div></div><div style="padding:34px 40px 40px"><div class="k">01</div><b style="display:block;font-family:var(--serif);font-weight:400;font-size:34px;margin-top:10px">Word-by-word headings</b><p class="lead" style="font-size:16px;margin-top:10px">Titles rise word by word from behind a mask as they enter the screen.</p></div></div>
+    <div style="background:var(--cream);border-radius:16px;overflow:hidden"><div style="height:330px;overflow:hidden;display:flex;gap:16px;align-items:center;justify-content:center;background:linear-gradient(#F3E8D9,#EAD9C2)"><div style="width:118px;height:170px;border-radius:60px 60px 10px 10px;overflow:hidden;transform:translateY(-22px);box-shadow:0 30px 30px -12px rgba(80,50,20,.45)"><img src="behance-src/a/rose.jpg" style="width:100%;height:100%;object-fit:cover"></div><div style="width:118px;height:170px;border-radius:60px 60px 10px 10px;overflow:hidden;transform:translateY(8px);box-shadow:0 16px 30px -12px rgba(80,50,20,.45)"><img src="behance-src/a/oud.jpg" style="width:100%;height:100%;object-fit:cover"></div><div style="width:118px;height:170px;border-radius:60px 60px 10px 10px;overflow:hidden;transform:translateY(-10px);box-shadow:0 24px 30px -12px rgba(80,50,20,.45)"><img src="behance-src/a/saffron.jpg" style="width:100%;height:100%;object-fit:cover"></div><div style="width:118px;height:170px;border-radius:60px 60px 10px 10px;overflow:hidden;transform:translateY(18px);box-shadow:0 12px 30px -12px rgba(80,50,20,.45)"><img src="behance-src/a/amber.jpg" style="width:100%;height:100%;object-fit:cover"></div></div><div style="padding:34px 40px 40px"><div class="k">02</div><b style="display:block;font-family:var(--serif);font-weight:400;font-size:34px;margin-top:10px">Floating ingredients</b><p class="lead" style="font-size:16px;margin-top:10px">The four note cards drift up and down on a slow, offset loop.</p></div></div>
+    <div style="background:var(--cream);border-radius:16px;overflow:hidden"><div style="height:330px;overflow:hidden;display:flex;align-items:center;justify-content:center;perspective:900px;background:linear-gradient(#F3E8D9,#EAD9C2)"><div style="width:200px;height:266px;border-radius:12px;overflow:hidden;position:relative;transform:rotateX(7deg) rotateY(-14deg);box-shadow:30px 40px 50px -20px rgba(80,50,20,.45)"><img src="behance-src/a/p-amber.jpg" style="width:100%;height:100%;object-fit:cover"><div style="position:absolute;inset:0;background:radial-gradient(circle at 72% 28%,rgba(255,250,240,.55),transparent 45%);mix-blend-mode:screen"></div></div></div><div style="padding:34px 40px 40px"><div class="k">03</div><b style="display:block;font-family:var(--serif);font-weight:400;font-size:34px;margin-top:10px">3D bottle tilt</b><p class="lead" style="font-size:16px;margin-top:10px">Product cards follow the cursor in 3D with a moving light sheen.</p></div></div>
+    <div style="background:var(--dark);border-radius:16px;overflow:hidden;color:var(--cream)"><div style="height:330px;position:relative;overflow:hidden;background:radial-gradient(70% 90% at 50% 60%,#5a3d22,#211812)"><canvas id="dust" width="1300" height="660" style="width:100%;height:100%;position:absolute;inset:0"></canvas></div><div style="padding:34px 40px 40px"><div class="k">04</div><b style="display:block;font-family:var(--serif);font-weight:400;font-size:34px;margin-top:10px">Gold dust</b><p class="lead" style="font-size:16px;margin-top:10px;color:#cbbba6">Fine gold particles drift and twinkle behind the notes and the collection.</p></div></div>
+  </div>
+</section>
+
+<!-- 12 THANK YOU -->
+<section class="board" id="b12" style="background:radial-gradient(120% 90% at 50% 100%,#E8D6BE,#F6EEE3 60%)">
+  <div class="br"><div class="bar"><i></i><i></i><i></i><span>abaq.sa/#contact</span></div><img src="behance-src/raw/d-contact.jpg"></div>
+  <div style="text-align:center;margin-top:130px">
+    <h1 style="font-family:var(--serif);font-weight:300;font-size:170px;line-height:1">Thank <em>you</em>.</h1>
+    <p style="font-family:var(--serif);font-style:italic;font-size:30px;color:#6d5a47;margin-top:24px">Luxury animated websites for perfume, beauty &amp; café brands.</p>
+    <div style="width:60px;height:1px;background:var(--gold);margin:60px auto"></div>
+    <div style="font-family:var(--serif);font-size:44px;letter-spacing:.3em;padding-left:.3em">MENOVA</div>
+    <div class="k" style="margin-top:12px;color:var(--muted)">Digital Studio · Available for freelance</div>
+  </div>
+</section>
+
+<script>
+// static gold dust for board 11
+const c=document.getElementById('dust'),x=c.getContext('2d');let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+for(let i=0;i<260;i++){const px=r()*1300,py=r()*660,rad=.6+r()*r()*4.2,a=.25+r()*.75;x.shadowColor='rgba(230,180,100,.9)';x.shadowBlur=rad*5;x.fillStyle=`rgba(${215+r()*35|0},${165+r()*40|0},${95+r()*40|0},${a})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill()}
+</script>
+</body></html>
