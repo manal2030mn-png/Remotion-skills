@@ -6,6 +6,8 @@ import {OldDeck} from './OldDeck';
 import {ProDeck, PRO_DURATION} from './ProDeck';
 import {riyadhPro, jeddahPro} from './proThemes';
 import {Theme} from './themes';
+import {ProDeck2, PRO2_DURATION} from './ProDeck2';
+import {riyadh2, jeddah2} from './pro2Themes';
 
 const OldClip: React.FC<{theme: Theme}> = ({theme}) => {
   const f = useCurrentFrame();
@@ -27,5 +29,7 @@ export const Root: React.FC = () => (
     <Composition id="OldJeddah" component={OldClip} durationInFrames={SWITCH} fps={FPS} width={1920} height={1080} defaultProps={{theme: jeddah}} />
     <Composition id="ProRiyadh" component={ProDeck} durationInFrames={PRO_DURATION} fps={FPS} width={1920} height={1080} defaultProps={{theme: riyadhPro}} />
     <Composition id="ProJeddah" component={ProDeck} durationInFrames={PRO_DURATION} fps={FPS} width={1920} height={1080} defaultProps={{theme: jeddahPro}} />
+    <Composition id="Pro2Riyadh" component={ProDeck2} durationInFrames={PRO2_DURATION} fps={FPS} width={1920} height={1080} defaultProps={{theme: riyadh2}} />
+    <Composition id="Pro2Jeddah" component={ProDeck2} durationInFrames={PRO2_DURATION} fps={FPS} width={1920} height={1080} defaultProps={{theme: jeddah2}} />
   </>
 );
