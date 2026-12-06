@@ -1,0 +1,32 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MENOVA//Behance Schedule//AR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:menova-abaq-behance-20261208@menova
+DTSTAMP:20261206T030000Z
+DTSTART:20261208T150000Z
+DTEND:20261208T160000Z
+SUMMARY:🌹 نشر مشروع عبق على بيهانس
+DESCRIPTION:ارفعي الغلاف 00 بعدين البوردات 01 إلى 12 بالترتيب، وفيديو الموك اب بعد البورد 01.\nبعد النشر على طول: شاركي الرابط في ستوري إنستقرام وريلز من فيديو الموك اب، وفي لينكدإن.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:باقي نص ساعة على نشر عبق 🌹
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:menova-vellune-behance-20261210@menova
+DTSTAMP:20261206T030000Z
+DTSTART:20261210T150000Z
+DTEND:20261210T160000Z
+SUMMARY:🍫 نشر مشروع VELLUNE على بيهانس
+DESCRIPTION:ارفعي الغلاف 00 بعدين البوردات 01 إلى 12 بالترتيب، وفيديو الموك اب بعد البورد 01.\nالعنوان: VELLUNE — Gelato & Chocolate Website\nبعد النشر على طول: شاركي الرابط في ستوري إنستقرام وريلز، وفي لينكدإن.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:باقي نص ساعة على نشر VELLUNE 🍫
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
