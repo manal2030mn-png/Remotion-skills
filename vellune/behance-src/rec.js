@@ -9,10 +9,10 @@ const ctx=await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:mob?
 await ctx.addInitScript(()=>{
   const P=HTMLMediaElement.prototype;
   const op=P.pause;
-  P.play=function(){this.__t0=performance.now();this.__on=true;op.call(this);setTimeout(()=>this.dispatchEvent(new Event('playing')),0);return Promise.resolve()};
+  P.play=function(){this.__t0=window.__f||0;this.__on=true;op.call(this);setTimeout(()=>this.dispatchEvent(new Event('playing')),0);return Promise.resolve()};
   P.pause=function(){this.__on=false;op.call(this)};
-  window.__sync=async()=>{const ps=[];document.querySelectorAll('video').forEach(v=>{if(!v.__on)return;const d=v.duration||5;let t=(performance.now()-v.__t0)/1000;if(t>=d-.04){t=d-.04;v.__on=false;setTimeout(()=>v.dispatchEvent(new Event('ended')),0)}
-    if(Math.abs(v.currentTime-t)>.001)ps.push(new Promise(r=>{v.addEventListener('seeked',r,{once:true});v.currentTime=t;setTimeout(r,500)}))});await Promise.all(ps)};
+  window.__sync=async()=>{window.__f=(window.__f||0)+1;const ps=[];document.querySelectorAll('video').forEach(v=>{if(!v.__on)return;const d=v.duration||5;let t=((window.__f||0)-v.__t0)/30;if(t>=d-.04){t=d-.04;v.__on=false;setTimeout(()=>v.dispatchEvent(new Event('ended')),0)}
+    if(Math.abs(v.currentTime-t)>.001)ps.push(new Promise(r=>{v.addEventListener('seeked',r,{once:true});v.currentTime=t;}))});await Promise.all(ps)};
 });
 const p=await ctx.newPage();
 await p.goto('file:///home/user/Remotion-skills/vellune/index.html',{waitUntil:'networkidle'});
