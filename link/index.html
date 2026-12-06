@@ -41,8 +41,8 @@ button{font-family:inherit;cursor:pointer}
 .copy h2 em{display:block;font-style:normal;color:var(--gold)}
 .copy p{color:var(--mut);font-size:15px;max-width:36ch}
 .art{grid-column:2;position:relative;display:grid;place-items:center;height:70vh}
-.art img{max-height:62vh;width:auto;transform:translateY(calc((1 - min(1,var(--p,0)*2.2))*40px)) scale(calc(.9 + min(1,var(--p,0)*2.2)*.1)) rotate(var(--rot,0deg));opacity:min(1,calc(.2 + var(--p,0)*3));-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
-.art img.tall{-webkit-mask-image:linear-gradient(#000 0 88%,transparent);mask-image:linear-gradient(#000 0 88%,transparent)}
+.art img,.art video{max-height:62vh;max-width:100%;width:auto;transform:translateY(calc((1 - min(1,var(--p,0)*2.2))*40px)) scale(calc(.9 + min(1,var(--p,0)*2.2)*.1)) rotate(var(--rot,0deg));opacity:min(1,calc(.2 + var(--p,0)*3));-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.art .tall{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 98%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 55%,transparent 98%)}
 .stream{position:absolute;top:-10vh;left:50%;width:3px;height:22vh;margin-left:-1.5px;background:linear-gradient(#4a2a1a,#7a4a2a);border-radius:2px;transform-origin:top;transform:scaleY(min(1,calc(var(--p,0)*3)))}
 .side{grid-column:3;max-width:330px;justify-self:start}
 .stats{display:flex;gap:28px;margin-bottom:22px;direction:rtl}
@@ -127,7 +127,7 @@ footer{border-top:1px solid var(--line);padding:30px clamp(20px,5vw,80px);displa
  .copy p{display:none}
  .ch:first-of-type .copy p{display:block;order:3}
  .art{height:auto;min-height:0}
- .art img{max-height:36vh}
+ .art img,.art video{max-height:40vh}.art .tall{max-height:34vh}
  .ring{width:78vw;top:46%}
  .side{max-width:none;justify-self:stretch}
  .stats{justify-content:flex-start;margin-bottom:10px}
@@ -169,7 +169,7 @@ footer{border-top:1px solid var(--line);padding:30px clamp(20px,5vw,80px);displa
  <div class="stage">
   <span class="ring"></span>
   <div class="copy"><div class="idx"><small>5/</small><b>2</b></div><h2>قطرة<em>بقطرة</em></h2><p>القهوة السوداء أوضح طريقة تتعرف فيها على المحصول.</p></div>
-  <div class="art"><img src="img/v60.jpg" alt="V60"></div>
+  <div class="art"><video class="tall" src="vid/v60.mp4" poster="vid/v60.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
   <div class="side">
    <div class="stats"><div><b>92°</b><small>حرارة الماء</small></div><div><b>1:15</b><small>نسبة التقطير</small></div><div><b>3:00</b><small>وقت التقطير</small></div></div>
    <ul class="items">
@@ -187,7 +187,7 @@ footer{border-top:1px solid var(--line);padding:30px clamp(20px,5vw,80px);displa
  <div class="stage">
   <span class="ring"></span>
   <div class="copy"><div class="idx"><small>5/</small><b>3</b></div><h2>برّد<em>على مزاجك</em></h2><p>ثلج كثير، حليب بارد، وشوت مزدوج.</p></div>
-  <div class="art"><img class="tall" src="img/iced.jpg" alt="آيس سبانش لاتيه"></div>
+  <div class="art"><video class="tall" src="vid/iced.mp4" poster="vid/iced.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
   <div class="side">
    <div class="stats"><div><b>4°</b><small>حرارة الحليب</small></div><div><b>36g</b><small>شوت مزدوج</small></div><div><b>16h</b><small>نقع الكولد برو</small></div></div>
    <ul class="items">
@@ -205,7 +205,7 @@ footer{border-top:1px solid var(--line);padding:30px clamp(20px,5vw,80px);displa
  <div class="stage">
   <span class="ring"></span>
   <div class="copy"><div class="idx"><small>5/</small><b>4</b></div><h2>مزاج<em>مضبوط</em></h2><p>حليب مخفوق صح، ورسمة ترسم قدامك.</p></div>
-  <div class="art"><img src="img/latte.jpg" alt="لاتيه" style="--rot:calc(var(--p,0)*-30deg)"></div>
+  <div class="art"><video src="vid/latte.mp4" poster="vid/latte.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
   <div class="side">
    <div class="stats"><div><b>65°</b><small>حرارة الحليب</small></div><div><b>18g</b><small>بن</small></div><div><b>240ml</b><small>الكوب</small></div></div>
    <ul class="items">
@@ -223,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:30px clamp(20px,5vw,80px);displa
  <div class="stage">
   <span class="ring"></span>
   <div class="copy"><div class="idx"><small>5/</small><b>5</b></div><h2>طري من داخل<em>مقرمش من برا</em></h2><p>كرواسون طازج، وحلى تنطلب مع أي قهوة.</p></div>
-  <div class="art"><img src="img/croissant.jpg" alt="كرواسون شوكولاتة"></div>
+  <div class="art"><video src="vid/croissant.mp4" poster="vid/croissant.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
   <div class="side">
    <div class="stats"><div><b>27</b><small>طبقة زبدة</small></div><div><b>190°</b><small>حرارة الفرن</small></div><div><b>100%</b><small>زبدة</small></div></div>
    <ul class="items">
@@ -304,6 +304,9 @@ const toggle=o=>{dr.classList.toggle('open',o);sc.classList.toggle('open',o)};
 cbtn.onclick=()=>{render();toggle(true)};sc.onclick=()=>toggle(false);document.getElementById('closeCart').onclick=()=>toggle(false);
 document.getElementById('send').onclick=()=>{toggle(false)};
 render();cc.textContent=0;
+</script>
+<script>
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){})}else{v.pause()}})},{threshold:.15});document.querySelectorAll('.art video').forEach(function(v){io.observe(v)})})();
 </script>
 </body>
 </html>
