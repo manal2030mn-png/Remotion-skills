@@ -1,0 +1,128 @@
+<!doctype html><html><head><meta charset="utf-8"><title>VELLUNE mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f5ece3;--gold:#7e4e37;--ink:#3b2418;--serif:'Cormorant Garamond',serif;--sans:'Jost',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#efe4da;font-family:var(--sans);color:var(--ink)}
+#bg{position:absolute;inset:0;background:radial-gradient(80% 90% at 50% 35%,#faf4ee 0%,#efe3d8 55%,#dcc4b0 100%)}
+#dust{position:absolute;inset:0;z-index:1;pointer-events:none}
+.shot{position:absolute;inset:0;opacity:0;z-index:2}
+.br{border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 70px 120px -40px rgba(80,38,18,.45),0 18px 40px -14px rgba(80,38,18,.22),0 0 0 1px rgba(42,31,23,.06)}
+.br .bar{height:42px;background:#f3ede5;display:flex;align-items:center;padding:0 20px;gap:9px;border-bottom:1px solid rgba(0,0,0,.05)}
+.br .bar i{width:12px;height:12px;border-radius:50%;background:#d9cfc3}
+.br .bar span{margin:0 auto;background:#fff;border-radius:8px;padding:6px 110px;font-size:13px;color:#9b8c7c;letter-spacing:.05em;transform:translateX(-24px)}
+.br img{display:block;width:100%}
+.ph{border-radius:56px;background:#16110d;padding:12px;box-shadow:0 70px 100px -40px rgba(50,30,10,.55),0 0 0 1.5px rgba(255,255,255,.07) inset;position:absolute}
+.ph img{display:block;width:100%;border-radius:45px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.ph::before{content:"";position:absolute;top:24px;left:50%;width:30%;height:30px;border-radius:20px;background:#0b0907;transform:translateX(-50%);z-index:2}
+.k{font-size:15px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold)}
+.ttl{font-family:var(--serif);font-weight:300;line-height:1}
+.ttl em{font-style:italic;color:var(--gold)}
+.tag{position:absolute;display:flex;gap:18px;align-items:center}
+.tag b{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--gold);font-size:24px;letter-spacing:0}
+#wall{position:absolute;left:50%;top:50%;width:4200px;display:grid;grid-template-columns:repeat(4,1fr);gap:70px;transform-origin:center}
+#wall .br{box-shadow:0 60px 80px -30px rgba(80,38,18,.4)}
+</style></head><body>
+<div id="bg"></div><canvas id="dust" width="1920" height="1080"></canvas>
+
+<!-- A: hero browser -->
+<div class="shot" id="A">
+  <div class="tag" style="left:90px;top:70px"><b>01</b><span class="k">The chocolate pour</span></div>
+  <div class="tag" style="right:90px;top:70px"><span class="k" style="color:#9b8c7c">VELLUNE · Gelato &amp; chocolate website</span></div>
+  <div id="aWrap" style="position:absolute;left:50%;top:150px;width:1340px;margin-left:-670px;perspective:2600px">
+    <div class="br" id="aBr" style="transform-origin:50% 100%"><div class="bar"><i></i><i></i><i></i><span>vellune.sa</span></div><img id="aImg"></div>
+  </div>
+</div>
+
+<!-- B: perspective wall -->
+<div class="shot" id="B">
+  <div id="wall"></div>
+  <div style="position:absolute;inset:0;background:radial-gradient(70% 70% at 50% 50%,transparent 40%,rgba(220,196,176,.85) 100%)"></div>
+  <div style="position:absolute;left:0;bottom:0;width:1400px;height:460px;background:radial-gradient(70% 90% at 15% 100%,rgba(245,236,227,.97) 30%,rgba(245,236,227,0) 75%)"></div>
+  <div id="bTxt" style="position:absolute;left:90px;bottom:90px">
+    <div class="tag" style="position:static"><b>02</b><span class="k">Every section</span></div>
+    <div class="ttl" style="font-size:96px;margin-top:18px">Plated like <em>dessert</em>.</div>
+  </div>
+</div>
+
+<!-- C: phones -->
+<div class="shot" id="C">
+  <div class="tag" style="left:90px;top:70px"><b>03</b><span class="k">Mobile first</span></div>
+  <div class="ph" id="p1" style="width:300px;left:500px;top:250px"><img src="raw/m-pour2.6.jpg"></div>
+  <div class="ph" id="p3" style="width:300px;left:1120px;top:250px"><img src="raw/m-cro1.jpg"></div>
+  <div class="ph" id="p2" style="width:350px;left:785px;top:150px"><img id="mImg"></div>
+  <div id="cTxt" style="position:absolute;right:90px;bottom:90px;text-align:right">
+    <div class="ttl" style="font-size:80px">Made for<br>the <em>thumb</em>.</div>
+  </div>
+</div>
+
+<!-- D: collection angled -->
+<div class="shot" id="D">
+  <div style="position:absolute;left:-40px;top:170px;width:1240px;perspective:2200px">
+    <div class="br" id="dBr" style="transform-origin:0% 50%"><div class="bar"><i></i><i></i><i></i><span>vellune.sa/#croissant</span></div><img id="dImg"></div>
+  </div>
+  <div id="dTxt" style="position:absolute;left:1330px;top:300px;width:520px">
+    <div class="tag" style="position:static"><b>04</b><span class="k">Details</span></div>
+    <div class="ttl" style="font-size:92px;margin-top:22px">Pour, shine, <em>cut</em>.</div>
+    <div id="dList" style="margin-top:44px;font-family:var(--serif);font-size:30px;line-height:2;color:#6a4e3e"></div>
+  </div>
+</div>
+
+<!-- E: end -->
+<div class="shot" id="E">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <div id="eLogo" class="ttl" style="font-size:210px;letter-spacing:.22em;padding-left:.22em">VELLUNE</div>
+    <div id="eSub" style="font-family:var(--serif);font-style:italic;font-size:38px;color:#7a5a47;margin-top:26px">A cinematic website for a gelato &amp; chocolate creamery</div>
+    <div id="eLine" style="height:1px;background:var(--gold);width:80px;margin:54px 0 30px"></div>
+    <div id="eBy" class="k" style="color:#8a7a6a">Designed &amp; built by MENOVA Studio</div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-cl(t),3);            // ease out cubic
+const eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const pad=n=>String(n).padStart(4,'0');
+const SCR='d/',MOB='m/';
+// wall
+const wallImgs=['d-pour2.6','d-flav0','d-sundae4.6','d-cro2','d-visit','d-flav1','d-pour1.2','d-cro1','d-sundae1.5','d-cro0','d-flav0','d-pour4.2','d-sundae4.6','d-cro2','d-flav1','d-pour2.6'];
+$('wall').innerHTML=wallImgs.map(n=>`<div class="br"><div class="bar"><i></i><i></i><i></i><span>vellune.sa</span></div><img src="raw/${n}.jpg"></div>`).join('');
+$('dList').innerHTML=['Canvas chocolate pour','Steps that light up','Films that play once','One tap to order'].map((s,i)=>`<div class="li" style="opacity:0"><i style="color:var(--gold);font-size:22px;margin-right:16px">${['i.','ii.','iii.','iv.'][i]}</i>${s}</div>`).join('');
+// dust particles
+let sd=11;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const P=[...Array(140)].map(()=>({x:rnd()*1920,y:rnd()*1080,r:.6+rnd()*rnd()*3.2,a:.25+rnd()*.6,vx:(rnd()-.5)*.25,vy:-.15-rnd()*.35,ph:rnd()*6.28,sp:.04+rnd()*.08}));
+const dx=$('dust').getContext('2d');
+function dust(f){dx.clearRect(0,0,1920,1080);for(const p of P){const x=((p.x+p.vx*f)%1920+1920)%1920,y=((p.y+p.vy*f)%1080+1080)%1080;const tw=.55+.45*Math.sin(p.ph+f*p.sp);
+ dx.shadowColor='rgba(150,90,55,.6)';dx.shadowBlur=p.r*4;dx.fillStyle=`rgba(126,78,55,${p.a*tw})`;dx.beginPath();dx.arc(x,y,p.r,0,7);dx.fill()}}
+const W={A:[0,206],B:[194,336],C:[324,496],D:[484,646],E:[634,730]},X=12;
+function vis(id,f){const [s,e]=W[id];let o=1;if(s>0)o=Math.min(o,cl((f-s)/X));if(e<730)o=Math.min(o,cl((e-f)/X));$(id).style.opacity=o;$(id).style.display=o>0?'block':'none';return o>0}
+function setImg(img,src){return new Promise(r=>{if(img.getAttribute('src')===src)return r();img.onload=()=>r();img.onerror=()=>r();img.src=src})}
+window.setF=async f=>{
+  const jobs=[];dust(f);
+  if(vis('A',f)){const t=f/206;const e=eo(f/55);
+    $('aBr').style.transform=`rotateX(${lerp(24,0,e)}deg) translateY(${lerp(160,0,e)}px) scale(${lerp(.84,1,e)*lerp(1,1.04,eio(t))})`;
+    jobs.push(setImg($('aImg'),SCR+pad(Math.min(Math.round(f<100?f*0.36:36+(f-100)*2.1),309))+'.jpg'));}
+  if(vis('B',f)){const t=(f-194)/142;
+    $('wall').style.transform=`translate(-50%,-50%) translate(${lerp(260,-320,t)}px,${lerp(220,-200,t)}px) rotateX(52deg) rotateZ(-34deg) scale(${lerp(.62,.7,t)})`;
+    $('bTxt').style.opacity=eo((f-214)/20);$('bTxt').style.transform=`translateY(${lerp(30,0,eo((f-214)/20))}px)`;}
+  if(vis('C',f)){const l=f-324;
+    const up=(d)=>lerp(700,0,eo((l-d)/34));
+    $('p2').style.transform=`translateY(${up(0)+Math.sin(l/28)*8}px)`;
+    $('p1').style.transform=`translateY(${up(8)+60+Math.sin(l/28+2)*10}px) rotate(-4deg)`;
+    $('p3').style.transform=`translateY(${up(14)+60+Math.sin(l/28+4)*10}px) rotate(4deg)`;
+    $('cTxt').style.opacity=eo((l-40)/20);
+    jobs.push(setImg($('mImg'),MOB+pad(cl(150+Math.round(l*1.85),0,470))+'.jpg'));}
+  if(vis('D',f)){const l=f-484;const e=eo(l/40);
+    $('dBr').style.transform=`rotateY(${lerp(30,16,e)}deg) translateX(${lerp(-200,0,e)}px)`;
+    $('dTxt').style.opacity=eo((l-12)/24);$('dTxt').style.transform=`translateX(${lerp(40,0,eo((l-12)/24))}px)`;
+    document.querySelectorAll('.li').forEach((el,i)=>{const q=eo((l-36-i*12)/18);el.style.opacity=q;el.style.transform=`translateY(${lerp(16,0,q)}px)`});
+    jobs.push(setImg($('dImg'),SCR+pad(cl(468+Math.round(l*0.85),468,742))+'.jpg'));}
+  if(vis('E',f)){const l=f-634;const e=eo(l/40);
+    $('eLogo').style.letterSpacing=lerp(.45,.22,e)+'em';$('eLogo').style.opacity=e;
+    $('eSub').style.opacity=eo((l-16)/24);$('eLine').style.width=lerp(0,80,eo((l-24)/24))+'px';$('eBy').style.opacity=eo((l-32)/24);}
+  await Promise.all(jobs);
+};
+window.ready=document.fonts.ready.then(()=>true);
+</script></body></html>

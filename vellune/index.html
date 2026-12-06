@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELLUNE Creamery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet luxury creamery, slow and glossy
+   IDEA: a two-act hero like the reference: dark chocolate pour, then the light sundae
+   PICTURE: the client's own Kling clips, full-bleed, text set over them
+   COLOUR and TYPE: cream #EFE4DA, sand, cacao brown #7E4E37, night #2B1A14; Cormorant Garamond + Jost
+   LAYOUT: one full screen per video, flavours three to a page, croissant, visit, footer */
+:root{color-scheme:light;--cream:#efe4da;--cream2:#f6eee6;--sand:#e2d1c3;--brown:#7e4e37;--brown2:#5a3424;--ink:#3b2418;--night:#2b1a14;--muted:#8a6a58}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+/* nav */
+header{position:sticky;top:0;z-index:30;background:rgba(239,228,218,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(126,78,55,.15)}
+.nav{display:flex;align-items:center;gap:28px;min-height:72px}
+.logo{display:grid;line-height:1;color:var(--brown2)}
+.logo b{font:500 27px "Cormorant Garamond",serif;letter-spacing:.08em}
+.logo small{font:500 9px Jost;letter-spacing:.42em;margin-top:4px;padding-left:2px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0 0 0 auto;padding:0;font-size:14px;color:var(--brown2)}
+.nav ul a:hover{color:var(--brown)}
+.search{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:1px solid var(--brown);border-radius:999px;color:var(--brown2);font-size:14px;background:transparent;width:170px}
+.search input{border:0;background:transparent;font:inherit;color:inherit;width:100%;outline:0;font-size:16px}
+.cart{position:relative;width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;color:var(--brown2);cursor:pointer}
+.cart span{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:var(--brown);color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;background:var(--brown);color:#fff;font-size:14px;font-weight:500;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:var(--brown2);transform:translateY(-1px)}
+.btn.light{background:var(--cream);color:var(--brown2)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--brown);outline-offset:3px}
+/* pages */
+html{scroll-snap-type:y proximity}
+.page{position:relative;height:calc(100svh - 72px);min-height:560px;overflow:hidden;scroll-snap-align:start}
+.page video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.s1{background:radial-gradient(90% 90% at 15% 10%,#60331f 0%,#1a0b05 55%,#000 100%)}
+.s1::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,8,3,.55) 0%,rgba(20,8,3,0) 34%);pointer-events:none}
+.s1 .title{position:absolute;z-index:2;left:0;right:0;top:clamp(22px,5vh,54px);text-align:center;color:#f6e9dd}
+.s1 h1{margin:0;font:500 clamp(48px,7.4vw,104px)/.95 "Cormorant Garamond",serif;letter-spacing:.05em}
+.s1 .rit{font:italic 400 clamp(20px,2.4vw,32px) "Cormorant Garamond",serif;margin-top:6px;display:flex;justify-content:center;align-items:center;gap:14px}
+.s1 .rit::before,.s1 .rit::after{content:"";width:clamp(24px,4vw,54px);height:1px;background:currentColor;opacity:.7}
+.badge{position:absolute;z-index:3;right:clamp(16px,6vw,90px);top:56%;width:92px;height:92px;color:#f6e9dd;background:none;border:0;cursor:pointer;padding:0}
+.badge svg{position:absolute;inset:0;animation:spin 14s linear infinite}
+.badge i{position:absolute;inset:30px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;font-style:normal}
+@keyframes spin{to{transform:rotate(360deg)}}
+.side{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid currentColor;display:grid;place-items:center;background:transparent;cursor:pointer}
+.side.l{left:clamp(10px,2vw,28px)}.side.r{right:clamp(52px,5vw,70px)}
+.s1 .side{color:#f6e9dd}.s2 .side{color:var(--brown2)}
+.s2{background:linear-gradient(135deg,#e7d3bb 0%,#f1dfcc 50%,#f7e7d8 100%)}
+.s2 video{left:50%;right:auto;bottom:0;top:auto;width:66%;height:auto;aspect-ratio:16/9;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%);mask-composite:intersect}
+.s2 .cols{position:absolute;z-index:2;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);align-items:center;gap:20px;max-width:1300px;margin:auto;padding:0 max(4vw,16px)}
+.s2 h2{margin:0;font:500 clamp(40px,5vw,68px)/1 "Cormorant Garamond",serif;color:var(--brown2);letter-spacing:.02em}
+.s2 h2 .dash{display:inline-block;width:.8em;height:2px;background:currentColor;vertical-align:.3em;margin-left:.15em}
+.s2 .it{font:italic 500 clamp(18px,1.8vw,24px) "Cormorant Garamond",serif;color:var(--brown);margin:8px 0 14px}
+.s2 p{font-size:14px;color:#6c4c3c;max-width:300px;margin:0 0 22px}
+.s2 .right h3{margin:0 0 10px;font:italic 500 clamp(24px,2.4vw,32px) "Cormorant Garamond",serif;color:var(--brown2)}
+.tab{position:absolute;z-index:3;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;background:var(--brown);color:#fff;padding:18px 10px;font-size:12px;letter-spacing:.18em;border-radius:10px 0 0 10px;text-transform:uppercase}
+.down{position:absolute;z-index:3;left:50%;bottom:18px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;animation:bob 2s ease-in-out infinite}
+.s1 .down{color:#f6e9dd}.s2 .down{color:var(--brown2)}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+header.dark{background:rgba(30,16,10,.88);border-color:rgba(246,233,221,.12)}
+header.dark .logo,header.dark .nav ul,header.dark .cart,header.dark .search{color:#f6e9dd}
+header.dark .search{border-color:rgba(246,233,221,.5)}
+header,header *{transition:background .4s,color .4s,border-color .4s}
+/* flavour pages */
+.fl{height:auto;min-height:calc(100svh - 72px);display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,4vw,56px) 0}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.track::-webkit-scrollbar{display:none}
+.track>.card{scroll-snap-align:start}
+.pager{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px;color:var(--brown2)}
+.pager .pg{width:48px;height:48px;border-radius:50%;border:1px solid var(--brown);background:transparent;color:var(--brown2);cursor:pointer;display:grid;place-items:center}
+.pager .pg:disabled{opacity:.3;cursor:default}
+.pager .num{font:500 22px "Cormorant Garamond",serif;min-width:70px;text-align:center}
+/* sections */
+.band{padding:clamp(56px,7vw,104px) 0}
+.kicker{font:italic 500 20px "Cormorant Garamond",serif;color:var(--brown)}
+h2.sec{margin:2px 0 0;font:500 clamp(38px,4.6vw,58px)/1.05 "Cormorant Garamond",serif;color:var(--brown2);text-wrap:balance}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head p{max-width:420px;margin:0;color:var(--muted)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:40px;padding:0 18px;border-radius:999px;border:1px solid rgba(126,78,55,.35);background:transparent;color:var(--brown2);cursor:pointer;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--brown);border-color:var(--brown);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:22px}
+.card{background:#efe0ce;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:1/0.82;overflow:hidden}
+.card img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transition:transform .7s}
+.card:hover img{transform:scale(1.06)}
+.card .body{padding:4px 22px 22px;display:grid;gap:4px}
+.card h3{margin:0;font:600 28px/1.1 "Cormorant Garamond",serif;color:var(--brown2);display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3 small{font:500 15px Jost;color:var(--brown);white-space:nowrap}
+.card p{margin:0 0 12px;font-size:14px;color:#6c4c3c}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:12px;color:var(--brown);border:1px solid rgba(126,78,55,.3);border-radius:999px;padding:4px 10px}
+.add{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--brown);color:#fff;cursor:pointer;font-size:13px}
+.add.done{background:var(--brown2)}
+.note{font-size:13px;color:var(--muted);margin-top:18px}
+/* croissant */
+.cro-band{background:var(--sand)}
+.cro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.screen{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#e5c9a7;box-shadow:0 30px 60px -34px rgba(43,26,20,.6)}
+.screen canvas,.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen video{opacity:0;transition:opacity .25s}
+.screen .lab{position:absolute;left:14px;top:14px;background:rgba(43,26,20,.75);color:#f6e9dd;font-size:13px;padding:6px 12px;border-radius:999px}
+.steps{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;color:#6c4c3c;font-size:15px}
+.steps b{display:block;color:var(--brown2);font:600 22px/1.2 "Cormorant Garamond",serif}
+.steps .n{width:44px;height:44px;border-radius:50%;border:1px solid var(--brown);display:grid;place-items:center;color:var(--brown);font:500 20px "Cormorant Garamond",serif;transition:.3s}
+.steps li.on .n{background:var(--brown);color:#fff}
+.price{font:600 32px "Cormorant Garamond",serif;color:var(--brown2)}
+/* visit + footer */
+.visit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+.visit div{border-top:1px solid var(--brown);padding-top:16px;color:#6c4c3c}
+.visit b{display:block;font:600 24px "Cormorant Garamond",serif;color:var(--brown2);margin-bottom:2px}
+footer{background:var(--night);color:#d9c3b4;padding:46px 0 30px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#f6e9dd}
+.chat{position:fixed;right:20px;bottom:20px;z-index:40;width:56px;height:56px;border-radius:50%;background:var(--brown);color:#fff;border:0;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(43,26,20,.6);cursor:pointer}
+.chat::after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:#d9473a;border:2px solid var(--cream)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--night);color:#f6e9dd;padding:10px 18px;border-radius:999px;font-size:14px;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media(max-width:1020px){.nav ul{display:none}.search{margin-left:auto}}
+@media(max-width:860px){.cro{grid-template-columns:1fr}.s2 .cols{grid-template-columns:1fr 1fr;align-content:end;padding-bottom:70px}.s2 .mid{display:none}.s2 .right{text-align:right}.s2 .right p{margin-left:auto}.badge{display:none}.s2 video{width:100%}.track{grid-auto-columns:calc((100% - 22px)/2)}}
+@media(max-width:600px){
+ .search{display:none}.cart{margin-left:auto}
+ html{scroll-snap-type:none}
+ .page{height:auto;min-height:0}
+ .page video{position:relative;display:block;aspect-ratio:16/9;height:auto}
+ .s2 video{left:0;transform:none;width:100%;-webkit-mask-image:none;mask-image:none}
+ .s1 .title{position:relative;top:0;padding:22px 0 30px}.s1::after{display:none}
+ .s2 .cols{position:relative;grid-template-columns:1fr;padding:22px 16px 40px;gap:22px}.s2 .right{text-align:left}.s2 .right p{margin-left:0}
+ .tab,.side,.down,.badge{display:none}
+ .track{grid-auto-columns:86%}
+ .fl{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.badge svg{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><b>VELLUNE</b><small>CREAMERY</small></a>
+  <ul><li><a href="#top">Home</a></li><li><a href="#flavours">Flavours</a></li><li><a href="#croissant">Croissant</a></li><li><a href="#visit">Visit</a></li><li><a href="#visit">Contact</a></li></ul>
+  <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Search flavours" aria-label="Search flavours"></label>
+  <button class="cart" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span id="cartN">0</span></button>
+</div></header>
+
+<section class="page s1" id="top" aria-label="Chocolate pour">
+  <video id="v0" src="pour.mp4" poster="pour_poster.jpg" muted playsinline preload="auto"></video>
+  <div class="title"><h1>VELLUNE</h1><div class="rit">The Chocolate Pour</div></div>
+  <button class="side l" data-go="-1" aria-label="Previous page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="side r" data-go="1" aria-label="Next page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+  <button class="badge" data-replay="v0" aria-label="Replay the pour"><svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0"/></defs><text font-size="9" letter-spacing="3.2" fill="currentColor" font-family="Jost"><textPath href="#c">HANDMADE DAILY • HANDMADE DAILY •</textPath></text></svg><i>▶</i></button>
+  <button class="down" data-go="1" aria-label="Next page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></button>
+</section>
+
+<section class="page s2" id="sundae" aria-label="Signature sundae">
+  <video id="v1" src="sundae.mp4" poster="sundae_poster.jpg" muted playsinline preload="auto"></video>
+  <div class="cols">
+    <div class="left"><h2>VELLUNE<br><span style="white-space:nowrap">&amp; CREAM</span><span class="dash"></span></h2><div class="it">The Chocolate Ritual</div><p>Slow-churned gelato, warm sauces poured at the counter, and brownies baked every morning.</p><a class="btn" href="#flavours">Shop Now ›</a></div>
+    <div class="mid"></div>
+    <div class="right"><h3>The Grand Sundae</h3><p>Three scoops of dark cacao, fudge brownie, wafer rolls and a slow pour of salted caramel.</p><button class="btn add-s" data-n="The Grand Sundae">Order Now</button></div>
+  </div>
+  <button class="side l" data-go="-1" aria-label="Previous page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="side r" data-go="1" aria-label="Next page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button>
+  <div class="tab">Special offer · 15% off</div>
+  <button class="down" data-go="1" aria-label="Next page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 9 6 6 6-6"/></svg></button>
+</section>
+
+<section class="page fl" id="flavours"><div class="wrap" style="width:100%">
+  <div class="head rv"><div><div class="kicker">Scooped to order</div><h2 class="sec">Our Flavours</h2></div><p>Six house flavours, each finished with its own pour.</p></div>
+  <div class="track" id="grid"></div>
+  <p class="note" id="empty" hidden>No flavour matches that search.</p>
+  <div class="pager"><button class="pg" id="pp" aria-label="Previous flavours"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5-7 7 7 7"/></svg></button><span class="num" id="pn">01 / 02</span><button class="pg" id="pnx" aria-label="Next flavours"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  <p class="note" style="text-align:center">Prices and descriptions are sample content.</p>
+</div></section>
+
+<section class="band cro-band page" id="croissant" style="height:auto;min-height:calc(100svh - 72px);display:flex;align-items:center"><div class="wrap cro" style="width:100%">
+  <div class="screen rv" id="screen">
+    <canvas id="croCv" width="1280" height="720" aria-label="Chocolate pours over half the croissant, then it is cut"></canvas>
+    <video id="croVid" src="croissant.mp4" muted playsinline preload="auto"></video>
+    <span class="lab" id="lab">Pouring…</span>
+  </div>
+  <div class="rv">
+    <div class="kicker">From the bakery</div>
+    <h2 class="sec">The Half-Dipped Croissant</h2>
+    <p style="color:#6c4c3c">French butter croissant, half dipped in 64% dark chocolate and filled with vanilla cream. Sliced at the counter so you see every layer.</p>
+    <ol class="steps" id="steps">
+      <li><span class="n">1</span><div><b>The pour</b>Warm chocolate over one half only.</div></li>
+      <li><span class="n">2</span><div><b>The shine</b>It sets in seconds into a glossy shell.</div></li>
+      <li><span class="n">3</span><div><b>The cut</b>Sliced through the middle, cream and all.</div></li>
+    </ol>
+    <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><span class="price">SAR 24</span><button class="btn add-s" data-n="Half-Dipped Croissant">Add to order</button><button class="btn light" id="replay">Watch again</button></div>
+  </div>
+</div></section>
+
+<section class="band" id="visit"><div class="wrap">
+  <div class="head rv"><div><div class="kicker">Come by</div><h2 class="sec">Visit the Creamery</h2></div><p>Walk-ins welcome. Takeaway orders are ready in about ten minutes.</p></div>
+  <div class="visit rv">
+    <div><b>Address</b>Prince Sultan Road, Jeddah</div>
+    <div><b>Hours</b>Daily, 4 pm – 1 am</div>
+    <div><b>Orders</b>@vellune · 050 000 0000</div>
+  </div>
+  <p class="note">Address and contact details are placeholders.</p>
+</div></section>
+
+<footer><div class="wrap"><a class="logo" href="#top"><b>VELLUNE</b><small>CREAMERY</small></a><span>© 2026 Vellune Creamery. Gelato, cacao &amp; croissants.</span></div></footer>
+<button class="chat" aria-label="Chat with us"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H9l-5 4z"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const FL=[
+ {n:'Madagascar Vanilla',img:'vanilla.jpg',bg:'#f0e1ce',p:21,t:'classic',d:'Real vanilla bean, finished with a thin dark-chocolate drizzle.'},
+ {n:'Pistachio',img:'pistachio.jpg',bg:'#f6eadb',p:26,t:'classic',d:'Roasted pistachios ground fresh, with crunchy pieces folded in.'},
+ {n:'Strawberry',img:'strawberry.jpg',bg:'#f4e9dc',p:23,t:'classic',d:'Seasonal strawberries churned with cream and a touch of rose.'},
+ {n:'Saffron',img:'saffron.jpg',bg:'#efdfce',p:25,t:'signature',d:'Golden saffron and a hint of cardamom, like Arabic coffee in a scoop.'},
+ {n:'Salted Caramel',img:'caramel.jpg',bg:'#eeddca',p:24,t:'signature',d:'Burnt-sugar caramel ribbons with flakes of sea salt.'},
+ {n:'Dark Chocolate',img:'chocolate.jpg',bg:'#f2e5d5',p:24,t:'signature',d:'70% dark cacao, finished with a white-chocolate pour.'}
+];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+/* toast + cart */
+let cart=0;const toast=$('#toast');let tt;
+function added(n){cart++;$('#cartN').textContent=cart;toast.textContent=n+' added to your order';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}
+document.querySelectorAll('.add-s').forEach(b=>b.addEventListener('click',()=>added(b.dataset.n)));
+$('.chat').addEventListener('click',()=>{toast.textContent='Chat opens here on the live site';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)});
+/* video pages: each clip plays when its page is in view */
+const pages=[...document.querySelectorAll('.page')],vids={v0:$('#v0'),v1:$('#v1')};
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target.querySelector('video[id^=v]');if(!v)return;if(e.isIntersecting){if(RM)return;v.currentTime=0;v.play().catch(()=>{})}else v.pause()}),{threshold:.6});
+[$('#top'),$('#sundae')].forEach(p=>vio.observe(p));
+function go(from,d){const i=pages.indexOf(from.closest('.page'));const t=pages[Math.max(0,Math.min(pages.length-1,i+d))];t.scrollIntoView({behavior:RM?'auto':'smooth'})}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b,+b.dataset.go)));
+document.querySelectorAll('[data-replay]').forEach(b=>b.addEventListener('click',()=>{const v=vids[b.dataset.replay];v.currentTime=0;v.play().catch(()=>{})}));
+const hdr=document.querySelector('header'),s1=$('#top');
+function hd(){hdr.classList.toggle('dark',s1.getBoundingClientRect().bottom>80)}addEventListener('scroll',hd,{passive:true});hd();
+/* flavours: three to a page */
+const grid=$('#grid'),pp=$('#pp'),pnx=$('#pnx'),pn=$('#pn');
+function render(){const q=$('#q').value.trim().toLowerCase();const list=FL.filter(f=>!q||f.n.toLowerCase().includes(q));
+  grid.innerHTML=list.map(f=>`<article class="card" style="background:${f.bg}"><div class="ph"><img src="${f.img}" alt="${f.n} ice cream scoop" loading="lazy"></div><div class="body"><h3>${f.n}<small>SAR ${f.p}</small></h3><p>${f.d}</p><div class="row"><span class="tag">${f.t==='classic'?'Classic':'Signature'}</span><button class="add" data-n="${f.n}">Add to order</button></div></div></article>`).join('');
+  $('#empty').hidden=list.length>0;grid.scrollLeft=0;pageUI()}
+function per(){const c=grid.firstElementChild;if(!c)return 1;return Math.max(1,Math.round((grid.clientWidth+22)/(c.offsetWidth+22)))}
+function pageUI(){const n=Math.max(1,Math.ceil(grid.children.length/per())),w=grid.clientWidth+22,i=Math.min(n-1,Math.round(grid.scrollLeft/w));pn.textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');pp.disabled=i===0;pnx.disabled=i>=n-1}
+pp.addEventListener('click',()=>grid.scrollBy({left:-(grid.clientWidth+22)}));pnx.addEventListener('click',()=>grid.scrollBy({left:grid.clientWidth+22}));
+grid.addEventListener('scroll',()=>requestAnimationFrame(pageUI),{passive:true});new ResizeObserver(pageUI).observe(grid);
+grid.addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)return;added(b.dataset.n);b.textContent='Added ✓';b.classList.add('done');setTimeout(()=>{b.textContent='Add to order';b.classList.remove('done')},1400)});
+$('#q').addEventListener('input',()=>{render();if($('#q').value)$('#flavours').scrollIntoView({behavior:'smooth'})});
+render();
+/* croissant: chocolate pours on one half, then the real cut clip plays */
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(t,a,b)=>cl((t-a)/(b-a)),ei=x=>x*x;
+const DARK=['#140603','#3d1c10','#6e3b24','#3a180c','#120502'];
+function drawStream(g,xT,yT,xL,yL,y0,y1,w,t){if(y1<=y0)return;const L=[],R=[];
+  for(let y=y0;y<=y1;y+=6){const s=cl((y-yT)/(yL-yT)),x=xT+(xL-xT)*s+3*Math.sin(y*.035-t*7)*(1-s*.6),ww=w*(.7+.3*s)+1.2*Math.sin(y*.05+t*9);L.push([x-ww,y]);R.push([x+ww,y])}
+  if(!L.length)return;const xm=(xT+xL)/2,gr=g.createLinearGradient(xm-w*1.4,0,xm+w*1.4,0);[0,.3,.5,.7,1].forEach((o,i)=>gr.addColorStop(o,DARK[i]));
+  g.beginPath();L.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));const n=L.length-1,hx=(L[n][0]+R[n][0])/2,hw=(R[n][0]-L[n][0])/2;
+  g.arc(hx,L[n][1],hw,Math.PI,0,true);for(let i=n;i>=0;i--)g.lineTo(R[i][0],R[i][1]);g.closePath();g.fillStyle=gr;g.fill();
+  g.beginPath();L.forEach(([x,y],i)=>{const X=x+(R[i][0]-x)*.32;i?g.lineTo(X,y):g.moveTo(X,y)});g.strokeStyle='rgba(255,225,205,.38)';g.lineWidth=2;g.stroke()}
+const cro={cv:$('#croCv'),vid:$('#croVid'),lab:$('#lab'),state:'idle',plain:new Image(),coat:new Image(),samples:[],mask:document.createElement('canvas'),off:document.createElement('canvas')};
+cro.g=cro.cv.getContext('2d');cro.plain.src='plain.jpg';cro.coat.src='coat.png';[cro.mask,cro.off].forEach(c=>{c.width=1280;c.height=720});
+cro.plain.onload=()=>{if(cro.state==='idle')cro.g.drawImage(cro.plain,0,0)};
+const steps=[...document.querySelectorAll('#steps li')],step=i=>steps.forEach((l,j)=>l.classList.toggle('on',j===i));
+cro.start=function(){this.vid.pause();this.vid.currentTime=0;this.vid.style.opacity=0;this.samples=[];this.t0=performance.now();this.state='pour';this.lab.textContent='Pouring…';step(0);if(RM)this.toVideo();else requestAnimationFrame(f=>this.draw(f))};
+cro.toVideo=function(){this.state='video';step(1);this.lab.textContent='The shine';const v=this.vid;v.addEventListener('playing',()=>{v.style.opacity=1},{once:true});v.play().catch(()=>{v.style.opacity=1;v.controls=true});
+  setTimeout(()=>{if(this.state==='video'){step(2);this.lab.textContent='The cut'}},1600)};
+cro.vid.addEventListener('ended',()=>{cro.lab.textContent='Ready for you'});
+cro.draw=function(now){if(this.state!=='pour')return;const g=this.g,t=(now-this.t0)/1000;
+  if(this.plain.complete&&this.coat.complete){
+  const s=seg(t,.6,2.5),lx=575-275*s,ly=196+48*s;if(t>.55&&t<2.55)this.samples.push([lx,ly,t]);
+  g.drawImage(this.plain,0,0,1280,720);const m=this.mask.getContext('2d');m.clearRect(0,0,1280,720);
+  for(const [x,y,t0] of this.samples){const r=20+Math.min(190,(t-t0)*190),cy=y+r*.25,gr=m.createRadialGradient(x,cy,0,x,cy,r);gr.addColorStop(0,'#000');gr.addColorStop(.75,'rgba(0,0,0,.9)');gr.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=gr;m.beginPath();m.arc(x,cy,r,0,7);m.fill()}
+  const o=this.off.getContext('2d');o.globalCompositeOperation='source-over';o.clearRect(0,0,1280,720);o.drawImage(this.mask,0,0);o.globalCompositeOperation='source-in';o.drawImage(this.coat,219,154);g.drawImage(this.off,0,0);
+  const full=seg(t,2.6,3.4);if(full>0){g.globalAlpha=full;g.drawImage(this.coat,219,154);g.globalAlpha=1}
+  if(t>2.2)step(1);const head=-10+(ly+10)*ei(seg(t,0,.55)),tail=-10+(ly+10)*ei(seg(t,2.5,3));if(t<3)drawStream(g,lx+40,-10,lx,ly,tail,head,15,now/1000);
+  if(t>3.45){this.toVideo();return}}
+  requestAnimationFrame(f=>this.draw(f))};
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&cro.state==='idle')cro.start()}),{threshold:.55});cio.observe($('#screen'));
+$('#replay').addEventListener('click',()=>cro.start());
+/* reveal */
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>rio.observe(el));
+}
+</script>
+</body>
+</html>
