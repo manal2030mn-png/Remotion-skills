@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شركة صميم للمحاماة وإدارة إجراءات الإفلاس</title>
+<meta name="description" content="صميم للمحاماة وإدارة إجراءات الإفلاس — من التعقيد إلى الحل. القانون بمنظور الأعمال.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2238;--navy2:#102f4b;--deep:#071827;--teal:#3fc1d1;--teal2:#2aa3b4;--ink:#16324a;--mut:#5d7386;--line:#d8e3ea;--bg:#f2f6f8;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",sans-serif;color:var(--ink);background:var(--white);line-height:1.9;overflow-x:hidden}
+h1,h2,h3,h4,.num{font-family:"Alexandria",sans-serif;line-height:1.35}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.35s}
+header.s{background:rgba(7,24,39,.92);backdrop-filter:blur(10px);box-shadow:0 6px 30px rgba(0,0,0,.25)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.nav img{height:54px;display:block}
+.nav ul{display:flex;gap:28px;list-style:none;color:#dfeaf1;font-size:15px}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--teal);transform:scaleX(0);transition:.3s}
+.nav ul a:hover:after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:4px;font-weight:600;font-size:15px;transition:.3s;cursor:pointer}
+.btn-t{background:var(--teal);color:var(--deep)}
+.btn-t:hover{background:#fff}
+.btn-o{border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn-o:hover{border-color:var(--teal);color:var(--teal)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--deep)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.35) contrast(1.05)}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,rgba(7,24,39,.95) 0%,rgba(11,34,56,.82) 45%,rgba(11,34,56,.45) 100%)}
+.hero:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,var(--deep),transparent 30%)}
+.hero .wrap{position:relative;z-index:2;padding-top:84px}
+.tag{display:inline-flex;align-items:center;gap:12px;color:var(--teal);font-weight:500;letter-spacing:.5px;margin-bottom:22px}
+.tag:before{content:"";width:42px;height:2px;background:var(--teal)}
+.hero h1{font-size:clamp(38px,6vw,76px);font-weight:700;max-width:760px}
+.hero h1 span{color:var(--teal)}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:#c9d7e2;max-width:600px;margin:22px 0 38px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.scroll{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(255,255,255,.5);border-radius:14px}
+.scroll:after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;background:var(--teal);border-radius:2px;animation:sc 1.8s infinite}
+@keyframes sc{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* stats */
+.stats{background:var(--deep);color:#fff;border-top:1px solid rgba(63,193,209,.25)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:44px 20px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.08)}
+.stat:first-child{border:0}
+.stat .num{font-size:clamp(34px,4vw,50px);color:var(--teal);font-weight:700;direction:ltr}
+.stat p{color:#b7c8d5;font-size:15px}
+
+/* sections */
+section.b{padding:110px 0}
+.head{max-width:720px;margin-bottom:56px}
+.head.c{text-align:center;margin-inline:auto}
+.k{display:inline-flex;align-items:center;gap:10px;color:var(--teal2);font-weight:600;font-size:14px;margin-bottom:12px}
+.k:before{content:"";width:28px;height:2px;background:var(--teal)}
+.head.c .k:after{content:"";width:28px;height:2px;background:var(--teal)}
+h2{font-size:clamp(28px,3.4vw,42px);color:var(--navy);font-weight:700}
+.head p{color:var(--mut);margin-top:14px;font-size:17px}
+.dark{background:var(--navy);color:#fff}
+.dark h2{color:#fff}
+.dark .head p{color:#b7c8d5}
+.soft{background:var(--bg)}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+.about .lead{font-size:18px;color:#2c4a61}
+.vm{display:grid;gap:18px}
+.vm div{background:var(--navy);color:#fff;padding:30px 32px;border-radius:6px;position:relative;overflow:hidden}
+.vm div:before{content:"";position:absolute;inset:0 0 0 auto;width:4px;background:var(--teal)}
+.vm h3{color:var(--teal);font-size:21px;margin-bottom:8px}
+.vm p{color:#d3e0ea;font-size:15.5px}
+
+/* values */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.val{background:#fff;border:1px solid var(--line);border-radius:6px;padding:30px;display:flex;gap:18px;transition:.3s}
+.val:hover{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,34,56,.08)}
+.val .num{font-size:38px;font-weight:800;color:var(--navy);line-height:1;-webkit-text-stroke:0;position:relative}
+.val .num:after{content:"";position:absolute;bottom:2px;left:-4px;width:12px;height:12px;background:var(--teal);z-index:-1}
+.val h3{font-size:19px;color:var(--navy);margin-bottom:4px}
+.val p{color:var(--mut);font-size:15px}
+.principle{background:var(--teal);color:var(--deep);display:inline-block;padding:4px 14px;font-weight:600;margin-top:14px;border-radius:3px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.sv{background:var(--navy2);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:32px;display:grid;grid-template-columns:auto 1fr;gap:6px 22px;transition:.3s}
+.sv:hover{background:#133a5c;border-color:rgba(63,193,209,.5)}
+.sv .num{grid-row:span 2;font-size:44px;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--teal);line-height:1}
+.sv h3{font-size:20px;color:#fff}
+.sv p{color:#b9cad7;font-size:15px}
+
+/* bankruptcy */
+.bk-intro{background:var(--teal);color:var(--deep);padding:26px 32px;border-radius:6px;font-size:18px;font-weight:500;margin-bottom:28px}
+.bk{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bk div{background:#fff;border-radius:6px;padding:34px 30px;border-top:4px solid var(--navy);box-shadow:0 14px 40px rgba(11,34,56,.07)}
+.bk h3{color:var(--navy);font-size:20px;margin-bottom:10px}
+.bk p{color:var(--mut);font-size:15px}
+
+/* sectors */
+.sec{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.sec div{border:1px solid var(--line);border-radius:6px;padding:22px 20px;display:flex;align-items:center;gap:14px;font-weight:600;color:var(--navy);transition:.3s}
+.sec div:hover{background:var(--navy);color:#fff}
+.sec .num{color:var(--teal2);font-size:22px;font-weight:800}
+
+/* method */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:10px}
+.steps:before{content:"";position:absolute;top:27px;inset-inline:10%;height:1px;background:rgba(255,255,255,.25)}
+.st{text-align:center;padding:0 14px;position:relative}
+.st i{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:var(--deep);border:2px solid var(--teal);font-style:normal;font-family:Alexandria;font-weight:700;color:var(--teal)}
+.st small{color:#8fa7ba;font-size:13px}
+.st h3{color:var(--teal);font-size:24px;margin:2px 0 8px}
+.st p{color:#c3d3df;font-size:14.5px}
+.s360{margin-top:80px;display:grid;grid-template-columns:auto 1fr;gap:50px;align-items:center;border-top:1px solid rgba(255,255,255,.1);padding-top:60px}
+.s360 .big{font-family:Alexandria;font-size:clamp(70px,9vw,120px);font-weight:800;line-height:1;color:#fff}
+.s360 .big small{display:block;font-size:22px;color:var(--teal);font-weight:600;margin-top:6px}
+.s360 h3{font-size:22px;margin-bottom:16px}
+.pill{display:flex;gap:14px;flex-wrap:wrap}
+.pill span{border:1px solid var(--teal);color:var(--teal);padding:10px 22px;border-radius:40px;font-weight:500}
+
+/* team */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.mem{background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(11,34,56,.07)}
+.mem .top{background:var(--navy);color:#fff;padding:30px 34px;display:flex;align-items:center;gap:20px}
+.mem .ini{width:64px;height:64px;flex:none;border-radius:50%;background:var(--teal);color:var(--deep);display:grid;place-items:center;font-family:Alexandria;font-weight:700;font-size:24px}
+.mem h3{font-size:22px}
+.mem .role{color:var(--teal);font-size:14px}
+.mem .bd{padding:28px 34px}
+.mem .bd>p{color:var(--mut);font-size:15.5px;margin-bottom:16px}
+.mem ul{list-style:none;display:grid;gap:8px}
+.mem li{position:relative;padding-inline-start:20px;font-size:15px;color:var(--ink)}
+.mem li:before{content:"";position:absolute;right:0;top:11px;width:8px;height:8px;background:var(--teal)}
+
+/* achievements */
+.ach{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ach div{display:flex;gap:16px;align-items:flex-start;padding:22px 24px;background:var(--navy2);border-radius:6px}
+.ach .num{color:var(--teal);font-weight:800;font-size:22px}
+.ach p{color:#d3e0ea}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.ci{display:grid;gap:16px}
+.ci a,.ci div{display:flex;align-items:center;gap:18px;padding:24px 26px;border:1px solid var(--line);border-radius:6px;transition:.3s;background:#fff}
+.ci a:hover{border-color:var(--teal);transform:translateX(-4px)}
+.ci svg{width:26px;height:26px;flex:none;color:var(--teal2)}
+.ci small{display:block;color:var(--mut);font-size:13px}
+.ci b{font-family:Alexandria;font-weight:600;color:var(--navy);font-size:17px}
+.map{border-radius:6px;overflow:hidden;background:var(--navy);color:#fff;padding:46px 40px;display:flex;flex-direction:column;justify-content:center;position:relative;min-height:320px}
+.map:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(63,193,209,.25),transparent 50%),repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.04) 38px 39px),repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.04) 38px 39px)}
+.map>*{position:relative}
+.map h3{font-size:26px;margin:10px 0 6px}
+.map p{color:#b7c8d5;margin-bottom:26px}
+
+/* footer */
+footer{background:var(--deep);color:#9fb3c3;padding:70px 0 30px;text-align:center}
+footer img{height:56px;margin:0 auto 24px;display:block}
+footer .q{font-family:Alexandria;color:#fff;font-size:20px;max-width:640px;margin:0 auto 34px}
+footer .cp{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.wa{position:fixed;bottom:24px;left:24px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.wa svg{width:30px;height:30px;color:#fff}
+.demo{position:fixed;bottom:24px;right:24px;z-index:60;background:rgba(7,24,39,.85);color:#cfe3ec;font-size:12px;padding:8px 14px;border-radius:30px;border:1px solid rgba(63,193,209,.4);backdrop-filter:blur(6px)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+ .nav ul{display:none}
+ .nav ul.open{display:flex;flex-direction:column;position:absolute;top:84px;inset-inline:0;background:var(--deep);padding:20px 24px;gap:14px}
+ .burger{display:block}
+ .nav .btn{display:none}
+ .about,.contact,.s360{grid-template-columns:1fr;gap:36px}
+ .values,.bk{grid-template-columns:1fr 1fr}
+ .sec{grid-template-columns:1fr 1fr}
+ .steps{grid-template-columns:1fr;gap:30px}
+ .steps:before{display:none}
+ .team,.ach,.svc{grid-template-columns:1fr}
+ .stats .wrap{grid-template-columns:1fr 1fr}
+ .stat:nth-child(3){border:0}
+}
+@media(max-width:600px){
+ section.b{padding:80px 0}
+ .values,.bk{grid-template-columns:1fr}
+ .nav img{height:36px}
+ .sv{padding:26px 22px}
+ .hero:before{background:linear-gradient(0deg,rgba(7,24,39,.96) 20%,rgba(11,34,56,.7))}
+ .demo{display:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hd">
+ <div class="wrap nav">
+  <a href="#home"><img src="logo-white.png" alt="شركة صميم للمحاماة وإدارة إجراءات الإفلاس"></a>
+  <ul id="mn">
+   <li><a href="#about">من نحن</a></li>
+   <li><a href="#services">خدماتنا</a></li>
+   <li><a href="#bankruptcy">الإفلاس</a></li>
+   <li><a href="#method">منهجيتنا</a></li>
+   <li><a href="#team">فريق العمل</a></li>
+   <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <a class="btn btn-t" href="https://wa.me/966550095395" target="_blank" rel="noopener">استشارة عبر واتساب</a>
+  <button class="burger" aria-label="القائمة" onclick="document.getElementById('mn').classList.toggle('open')">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="home">
+ <video autoplay muted loop playsinline poster="hero-poster.jpg"><source src="hero.mp4" type="video/mp4"></video>
+ <div class="wrap">
+  <div class="tag">من التعقيد إلى الحل</div>
+  <h1>القانون <span>|</span> بمنظور الأعمال</h1>
+  <p>شركة صميم للمحاماة وإدارة إجراءات الإفلاس — شريك قانوني متخصص يحوّل التعقيد القانوني إلى رؤية واضحة وقرارات عملية قابلة للتنفيذ.</p>
+  <div class="cta">
+   <a class="btn btn-t" href="https://wa.me/966550095395" target="_blank" rel="noopener">تواصل معنا</a>
+   <a class="btn btn-o" href="#services">استعرض خدماتنا</a>
+  </div>
+ </div>
+ <span class="scroll"></span>
+</section>
+
+<div class="stats">
+ <div class="wrap">
+  <div class="stat"><div class="num" data-n="1700">+0</div><p>عميل استفاد من خدماتنا</p></div>
+  <div class="stat"><div class="num" data-n="800">+0</div><p>ملف تم التعامل معه</p></div>
+  <div class="stat"><div class="num" data-n="98" data-s="%">0%</div><p>قضايا ناجحة</p></div>
+  <div class="stat"><div class="num" data-n="10" data-p="">0</div><p>سنوات خبرة</p></div>
+ </div>
+</div>
+
+<section class="b" id="about">
+ <div class="wrap about">
+  <div class="rv">
+   <div class="k">نبذة عنا</div>
+   <h2>نبدأ بفهم المسألة بعمق قبل البحث عن الحل</h2>
+   <p class="lead" style="margin-top:20px">انطلقت صميم من خبرة قانونية متخصصة وكفاءات عالية، وبصفتها شريكًا قانونيًا متخصصًا في تقديم الحلول القانونية وإدارة إجراءات الإفلاس، تقدم صميم لعملائها دعمًا قانونيًا يتجاوز معالجة المسألة إلى فهم أعمالهم وأهدافهم، وتحويل التعقيد القانوني إلى رؤية واضحة وقرارات عملية قابلة للتنفيذ.</p>
+   <p style="color:var(--mut);margin-top:14px">وتستند صميم إلى فهم عميق للقانون وبيئة الأعمال، وخبرة عملية في التعامل مع المسائل القانونية والتجارية، والتحديات المرتبطة بالتعثر وإعادة الهيكلة.</p>
+  </div>
+  <div class="vm rv">
+   <div><h3>رؤيتنا</h3><p>أن نكون نموذجًا حديثًا ورائدًا في تقديم الخدمات القانونية وإدارة إجراءات الإفلاس، ونواكب ونطوّر ونوظّف الابتكار لبناء تجربة قانونية أكثر مرونة ووضوح وكفاءة، تضع العميل في صميم كل ما نقدمه.</p></div>
+   <div><h3>رسالتنا</h3><p>صميم كانت وستكون دائمًا الخيار الأمثل للحلول القانونية.</p></div>
+   <div><h3>أهدافنا</h3><p>ألا ينتهي لقاؤنا القانوني مع عميلنا بسؤال: ماذا أفعل الآن؟ بل بإجابة واضحة، وخطوة عملية، ومسار يساعده على معرفة ما يمكنه فعله والخطوة المناسبة له.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="b soft">
+ <div class="wrap">
+  <div class="head c rv">
+   <div class="k">قيمنا ومبادئنا</div>
+   <h2>في صميم حرصنا على أن ننجز في وقت قياسي، ولكن باحترافية وجودة تُنتظر</h2>
+   <span class="principle">المبدأ الأساسي لدينا: السرعة والاحترافية</span>
+  </div>
+  <div class="values">
+   <div class="val rv"><span class="num">01</span><div><h3>العميل أولًا</h3><p>نضع احتياجات العميل واحتياجاته في صميم ما نقدمه.</p></div></div>
+   <div class="val rv"><span class="num">02</span><div><h3>الاستباقية</h3><p>نعمل على فهم المخاطر والفرص قبل أن تتحول إلى تحديات.</p></div></div>
+   <div class="val rv"><span class="num">03</span><div><h3>المرونة</h3><p>نتكيف مع احتياجات العميل وطبيعة تحدياته.</p></div></div>
+   <div class="val rv"><span class="num">04</span><div><h3>الاحترافية</h3><p>نلتزم بمعيار ثابت في مستوى الخدمات والمخرجات.</p></div></div>
+   <div class="val rv"><span class="num">05</span><div><h3>الوضوح</h3><p>نحرص على أن يفهم العميل خياراته وخطواتنا بوضوح.</p></div></div>
+   <div class="val rv"><span class="num">06</span><div><h3>السرية</h3><p>نحافظ على خصوصية عملائنا ومعلوماتهم بسرية تامة وأمان.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="b dark" id="services">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="k">خدماتنا القانونية</div>
+   <h2>حلول قانونية متكاملة للأفراد والمنشآت</h2>
+  </div>
+  <div class="svc">
+   <div class="sv rv"><span class="num">01</span><h3>الاستشارات القانونية</h3><p>استشارات متخصصة تساعد الأفراد والمنشآت على فهم مراكزهم القانونية واتخاذ القرارات المناسبة، وتقديم رأي قانوني واضح وعملي يحد من المخاطر ويحفظ الحقوق.</p></div>
+   <div class="sv rv"><span class="num">02</span><h3>التقاضي وتسوية المنازعات</h3><p>إدارة النزاعات وتمثيل عملائنا أمام الجهات القضائية وشبه القضائية، من دراسة القضية وبناء الاستراتيجية مرورًا بإعداد المذكرات والمرافعات وحتى متابعة الإجراءات.</p></div>
+   <div class="sv rv"><span class="num">03</span><h3>إجراءات الإفلاس</h3><p>حلول متخصصة لإدارة إجراءات الإفلاس وإعادة الهيكلة، وفق منهج قانوني ومالي متكامل يهدف إلى معالجة التعثر وحماية المصالح.</p></div>
+   <div class="sv rv"><span class="num">04</span><h3>تأسيس الشركات</h3><p>خدمات متكاملة لتأسيس الشركات وتنظيم أعمالها منذ المراحل الأولى، من اختيار الكيان القانوني الأنسب وصياغة عقود التأسيس واتفاقيات الشركاء حتى استكمال الإجراءات النظامية.</p></div>
+   <div class="sv rv"><span class="num">05</span><h3>تحصيل الديون والمطالبات المالية</h3><p>ندير عمليات تحصيل الديون والمطالبات المالية بمنهج قانوني مدروس، يجمع بين الحلول الودية والإجراءات القضائية والتنفيذية، بهدف استرداد الحقوق بكفاءة وفاعلية.</p></div>
+   <div class="sv rv"><span class="num">06</span><h3>صياغة العقود وتدقيقها</h3><p>نصوغ عقودًا محكمة وواضحة، ونراجع تفاصيلها بعناية لحماية مصالح عملائنا وتنظيم الالتزامات، والحد من المخاطر والنزاعات قبل نشوئها.</p></div>
+   <div class="sv rv"><span class="num">07</span><h3>حوكمة الشركات</h3><p>بناء الأطر التنظيمية التي تعزز كفاءة الإدارة ووضوح الصلاحيات والمسؤوليات، بما يدعم الامتثال ويرفع مستوى الشفافية والاستدامة.</p></div>
+   <div class="sv rv"><span class="num">08</span><h3>لوائح تنظيم العمل</h3><p>نعدّ ونراجع لوائح تنظيم العمل بما يتوافق مع الأنظمة، وينظم العلاقة بين المنشأة وموظفيها ويحدد الحقوق والالتزامات بوضوح.</p></div>
+   <div class="sv rv"><span class="num">09</span><h3>تسجيل العلامات التجارية وحمايتها</h3><p>نحوّل هويتك التجارية إلى أصل محمي، ونرافقك في تسجيل علامتك ومتابعة إجراءاتها بما يحفظ تميزها ويعزز قيمتها.</p></div>
+   <div class="sv rv"><span class="num">10</span><h3>الامتياز التجاري (الفرنشايز)</h3><p>ننظم علاقات الامتياز التجاري بمتانة تحمي العلامة وتنظم الشراكة، وتمنح أصحاب الأعمال أساسًا قانونيًا واضحًا للتوسع بثقة واستدامة.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="b soft" id="bankruptcy">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="k">خدمات وإجراءات الإفلاس</div>
+   <h2>تعثر شركتك لا يعني نهاية أعمالك</h2>
+  </div>
+  <div class="bk-intro rv">في صميم نساعدك على فهم خياراتك، ونختار معك الإجراء الأنسب لمعالجة التعثر؛ سواء يهدف لإنقاذ النشاط واستمراره، أو تنظيم الالتزامات وإنهاء الأعمال بطريقة نظامية ومدروسة.</div>
+  <div class="bk">
+   <div class="rv"><h3>إجراء إعادة التنظيم المالي</h3><p>للمدين الذي يعاني من تعثر أو اضطراب مالي أن يتقدم بطلب إعادة التنظيم المالي لمعالجة أوضاعه المالية، بما يتيح إعادة ترتيب التزاماته ومعالجة أسباب التعثر بدلًا من الاتجاه مباشرة إلى تصفية النشاط، ويحقق التوازن للحفاظ على حقوق الغير واستمرار النشاط.</p></div>
+   <div class="rv"><h3>إجراء التصفية</h3><p>عندما يصبح استمرار المنشأة غير ممكن، يتيح إجراء التصفية إنهاء أعمالها ضمن إطار نظامي واضح. وفي صميم نتولى دراسة الحالة، وإعداد وتقديم طلب افتتاح الإجراء، ومتابعته قانونيًا.</p></div>
+   <div class="rv"><h3>إجراء التسوية الوقائية</h3><p>إجراء يتيح للمنشأة معالجة تعثرها المالي وإعادة ترتيب التزاماتها مع الدائنين، مع استمرارها في إدارة نشاطها. وفي صميم نتولى دراسة الوضع القانوني والمالي، وإعداد وتقديم طلب افتتاح الإجراء ومتابعته للتوصل إلى نتيجة ناجحة.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="b">
+ <div class="wrap">
+  <div class="head c rv">
+   <div class="k">مجالات الاختصاص</div>
+   <h2>خدمات قانونية تغطي احتياجات العملاء في مختلف القطاعات</h2>
+  </div>
+  <div class="sec">
+   <div class="rv"><span class="num">01</span>الصناعة والطاقة</div>
+   <div class="rv"><span class="num">02</span>العقارات والمقاولات</div>
+   <div class="rv"><span class="num">03</span>التوريد والاستيراد</div>
+   <div class="rv"><span class="num">04</span>المالية والمصارف</div>
+   <div class="rv"><span class="num">05</span>الشركات والكيانات التجارية</div>
+   <div class="rv"><span class="num">06</span>الاستحواذ والاندماج</div>
+   <div class="rv"><span class="num">07</span>الإفلاس وإعادة الهيكلة</div>
+   <div class="rv"><span class="num">08</span>الحوكمة وتأسيس الإدارات القانونية</div>
+  </div>
+ </div>
+</section>
+
+<section class="b dark" id="method">
+ <div class="wrap">
+  <div class="head c rv">
+   <div class="k">منهجية العمل</div>
+   <h2>كيف تبدأ الشركة بالتعامل مع العميل؟</h2>
+   <p>في صميم، لا نبدأ بالإجراء… نبدأ بفهم الهدف، ثم نبني الطريق إليه.</p>
+  </div>
+  <div class="steps">
+   <div class="st rv"><i>1</i><small>المرحلة الأولى</small><h3>اكتشف</h3><p>نستمع للعميل لفهم احتياجه وأهدافه بدقة، ونجمع المعلومات والمستندات ذات العلاقة بطريقة منظمة وواضحة.</p></div>
+   <div class="st rv"><i>2</i><small>المرحلة الثانية</small><h3>حلّل</h3><p>ندرس الوقائع والمستندات ونحلل أبعادها النظامية، لنحدد المخاطر والفرص والخيارات المتاحة أمام العميل.</p></div>
+   <div class="st rv"><i>3</i><small>المرحلة الثالثة</small><h3>نفّذ</h3><p>نتولى تنفيذ الإجراءات بكفاءة مع إدارة الملف ومتابعة مراحله وفق خطة عمل واضحة ومدروسة.</p></div>
+   <div class="st rv"><i>4</i><small>المرحلة الرابعة</small><h3>تابع</h3><p>نبقي العميل على اطلاع مستمر بتطورات ملفه من خلال تواصل واضح وتحديثات منتظمة دون تعقيد.</p></div>
+   <div class="st rv"><i>5</i><small>المرحلة الخامسة</small><h3>طوّر</h3><p>نختتم العمل بتقييم النتائج وتقديم توصيات عملية تساعد العميل على تطوير وضعه القانوني وتقليل المخاطر مستقبلًا.</p></div>
+  </div>
+  <div class="s360 rv">
+   <div class="big">360<small>منهجية صميم · Samim 360</small></div>
+   <div>
+    <h3>ثلاث ركائز نصنع بها تجربة قانونية أكثر وضوحًا وتنظيمًا وقربًا من العميل</h3>
+    <div class="pill"><span>خارطة ملف دقيقة</span><span>ملخص قرار واضح</span><span>متابعة استباقية</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="b soft" id="team">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="k">فريق العمل</div>
+   <h2>كفاءات قانونية متخصصة</h2>
+   <p>يضم صميم فريقًا من الكفاءات القانونية المتخصصة في مجالات قانونية متعددة، يجمعون بين التأهيل العلمي والخبرة العملية، لتقديم حلول قانونية متكاملة تتناسب مع احتياجات العملاء وطبيعة أعمالهم.</p>
+  </div>
+  <div class="team">
+   <div class="mem rv">
+    <div class="top"><span class="ini">ن</span><div><h3>نجلاء الأكلبي</h3><span class="role">شريك مؤسس</span></div></div>
+    <div class="bd">
+     <p>محامية رائدة بخبرة واسعة بمختلف المجالات القانونية وبالقانون التجاري خاصة. حاصلة على درجة البكالوريوس بالقانون وباحث أكاديمي بالقانون الخاص وزمالة المستشار الشرعي لنظام الإفلاس، وتكريم من The Lawyer Global.</p>
+     <ul>
+      <li>خبرة في العمل القانوني وإدارة القضايا والملفات ذات الطبيعة المتخصصة</li>
+      <li>خبرة في إجراءات الإفلاس ودراسة حالات التعثر ومتابعة الإجراءات المرتبطة بها</li>
+      <li>حاصلة على زمالة مستشار نظام الإفلاس</li>
+     </ul>
+    </div>
+   </div>
+   <div class="mem rv">
+    <div class="top"><span class="ini">ر</span><div><h3>ريم التويم</h3><span class="role">شريك مؤسس</span></div></div>
+    <div class="bd">
+     <p>محامية مرخصة وباحثة قانونية، حاصلة على بكالوريوس الحقوق من جامعة الملك سعود بالرياض، تتمتع بخبرة مهنية في تقديم الاستشارات القانونية وحلول الأعمال، مع تركيز خاص على قضايا العقود والمنازعات التجارية وقضايا وإجراءات الإفلاس.</p>
+     <ul>
+      <li>متخصصة في قضايا العقود والمنازعات التجارية</li>
+      <li>متخصصة في صياغة ومراجعة العقود والترافع وتسوية المنازعات</li>
+      <li>متخصصة في قضايا وإجراءات الإفلاس</li>
+     </ul>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="b dark">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="k">الخبرات والإنجازات</div>
+   <h2>أبرز الإنجازات</h2>
+  </div>
+  <div class="ach">
+   <div class="rv"><span class="num">01</span><p>العمل على إجراءات تصفية شركات كبرى ورائدة في قطاعات متعددة.</p></div>
+   <div class="rv"><span class="num">02</span><p>المساهمة في تأسيس شركات وكيانات تجارية وبناء هياكلها القانونية.</p></div>
+   <div class="rv"><span class="num">03</span><p>إدارة عمليات الاستحواذ والاندماج وإعادة هيكلة الكيانات.</p></div>
+   <div class="rv"><span class="num">04</span><p>معالجة نزاعات ومشكلات معقدة بين الشركاء والوصول إلى حلول قانونية عملية.</p></div>
+   <div class="rv"><span class="num">05</span><p>المساهمة في تأسيس جامعات ومؤسسات تعليمية خاصة واستكمال متطلباتها النظامية.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="b" id="contact">
+ <div class="wrap">
+  <div class="head rv">
+   <div class="k">تواصل معنا</div>
+   <h2>ابدأ بخطوة واضحة</h2>
+  </div>
+  <div class="contact">
+   <div class="ci rv">
+    <a href="https://wa.me/966550095395" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg><span><small>واتساب</small><b dir="ltr">0550095395</b></span></a>
+    <a href="mailto:info@samimlegal.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><small>البريد الإلكتروني</small><b>info@samimlegal.com</b></span></a>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-12a7 7 0 1 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span><small>العنوان</small><b>الرياض — حي النرجس</b></span></div>
+   </div>
+   <div class="map rv">
+    <div class="k" style="color:var(--teal)">موقعنا</div>
+    <h3>الرياض — حي النرجس</h3>
+    <p>يسعدنا استقبالكم في مقر شركة صميم.</p>
+    <div><a class="btn btn-t" href="https://maps.app.goo.gl/RLTpeYR3WPS8zGL37" target="_blank" rel="noopener">افتح الموقع على قوقل ماب</a></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <img src="logo-white.png" alt="صميم">
+  <p class="q">وضوحٌ يصنع الثقة، نسعى نحو حلول قانونية أكثر وضوحًا بكفاءة ومهنية عالية، وإدارة احترافية لإجراءات الإفلاس.</p>
+  <div class="cp"><span>© شركة صميم للمحاماة وإدارة إجراءات الإفلاس</span><span>نموذج تجريبي — تصميم MENOVA</span></div>
+ </div>
+</footer>
+
+<a class="wa" href="https://wa.me/966550095395" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg></a>
+<div class="demo">نموذج تجريبي · MENOVA</div>
+
+<script>
+const hd=document.getElementById('hd');
+addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>40),{passive:true});
+document.querySelectorAll('#mn a').forEach(a=>a.onclick=()=>document.getElementById('mn').classList.remove('open'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);const el=e.target,n=+el.dataset.n,s=el.dataset.s||'',p=el.dataset.p??(s?'':'+');let t0=null;const f=t=>{t0??=t;const k=Math.min((t-t0)/1600,1),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=p+v+s;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
+document.querySelectorAll('.stat .num').forEach(el=>so.observe(el));
+</script>
+</body>
+</html>
