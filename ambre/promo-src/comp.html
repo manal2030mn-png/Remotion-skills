@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><title>AMBRÉ promo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Manrope:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Vertical 1080x1920 promo for TikTok/Reels, driven frame by frame through setF(f) */
+:root{--oat:#f2eadb;--amber:#b0702a;--ink:#2a1b13;--muted:#8a7360;--serif:Fraunces,Georgia,serif;--sans:Manrope,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--oat);font-family:var(--sans);color:var(--ink)}
+#bg{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 38%,#fbf6ee 0%,#f1e6d4 55%,#dfcaa9 100%)}
+#dust{position:absolute;inset:0;z-index:1;pointer-events:none}
+.shot{position:absolute;inset:0;opacity:0;z-index:2;display:none}
+.br{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 80px 120px -50px rgba(70,40,15,.5),0 20px 40px -16px rgba(70,40,15,.25),0 0 0 1px rgba(42,27,19,.06)}
+.br .bar{height:46px;background:#f4ede2;display:flex;align-items:center;padding:0 22px;gap:10px;border-bottom:1px solid rgba(0,0,0,.05)}
+.br .bar i{width:13px;height:13px;border-radius:50%;background:#dccfbd}
+.br .bar span{margin:0 auto;background:#fff;border-radius:9px;padding:7px 90px;font-size:15px;color:#9b8a76;letter-spacing:.04em;transform:translateX(-26px)}
+.br img{display:block;width:100%}
+.ph{position:absolute;border-radius:70px;background:#17100c;padding:14px;box-shadow:0 80px 110px -40px rgba(50,28,10,.55),inset 0 0 0 2px rgba(255,255,255,.07)}
+.ph img{display:block;width:100%;border-radius:57px;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.ph::before{content:"";position:absolute;top:30px;left:50%;width:30%;height:34px;border-radius:20px;background:#0b0806;transform:translateX(-50%);z-index:2}
+.k{font-size:20px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--amber)}
+.ttl{font-family:var(--serif);font-weight:300;line-height:1.02;letter-spacing:-.01em}
+.ttl em{font-style:italic;color:var(--amber)}
+.tag{position:absolute;display:flex;gap:20px;align-items:center}
+.tag b{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--amber);font-size:34px}
+#wall{position:absolute;left:50%;top:50%;width:3600px;display:grid;grid-template-columns:repeat(3,1fr);gap:70px}
+.li{display:flex;gap:22px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(42,27,19,.14);font-family:var(--serif);font-size:42px;color:#4a3526}
+.li i{color:var(--amber);font-size:30px;width:56px}
+</style></head><body>
+<div id="bg"></div><canvas id="dust" width="1080" height="1920"></canvas>
+
+<div class="shot" id="A">
+ <div class="tag" style="left:80px;top:200px"><b>01</b><span class="k">The bean</span></div>
+ <div class="tag" style="right:80px;top:206px"><span class="k" style="color:var(--muted);font-size:17px">Coffee website concept</span></div>
+ <div style="position:absolute;left:50px;top:380px;width:980px;perspective:2400px"><div class="br" id="aBr" style="transform-origin:50% 100%"><div class="bar"><i></i><i></i><i></i><span>ambre.sa</span></div><img id="aImg"></div></div>
+ <div id="aTxt" style="position:absolute;left:80px;top:1120px">
+  <div class="ttl" style="font-size:136px">Small batch,<br><em>slow coffee.</em></div>
+  <div style="margin-top:46px;font-size:30px;line-height:1.5;color:#6b5442;max-width:760px">A cinematic website for a coffee atelier, where every section is its own film.</div>
+ </div>
+</div>
+
+<div class="shot" id="B">
+ <div class="tag" style="left:80px;top:170px"><b>02</b><span class="k">Mobile first</span></div>
+ <div class="ph" id="p1" style="width:360px;left:70px;top:400px"><img src="raw/mobile-6-croissant.jpg"></div>
+ <div class="ph" id="p3" style="width:360px;left:650px;top:400px"><img src="raw/mobile-4-latte.jpg"></div>
+ <div class="ph" id="p2" style="width:480px;left:300px;top:250px"><img id="mImg"></div>
+ <div id="bTxt" style="position:absolute;left:0;right:0;top:1360px;text-align:center"><div class="ttl" style="font-size:124px">Made for<br>the <em>thumb.</em></div></div>
+</div>
+
+<div class="shot" id="C">
+ <div id="wall"></div>
+ <div style="position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,transparent 35%,rgba(223,202,169,.9) 100%)"></div>
+ <div style="position:absolute;left:0;right:0;bottom:0;height:1150px;background:linear-gradient(transparent,rgba(242,234,219,.97) 42%)"></div>
+ <div id="cTxt" style="position:absolute;left:80px;bottom:430px">
+  <div class="tag" style="position:static"><b>03</b><span class="k">Every section</span></div>
+  <div class="ttl" style="font-size:136px;margin-top:26px">Every scroll,<br><em>a new film.</em></div>
+ </div>
+</div>
+
+<div class="shot" id="D">
+ <div class="tag" style="left:80px;top:200px"><b>04</b><span class="k">The details</span></div>
+ <div style="position:absolute;left:40px;top:330px;width:1000px;perspective:2400px"><div class="br" id="dBr" style="transform-origin:50% 0%"><div class="bar"><i></i><i></i><i></i><span>ambre.sa/#bakery</span></div><img id="dImg"></div></div>
+ <div id="dTxt" style="position:absolute;left:80px;right:80px;top:1000px">
+  <div class="ttl" style="font-size:118px">Tap, break,<br><em>order.</em></div>
+  <div id="dList" style="margin-top:44px"></div>
+ </div>
+</div>
+
+<div class="shot" id="E">
+ <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px">
+  <div class="k" id="eK" style="margin-bottom:60px">Coffee Atelier</div>
+  <div id="eLogo" class="ttl" style="font-size:190px;letter-spacing:.14em;padding-left:.14em">AMBRÉ</div>
+  <div id="eSub" style="font-family:var(--serif);font-style:italic;font-weight:300;font-size:50px;line-height:1.3;color:#7a5a43;margin-top:44px">A cinematic website<br>for a coffee atelier</div>
+  <div id="eLine" style="height:2px;background:var(--amber);width:100px;margin:80px 0 40px"></div>
+  <div id="eBy" class="k" style="color:var(--muted);font-size:19px">Designed &amp; built by MENOVA Studio</div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const eo=t=>1-Math.pow(1-cl(t),3);
+const eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const pad=n=>String(n).padStart(4,'0');
+const wallImgs=['desktop-2-drip','desktop-1-top','desktop-3-iced','desktop-5-menu','desktop-4-latte','desktop-6-croissant','desktop-7-visit','desktop-3-iced','desktop-8-footer','desktop-4-latte','desktop-2-drip','desktop-1-top','desktop-6-croissant','desktop-5-menu','desktop-3-iced'];
+$('wall').innerHTML=wallImgs.map(n=>`<div class="br"><div class="bar"><i></i><i></i><i></i><span>ambre.sa</span></div><img src="raw/${n}.jpg"></div>`).join('');
+$('dList').innerHTML=['Films that play as you scroll','A brew timer synced to the pour','Tap to break the croissant','An order drawer built in'].map((s,i)=>`<div class="li" style="opacity:0"><i>${['i.','ii.','iii.','iv.'][i]}</i>${s}</div>`).join('');
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const P=[...Array(150)].map(()=>({x:rnd()*1080,y:rnd()*1920,r:.7+rnd()*rnd()*3.4,a:.25+rnd()*.55,vx:(rnd()-.5)*.25,vy:-.2-rnd()*.45,ph:rnd()*6.28,sp:.04+rnd()*.08}));
+const dx=$('dust').getContext('2d');
+function dust(f){dx.clearRect(0,0,1080,1920);for(const p of P){const x=((p.x+p.vx*f)%1080+1080)%1080,y=((p.y+p.vy*f)%1920+1920)%1920,tw=.55+.45*Math.sin(p.ph+f*p.sp);dx.shadowColor='rgba(176,112,42,.55)';dx.shadowBlur=p.r*4;dx.fillStyle=`rgba(150,95,40,${p.a*tw})`;dx.beginPath();dx.arc(x,y,p.r,0,7);dx.fill()}}
+const END=800,W={A:[0,215],B:[203,385],C:[373,535],D:[523,690],E:[678,END]},X=12;
+function vis(id,f){const [s,e]=W[id];let o=1;if(s>0)o=Math.min(o,cl((f-s)/X));if(e<END)o=Math.min(o,cl((e-f)/X));$(id).style.opacity=o;$(id).style.display=o>0?'block':'none';return o>0}
+function setImg(img,src){return new Promise(r=>{if(img.getAttribute('src')===src)return r();img.onload=()=>r();img.onerror=()=>r();img.src=src})}
+const rise=(el,t,d=40)=>{el.style.opacity=eo(t);el.style.transform=`translateY(${lerp(d,0,eo(t))}px)`};
+window.setF=async f=>{
+ const jobs=[];dust(f);
+ if(vis('A',f)){const e=eo(f/55);
+  $('aBr').style.transform=`rotateX(${lerp(26,0,e)}deg) translateY(${lerp(180,0,e)}px) scale(${lerp(.84,1,e)*lerp(1,1.05,eio(f/215))})`;
+  rise($('aTxt'),(f-30)/30,60);
+  jobs.push(setImg($('aImg'),'d/'+pad(Math.min(f,199))+'.jpg'));}
+ if(vis('B',f)){const l=f-203,up=d=>lerp(900,0,eo((l-d)/36));
+  $('p2').style.transform=`translateY(${up(0)+Math.sin(l/28)*8}px)`;
+  $('p1').style.transform=`translateY(${up(8)+60+Math.sin(l/28+2)*10}px) rotate(-6deg)`;
+  $('p3').style.transform=`translateY(${up(14)+60+Math.sin(l/28+4)*10}px) rotate(6deg)`;
+  rise($('bTxt'),(l-36)/22);
+  jobs.push(setImg($('mImg'),'m/'+pad(cl(175+Math.round(l*2.15),0,900))+'.jpg'));}
+ if(vis('C',f)){const t=(f-373)/162;
+  $('wall').style.transform=`translate(-50%,-50%) translate(${lerp(320,-260,t)}px,${lerp(380,-300,t)}px) rotateX(50deg) rotateZ(-32deg) scale(${lerp(.58,.66,t)})`;
+  rise($('cTxt'),(f-393)/22);}
+ if(vis('D',f)){const l=f-523,e=eo(l/40);
+  $('dBr').style.transform=`rotateX(${lerp(18,0,e)}deg) translateY(${lerp(-120,0,e)}px) scale(${lerp(.9,1,e)})`;
+  rise($('dTxt'),(l-10)/24);
+  document.querySelectorAll('.li').forEach((el,i)=>rise(el,(l-34-i*12)/18,20));
+  jobs.push(setImg($('dImg'),'d/'+pad(cl(200+Math.round(l*1.15),200,379))+'.jpg'));}
+ if(vis('E',f)){const l=f-678,e=eo(l/42);
+  $('eLogo').style.letterSpacing=lerp(.4,.14,e)+'em';$('eLogo').style.opacity=e;
+  $('eK').style.opacity=eo((l-8)/24);$('eSub').style.opacity=eo((l-18)/24);$('eLine').style.width=lerp(0,100,eo((l-26)/24))+'px';$('eBy').style.opacity=eo((l-34)/24);}
+ await Promise.all(jobs);
+};
+window.ready=document.fonts.ready.then(()=>true);
+</script></body></html>
