@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMBRÉ Coffee Atelier</title>
+<meta name="description" content="AMBRÉ, a small-batch coffee atelier. Concept website design by MENOVA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* AMBRÉ: quiet, slow coffee atelier. Oat + amber + espresso, one deep forest accent.
+   Each film gets its own screen; the type sits in the quiet space around it. */
+:root{color-scheme:light;--oat:#f2eadb;--oat2:#f8f3ea;--sand:#e6d6bc;--amber:#b0702a;--amber2:#8a531c;--ink:#2a1b13;--esp:#1d130e;--forest:#1f3328;--forest2:#2a4436;--muted:#7a6552;--line:rgba(42,27,19,.14);--h:72px;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--h)}
+body{margin:0;background:var(--oat);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.serif{font-family:Fraunces,Georgia,serif}
+.k{font:600 11px/1 Manrope;letter-spacing:.32em;text-transform:uppercase;color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--oat2);font-size:14px;font-weight:600;letter-spacing:.02em;cursor:pointer;transition:transform .35s var(--ease),background .3s,color .3s,border-color .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--oat2)}
+.btn.light{background:var(--oat2);color:var(--ink);border-color:var(--oat2)}
+.btn.line-l{background:transparent;color:var(--oat2);border-color:rgba(248,243,234,.5)}
+.btn.line-l:hover{background:var(--oat2);color:var(--ink)}
+.btn .ar{transition:transform .35s var(--ease)}.btn:hover .ar{transform:translateX(4px)}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--esp);color:var(--oat2);display:grid;place-items:center;transition:transform 1s var(--ease) .1s}
+.loader.out{transform:translateY(-101%)}
+.loader .w{display:flex;overflow:hidden;font:300 clamp(56px,10vw,120px)/1 Fraunces;letter-spacing:.08em}
+.loader .w span{display:inline-block;transform:translateY(110%);animation:up .9s var(--ease) forwards}
+.loader .bar{position:absolute;left:50%;bottom:18%;width:160px;height:1px;background:rgba(248,243,234,.2);transform:translateX(-50%);overflow:hidden}
+.loader .bar i{position:absolute;inset:0;background:var(--amber);transform:scaleX(0);transform-origin:left;animation:fill 1.3s var(--ease) .2s forwards}
+@keyframes up{to{transform:none}}@keyframes fill{to{transform:none}}
+
+/* header */
+.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--amber);transform:scaleX(0);transform-origin:left;z-index:60}
+header{position:fixed;inset:0 0 auto;z-index:50;height:var(--h);transition:background .4s,color .4s,transform .45s var(--ease),border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(248,243,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+header.dark{background:rgba(29,19,14,.82);color:var(--oat2);border-color:rgba(248,243,234,.1)}
+header.hide{transform:translateY(-100%)}
+.nav{height:100%;display:flex;align-items:center;gap:32px}
+.logo{display:grid;line-height:1}
+.logo b{font:400 26px Fraunces;letter-spacing:.14em}
+.logo small{font:600 8.5px Manrope;letter-spacing:.5em;margin-top:5px;opacity:.75}
+.nav ul{display:flex;gap:30px;list-style:none;margin:0 0 0 auto;padding:0;font-size:13.5px;font-weight:500}
+.nav ul a{position:relative;padding:6px 0}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease)}
+.nav ul a:hover::after,.nav ul a.on::after{transform:scaleX(1);transform-origin:left}
+.cartb{display:flex;align-items:center;gap:10px;min-height:42px;padding:0 8px 0 18px;border-radius:999px;border:1px solid currentColor;background:transparent;cursor:pointer;font-size:13px;font-weight:600}
+.cartb span{min-width:26px;height:26px;border-radius:13px;background:var(--amber);color:#fff;display:grid;place-items:center;font-size:12px;transition:transform .3s var(--ease)}
+.cartb span.pop{transform:scale(1.3)}
+
+/* full screens */
+.page{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero{background:linear-gradient(180deg,#e6d7ad 0%,#e1cfa4 60%,#dcc79c 100%);color:var(--ink)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(.8) translateY(9%);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 100%,rgba(222,203,160,.0) 40%,rgba(222,203,160,.55) 100%),linear-gradient(180deg,rgba(230,215,173,.9) 0,rgba(230,215,173,0) 34%);pointer-events:none}
+.hero .title{position:absolute;z-index:2;left:0;right:0;top:calc(var(--h) + 2vh);text-align:center}
+.hero h1{margin:0;font:300 clamp(64px,12.5vw,190px)/.9 Fraunces;letter-spacing:.06em;display:flex;justify-content:center;overflow:hidden}
+.hero h1 span{display:inline-block;transform:translateY(105%)}
+.ready .hero h1 span{animation:up 1.1s var(--ease) forwards}
+.hero .sub{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px;font:italic 300 clamp(18px,2vw,26px) Fraunces;color:var(--amber2)}
+.hero .sub::before,.hero .sub::after{content:"";width:clamp(26px,5vw,70px);height:1px;background:currentColor;opacity:.6}
+.hero .foot{position:absolute;z-index:2;left:0;right:0;bottom:clamp(22px,5vh,48px)}
+.hero .foot .wrap{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.hero .intro{max-width:360px}
+.hero .intro p{margin:0 0 18px;font-size:15px;color:#5a4232}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap}
+.badge{position:relative;width:112px;height:112px;flex:none;border:0;background:none;padding:0;cursor:pointer;color:var(--ink)}
+.badge svg{position:absolute;inset:0;animation:spin 16s linear infinite}
+.badge i{position:absolute;inset:34px;border-radius:50%;background:var(--ink);color:var(--oat2);display:grid;place-items:center;font-style:normal;font-size:13px;transition:transform .4s var(--ease)}
+.badge:hover i{transform:scale(1.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cue{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#5a4232}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--ink),transparent);animation:drop 2s var(--ease) infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* marquee */
+.marq{background:var(--esp);color:var(--oat2);overflow:hidden;padding:22px 0;border-block:1px solid rgba(248,243,234,.08)}
+.marq .row{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite;font:300 clamp(26px,3.2vw,44px)/1 Fraunces;white-space:nowrap}
+.marq .row em{color:var(--amber);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* split pages */
+.split{display:grid;grid-template-columns:1fr 1fr;height:100svh;min-height:640px}
+.split .film{position:relative;overflow:hidden}
+.split .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split .txt{display:flex;flex-direction:column;justify-content:center;padding:calc(var(--h) + 20px) clamp(28px,6vw,96px) 48px}
+.split h2{margin:16px 0 18px;font:300 clamp(46px,5.4vw,84px)/.98 Fraunces;letter-spacing:-.01em}
+.split h2 em{font-style:italic;color:var(--amber)}
+.split p.lead{margin:0 0 30px;max-width:420px;font-size:15.5px;opacity:.78}
+.drip .film{background:#f6e9cc}
+.drip .txt{background:var(--forest);color:var(--oat2)}
+.drip .k{color:#d7a868}
+.drip h2 em{color:#d7a868}
+.recipe{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid rgba(248,243,234,.16);margin-bottom:26px;max-width:460px}
+.recipe div{padding:16px 0}
+.recipe div+div{border-left:1px solid rgba(248,243,234,.16);padding-left:18px}
+.recipe b{display:block;font:300 34px/1 Fraunces}
+.recipe small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6}
+.meter{max-width:460px;margin-bottom:30px}
+.meter .top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:10px}
+.meter .top b{font:400 15px Fraunces;letter-spacing:0;opacity:1}
+.meter .trk{height:2px;background:rgba(248,243,234,.16);position:relative}
+.meter .trk i{position:absolute;left:0;top:0;bottom:0;width:0;background:#d7a868}
+.meter .stp{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;opacity:.55}
+.meter .stp span.on{opacity:1;color:#d7a868}
+.buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.buy .pr{font:300 30px Fraunces}
+.buy .pr small{font:600 12px Manrope;letter-spacing:.14em;margin-left:4px;opacity:.7}
+
+.iced .film{background:#fff4d7}
+.iced .film video{object-fit:contain}
+.iced .txt{background:linear-gradient(160deg,#c3843b 0%,#a5621f 100%);color:#fff8ee}
+.iced .k{color:#ffe3bb}
+.iced h2 em{color:#ffe3bb}
+.layers{list-style:none;margin:0 0 28px;padding:0;max-width:440px}
+.layers li{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,248,238,.22);font-size:15px}
+.layers li b{font:300 14px Fraunces;opacity:.7;width:24px}
+.layers li span{margin-left:auto;font-size:12px;opacity:.7}
+.size{display:inline-flex;align-self:flex-start;border:1px solid rgba(255,248,238,.5);border-radius:999px;padding:4px;margin-bottom:24px}
+.size button{min-height:38px;padding:0 18px;border-radius:999px;border:0;background:transparent;color:#fff8ee;cursor:pointer;font-size:13px;font-weight:600}
+.size button[aria-pressed=true]{background:#fff8ee;color:var(--amber2)}
+.iced .btn{background:var(--esp);border-color:var(--esp)}
+
+/* latte stage */
+.latte{background:radial-gradient(60% 70% at 50% 52%,#ebe0cf 0%,#e4d6c1 55%,#d9c7ad 100%);display:grid;place-items:center}
+.latte .ghostw{position:absolute;inset:auto 0 4%;text-align:center;font:italic 300 clamp(120px,22vw,340px)/1 Fraunces;color:rgba(138,83,28,.07);pointer-events:none;white-space:nowrap}
+.latte .cols{position:relative;z-index:2;width:100%;max-width:1320px;padding:calc(var(--h) + 10px) max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:24px}
+.latte .cup{position:relative;aspect-ratio:1;width:100%;max-width:620px;justify-self:center}
+.latte .cup video{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 70%);mask-image:radial-gradient(circle at 50% 50%,#000 52%,transparent 70%)}
+.latte h2{margin:14px 0 16px;font:300 clamp(44px,5vw,76px)/1 Fraunces}
+.latte h2 em{font-style:italic;color:var(--amber)}
+.latte p{margin:0 0 22px;font-size:15px;color:#5f4a3a;max-width:300px}
+.latte .right{text-align:right;display:grid;justify-items:end;gap:14px}
+.latte .right .pr{font:300 44px/1 Fraunces}
+.latte .right .pr small{font:600 12px Manrope;letter-spacing:.14em;margin-left:4px;color:var(--muted)}
+.notes{display:flex;gap:8px;flex-wrap:wrap;justify-content:end}
+.notes span{font-size:12px;border:1px solid rgba(42,27,19,.25);border-radius:999px;padding:6px 12px}
+.replay{border:0;background:none;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid currentColor}
+
+/* menu */
+.band{padding:clamp(70px,9vw,130px) 0}
+.menu{background:var(--oat2)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:38px}
+h2.sec{margin:14px 0 0;font:300 clamp(42px,5vw,72px)/1 Fraunces;letter-spacing:-.01em}
+h2.sec em{font-style:italic;color:var(--amber)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{min-height:42px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:13.5px;font-weight:600;transition:.3s}
+.chips button:hover{border-color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--oat2);border-color:var(--ink)}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/3);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth;padding-bottom:4px}
+.track::-webkit-scrollbar{display:none}
+.card{scroll-snap-align:start;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:transform .5s var(--ease),box-shadow .5s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -36px rgba(42,27,19,.45)}
+.card .ph{aspect-ratio:1/.86;overflow:hidden;background:#efe4d2}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.card:hover .ph img{transform:scale(1.06)}
+.card .body{padding:20px 22px 22px;display:grid;gap:6px;flex:1}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h3{margin:0;font:400 25px/1.1 Fraunces}
+.card .pr{font:400 18px Fraunces;color:var(--amber2);white-space:nowrap}
+.card p{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.add{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;cursor:pointer;font-size:13px;font-weight:600;transition:.3s;white-space:nowrap}
+.add:hover,.add.done{background:var(--ink);color:var(--oat2)}
+.card[hidden]{display:none}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:30px}
+.pager .bar{flex:1;height:1px;background:var(--line);position:relative;max-width:420px}
+.pager .bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--ink);width:33%;transition:left .5s var(--ease),width .5s var(--ease)}
+.pager .arr{display:flex;gap:10px}
+.pager .pg{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:transparent;cursor:pointer;display:grid;place-items:center;transition:.3s}
+.pager .pg:hover:not(:disabled){background:var(--ink);color:var(--oat2)}
+.pager .pg:disabled{opacity:.25;cursor:default}
+
+/* croissant */
+.cro-band{background:var(--sand)}
+.cro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.screen{position:relative;aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#dcc08f;box-shadow:0 40px 70px -40px rgba(42,27,19,.6);cursor:pointer}
+.screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen .hint{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:10px;background:rgba(29,19,14,.78);color:var(--oat2);font-size:13px;font-weight:600;padding:10px 16px 10px 10px;border-radius:999px;backdrop-filter:blur(6px);transition:opacity .4s}
+.screen .hint i{width:28px;height:28px;border-radius:50%;background:var(--amber);display:grid;place-items:center;font-style:normal;font-size:11px}
+.screen.playing .hint{opacity:0}
+.screen .tl{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25)}
+.screen .tl i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--amber)}
+.steps{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:4px}
+.steps li{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(42,27,19,.12);color:#6b5442;font-size:14.5px;transition:color .3s}
+.steps b{display:block;color:var(--ink);font:400 22px/1.2 Fraunces}
+.steps .n{width:48px;height:48px;border-radius:50%;border:1px solid rgba(42,27,19,.3);display:grid;place-items:center;font:400 18px Fraunces;transition:.4s var(--ease)}
+.steps li.on .n{background:var(--ink);color:var(--oat2);border-color:var(--ink);transform:scale(1.06)}
+
+/* visit */
+.visit{background:var(--forest);color:var(--oat2)}
+.visit .k{color:#d7a868}
+.visit h2.sec em{color:#d7a868}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:50px}
+.vgrid div{border-top:1px solid rgba(248,243,234,.25);padding-top:20px;font-size:15px;color:rgba(248,243,234,.75)}
+.vgrid b{display:block;font:300 28px Fraunces;color:var(--oat2);margin-bottom:6px}
+
+/* footer */
+footer{background:var(--esp);color:rgba(248,243,234,.7);padding:70px 0 26px;overflow:hidden}
+footer .fl{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:14px}
+footer .fl a:hover{color:var(--oat2)}
+footer .fl nav{display:flex;gap:24px;flex-wrap:wrap}
+footer .big{font:300 clamp(90px,21vw,330px)/.8 Fraunces;letter-spacing:.06em;text-align:center;margin:50px 0 26px;background:linear-gradient(180deg,#d7a868 0%,rgba(215,168,104,.15) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+footer .cr{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.06em;border-top:1px solid rgba(248,243,234,.1);padding-top:20px}
+
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(29,19,14,.45);z-index:70;opacity:0;pointer-events:none;transition:opacity .4s}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--oat2);z-index:71;transform:translateX(100%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.cart-open .scrim{opacity:1;pointer-events:auto}.cart-open .drawer{transform:none}
+.drawer .dh{display:flex;justify-content:space-between;align-items:center;padding:24px 26px;border-bottom:1px solid var(--line)}
+.drawer .dh h3{margin:0;font:300 30px Fraunces}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:18px}
+.items{flex:1;overflow:auto;padding:8px 26px}
+.it{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.it b{display:block;font:400 18px Fraunces}
+.it small{color:var(--muted);font-size:13px}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer}
+.empty{color:var(--muted);padding:40px 0;text-align:center;font-size:14px}
+.drawer .df{padding:22px 26px 26px;border-top:1px solid var(--line);display:grid;gap:16px}
+.drawer .tot{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.drawer .tot b{font:400 28px Fraunces}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,24px);opacity:0;background:var(--esp);color:var(--oat2);padding:12px 20px;border-radius:999px;font-size:14px;transition:.4s var(--ease);z-index:80;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--amber);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s;display:none;mix-blend-mode:multiply;font:600 11px Manrope;letter-spacing:.14em;color:#fff;place-items:center;text-transform:uppercase}
+.cur.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--esp);mix-blend-mode:normal}
+@media(hover:hover) and (pointer:fine){.cur{display:grid}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+@media(max-width:1060px){.nav ul{display:none}.cartb{margin-left:auto}.track{grid-auto-columns:calc((100% - 24px)/2)}}
+@media(max-width:860px){
+ .split,.cro{grid-template-columns:1fr}.split{height:auto;min-height:0}
+ .split .film{aspect-ratio:4/5}
+ .iced .film{order:-1}
+ .split .txt{padding:44px 20px 54px}
+ .latte .cols{grid-template-columns:1fr;text-align:center;padding:calc(var(--h) + 24px) 20px 50px}
+ .latte .cup{max-width:420px;order:-1}.latte p{margin-inline:auto}
+ .latte .right{justify-items:center;text-align:center}.notes{justify-content:center}
+ .latte.page{height:auto}
+ .vgrid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ :root{--h:64px}
+ .logo b{font-size:22px}
+ .cartb{padding-left:14px}
+ .page{min-height:0}
+ .hero{height:auto;display:flex;flex-direction:column;background:#e2cfa4}
+ .hero::after{display:none}
+ .hero .title{position:relative;top:0;padding:calc(var(--h) + 30px) 0 0;order:-1}
+ .hero video{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transform:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+ .hero .foot{position:relative;bottom:auto;padding:0 0 40px}
+ .hero .foot .wrap{flex-direction:column;align-items:stretch}
+ .hero .ctas .btn{flex:1}
+ .badge,.cue{display:none}
+ .track{grid-auto-columns:84%}
+ .head{margin-bottom:26px}
+ .recipe b{font-size:28px}
+ footer .big{margin:40px 0 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.hero h1 span,.loader .w span{transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><div class="w"><span>A</span><span style="animation-delay:.06s">M</span><span style="animation-delay:.12s">B</span><span style="animation-delay:.18s">R</span><span style="animation-delay:.24s">É</span></div><div class="bar"><i></i></div></div>
+<div class="prog" id="prog"></div>
+<div class="cur" id="cur"></div>
+
+<header id="hdr"><div class="wrap nav">
+ <a class="logo" href="#top" aria-label="AMBRÉ home"><b>AMBRÉ</b><small>COFFEE ATELIER</small></a>
+ <ul>
+  <li><a href="#drip">Slow Drip</a></li><li><a href="#iced">Iced</a></li><li><a href="#latte">Latte</a></li><li><a href="#menu">Menu</a></li><li><a href="#croissant">Bakery</a></li><li><a href="#visit">Visit</a></li>
+ </ul>
+ <button class="cartb" id="cartBtn" aria-label="Open your order">Your order <span id="cnt">0</span></button>
+</div></header>
+
+<main>
+<section class="page hero" id="top" data-h="solid">
+ <video id="vHero" src="media/bean.mp4" poster="media/bean.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+ <div class="title">
+  <h1 aria-label="AMBRÉ"><span>A</span><span style="animation-delay:.07s">M</span><span style="animation-delay:.14s">B</span><span style="animation-delay:.21s">R</span><span style="animation-delay:.28s">É</span></h1>
+  <div class="sub rv">Coffee Atelier</div>
+ </div>
+ <div class="foot"><div class="wrap">
+  <div class="intro rv d2">
+   <div class="k" style="margin-bottom:12px">Est. 2026 · Small batch</div>
+   <p>Every cup starts as a single bean, roasted slow and poured by hand. Nothing rushed, nothing extra.</p>
+   <div class="ctas"><a class="btn" href="#menu">Explore the menu <span class="ar">→</span></a><a class="btn ghost" href="#visit">Visit us</a></div>
+  </div>
+  <button class="badge rv d3" id="replayHero" aria-label="Replay the film" data-cur="Replay">
+   <svg viewBox="0 0 100 100"><defs><path id="c" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><text font-size="8.6" letter-spacing="3.1" fill="currentColor" font-family="Manrope" font-weight="600"><textPath href="#c">ROASTED IN SMALL BATCHES • SLOW COFFEE •</textPath></text></svg><i>▶</i>
+  </button>
+ </div></div>
+ <div class="cue" aria-hidden="true">Scroll<i></i></div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="row">
+ <span>Slow Drip</span><em>✦</em><span>Iced Caramel</span><em>✦</em><span>Velvet Latte</span><em>✦</em><span>Chocolate Croissant</span><em>✦</em><span>Single Origin</span><em>✦</em>
+ <span>Slow Drip</span><em>✦</em><span>Iced Caramel</span><em>✦</em><span>Velvet Latte</span><em>✦</em><span>Chocolate Croissant</span><em>✦</em><span>Single Origin</span><em>✦</em>
+</div></div>
+
+<section class="split drip" id="drip" data-h="dark">
+ <div class="txt">
+  <div class="k rv">02 — The Slow Pour</div>
+  <h2 class="rv d1">Drop by drop,<br><em>no shortcuts.</em></h2>
+  <p class="lead rv d2">Our V60 is brewed to order with a single origin of the week. Three minutes, one steady pour, and a cup that tastes like where it grew.</p>
+  <div class="recipe rv d2"><div><b>1:15</b><small>Ratio</small></div><div><b>92°</b><small>Water</small></div><div><b>3:00</b><small>Brew</small></div></div>
+  <div class="meter rv d3" aria-hidden="true">
+   <div class="top"><span>Brewing now</span><b id="mTime">0:00</b></div>
+   <div class="trk"><i id="mBar"></i></div>
+   <div class="stp" id="mSteps"><span>Bloom</span><span>Pour</span><span>Drawdown</span><span>Serve</span></div>
+  </div>
+  <div class="buy rv d3"><span class="pr">24<small>SAR</small></span><button class="btn light" data-add="v60">Add V60 <span class="ar">+</span></button></div>
+ </div>
+ <div class="film" data-cur="Brewing"><video id="vDrip" src="media/v60.mp4" poster="media/v60.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+</section>
+
+<section class="split iced" id="iced" data-h="solid">
+ <div class="film" data-cur="Iced"><video id="vIced" src="media/iced.mp4" poster="media/iced.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+ <div class="txt">
+  <div class="k rv">03 — Over Ice</div>
+  <h2 class="rv d1">Caramel,<br><em>poured slow.</em></h2>
+  <p class="lead rv d2">Our signature iced latte, built in layers so every sip tastes a little different from the last.</p>
+  <ul class="layers rv d2">
+   <li><b>01</b>House caramel ribbon<span>made daily</span></li>
+   <li><b>02</b>Double shot of espresso<span>36 g</span></li>
+   <li><b>03</b>Cold milk over clear ice<span>4°C</span></li>
+  </ul>
+  <div class="size rv d3" role="group" aria-label="Size"><button aria-pressed="true" data-sz="0">Regular</button><button aria-pressed="false" data-sz="1">Large +4</button></div>
+  <div class="buy rv d3"><span class="pr" id="icedPr">26<small>SAR</small></span><button class="btn" data-add="iced">Add Iced Caramel <span class="ar">+</span></button></div>
+ </div>
+</section>
+
+<section class="page latte" id="latte" data-h="solid">
+ <div class="ghostw" aria-hidden="true">velvet</div>
+ <div class="cols">
+  <div class="left">
+   <div class="k rv">04 — Velvet Latte</div>
+   <h2 class="rv d1">Poured,<br><em>not made.</em></h2>
+   <p class="rv d2">Silky milk folded into a double ristretto, finished with a tulip our baristas pour by hand, every single time.</p>
+   <button class="replay rv d3" id="replayLatte">↺ Watch the pour again</button>
+  </div>
+  <div class="cup" data-cur="Pour"><video id="vLatte" src="media/latte.mp4" poster="media/latte.jpg" muted playsinline preload="metadata" aria-hidden="true"></video></div>
+  <div class="right">
+   <div class="pr rv">22<small>SAR</small></div>
+   <div class="notes rv d1"><span>Hot</span><span>240 ml</span><span>Oat milk +3</span></div>
+   <button class="btn rv d2" data-add="latte">Add Latte <span class="ar">+</span></button>
+  </div>
+ </div>
+</section>
+
+<section class="band menu" id="menu" data-h="solid">
+ <div class="wrap">
+  <div class="head">
+   <div><div class="k rv">The Menu</div><h2 class="sec rv d1">Made to order, <em>all day.</em></h2></div>
+   <div class="chips rv d2" role="group" aria-label="Filter menu">
+    <button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="hot">Hot</button><button aria-pressed="false" data-f="iced">Iced</button><button aria-pressed="false" data-f="bakery">Bakery</button><button aria-pressed="false" data-f="beans">Beans</button>
+   </div>
+  </div>
+  <div class="track" id="track"></div>
+  <div class="pager"><div class="bar"><i id="pbar"></i></div><div class="arr"><button class="pg" id="prev" aria-label="Previous">←</button><button class="pg" id="next" aria-label="Next">→</button></div></div>
+ </div>
+</section>
+
+<section class="band cro-band" id="croissant" data-h="solid">
+ <div class="wrap cro">
+  <div class="screen rv" id="screen" data-cur="Break it" role="button" tabindex="0" aria-label="Play the croissant film">
+   <video id="vCro" src="media/croissant.mp4" poster="media/croissant.jpg" muted playsinline preload="metadata"></video>
+   <div class="hint"><i>▶</i>Tap to break it open</div>
+   <div class="tl"><i id="cBar"></i></div>
+  </div>
+  <div>
+   <div class="k rv">05 — From the oven</div>
+   <h2 class="sec rv d1">Crisp outside,<br><em>soft within.</em></h2>
+   <ol class="steps" id="steps">
+    <li class="rv d1"><span class="n">1</span><span><b>27 buttered layers</b>Laminated over three days</span></li>
+    <li class="rv d2"><span class="n">2</span><span><b>Half dipped</b>In 70% dark chocolate</span></li>
+    <li class="rv d3"><span class="n">3</span><span><b>Pulled apart warm</b>Out of the oven every morning</span></li>
+   </ol>
+   <div class="buy rv"><span class="pr">19<small>SAR</small></span><button class="btn" data-add="croissant">Add Croissant <span class="ar">+</span></button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band visit" id="visit" data-h="dark">
+ <div class="wrap">
+  <div class="head" style="margin-bottom:0">
+   <div><div class="k rv">Visit</div><h2 class="sec rv d1">Come slow down<br><em>with us.</em></h2></div>
+   <a class="btn line-l rv d2" href="#visit">Reserve a table <span class="ar">→</span></a>
+  </div>
+  <div class="vgrid">
+   <div class="rv"><b>The Atelier</b>Riyadh<br>Open daily, walk-ins welcome</div>
+   <div class="rv d1"><b>Hours</b>Saturday to Thursday · 7 am – 1 am<br>Friday · 2 pm – 1 am</div>
+   <div class="rv d2"><b>Say hello</b>Orders, events and wholesale beans<br>@ambre.atelier</div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="fl">
+   <div class="logo" style="color:var(--oat2)"><b>AMBRÉ</b><small>COFFEE ATELIER</small></div>
+   <nav><a href="#drip">Slow Drip</a><a href="#iced">Iced</a><a href="#menu">Menu</a><a href="#croissant">Bakery</a><a href="#visit">Visit</a></nav>
+  </div>
+  <div class="big" aria-hidden="true">AMBRÉ</div>
+  <div class="cr"><span>© 2026 AMBRÉ Coffee Atelier</span><span>Concept design by MENOVA</span></div>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true">
+ <div class="dh"><h3>Your order</h3><button class="x" id="closeCart" aria-label="Close">✕</button></div>
+ <div class="items" id="items"></div>
+ <div class="df"><div class="tot"><span>Total</span><b id="total">0 SAR</b></div><button class="btn" id="checkout">Checkout <span class="ar">→</span></button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P={
+ v60:{n:'Slow V60',p:24,img:'media/c-v60.jpg',d:'Single origin of the week, three-minute pour.',c:'hot',t:'Hot'},
+ iced:{n:'Iced Caramel',p:26,img:'media/c-iced.jpg',d:'Caramel ribbon, double shot, cold milk.',c:'iced',t:'Iced'},
+ latte:{n:'Velvet Latte',p:22,img:'media/c-latte.jpg',d:'Double ristretto, silky milk, hand-poured tulip.',c:'hot',t:'Hot'},
+ espresso:{n:'Double Espresso',p:14,img:'media/c-espresso.jpg',d:'Our house blend, pulled short and sweet.',c:'hot',t:'Hot'},
+ croissant:{n:'Chocolate Croissant',p:19,img:'media/c-croissant.jpg',d:'27 layers, half dipped in dark chocolate.',c:'bakery',t:'Bakery'},
+ beans:{n:'House Beans 250 g',p:68,img:'media/c-beans.jpg',d:'Whole bean, roasted this week. Brew it at home.',c:'beans',t:'Beans'}
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* loader */
+addEventListener('load',()=>setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('ready');document.querySelectorAll('.hero .rv').forEach(e=>e.classList.add('in'))},1300));
+setTimeout(()=>{$('#loader').classList.add('out');document.body.classList.add('ready')},4000);
+/* menu cards */
+const track=$('#track');
+track.innerHTML=Object.entries(P).map(([k,v])=>`<article class="card" data-c="${v.c}"><div class="ph"><img src="${v.img}" alt="${v.n}" loading="lazy"></div><div class="body"><div class="top"><h3>${v.n}</h3><span class="pr">${v.p} SAR</span></div><p>${v.d}</p><div class="row"><span class="tag">${v.t}</span><button class="add" data-add="${k}">Add +</button></div></div></article>`).join('');
+$$('.chips button').forEach(b=>b.onclick=()=>{$$('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;$$('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.c===f));track.scrollLeft=0;pg()});
+const step=()=>{const c=track.querySelector('.card:not([hidden])');return c?c.getBoundingClientRect().width+24:300};
+$('#prev').onclick=()=>track.scrollBy({left:-step()});$('#next').onclick=()=>track.scrollBy({left:step()});
+function pg(){const m=track.scrollWidth-track.clientWidth;const r=m>0?track.scrollLeft/m:0;const w=Math.min(100,track.clientWidth/track.scrollWidth*100);$('#pbar').style.width=w+'%';$('#pbar').style.left=(100-w)*r+'%';$('#prev').disabled=track.scrollLeft<4;$('#next').disabled=track.scrollLeft>m-4}
+track.addEventListener('scroll',pg,{passive:true});addEventListener('resize',pg);setTimeout(pg,50);
+/* cart */
+const cart={};let sz=0;
+function add(k){cart[k]=(cart[k]||0)+1;render();const s=$('#cnt');s.classList.add('pop');setTimeout(()=>s.classList.remove('pop'),300);toast(P[k].n+' added to your order')}
+function price(k){return P[k].p+(k==='iced'&&sz?4:0)}
+function render(){const ks=Object.keys(cart).filter(k=>cart[k]>0);$('#cnt').textContent=ks.reduce((a,k)=>a+cart[k],0);$('#items').innerHTML=ks.length?ks.map(k=>`<div class="it"><img src="${P[k].img}" alt=""><div><b>${P[k].n}</b><small>${price(k)} SAR</small></div><div class="q"><button data-q="${k}" data-d="-1" aria-label="Less">−</button><span>${cart[k]}</span><button data-q="${k}" data-d="1" aria-label="More">+</button></div></div>`).join(''):'<div class="empty">Nothing here yet. Pick something slow.</div>';$('#total').textContent=ks.reduce((a,k)=>a+cart[k]*price(k),0)+' SAR'}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a){add(a.dataset.add);if(a.classList.contains('add')){a.classList.add('done');a.textContent='Added ✓';setTimeout(()=>{a.classList.remove('done');a.textContent='Add +'},1400)}}const q=e.target.closest('[data-q]');if(q){cart[q.dataset.q]=Math.max(0,cart[q.dataset.q]+ +q.dataset.d);render()}});
+const openC=o=>{document.body.classList.toggle('cart-open',o);$('#drawer').setAttribute('aria-hidden',!o)};
+$('#cartBtn').onclick=()=>openC(true);$('#closeCart').onclick=$('#scrim').onclick=()=>openC(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')openC(false)});
+$('#checkout').onclick=()=>toast('This is a concept. Checkout goes live with the real site.');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+render();
+$$('.size button').forEach(b=>b.onclick=()=>{sz=+b.dataset.sz;$$('.size button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#icedPr').innerHTML=(26+sz*4)+'<small>SAR</small>';render()});
+/* videos play when seen */
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(v.id==='vCro')return;if(e.isIntersecting){if(v.id==='vLatte'&&v.ended)v.currentTime=0;v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+['vHero','vDrip','vIced','vLatte'].forEach(id=>vio.observe($('#'+id)));
+$('#replayHero').onclick=()=>{const v=$('#vHero');v.currentTime=0;v.play()};
+$('#replayLatte').onclick=()=>{const v=$('#vLatte');v.currentTime=0;v.play()};
+/* drip meter maps the film to a 3 minute brew */
+const vd=$('#vDrip'),steps=$$('#mSteps span');
+vd.addEventListener('timeupdate',()=>{const r=vd.duration?vd.currentTime/vd.duration:0,s=Math.round(r*180);$('#mTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');$('#mBar').style.width=r*100+'%';steps.forEach((x,i)=>x.classList.toggle('on',r>=i/4))});
+/* croissant interaction */
+const sc=$('#screen'),vc=$('#vCro'),li=$$('#steps li');
+function playCro(){vc.currentTime=0;vc.play();sc.classList.add('playing')}
+sc.onclick=playCro;sc.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();playCro()}};
+if(matchMedia('(hover:hover)').matches)sc.onmouseenter=()=>{if(vc.paused)playCro()};
+vc.addEventListener('timeupdate',()=>{const r=vc.duration?vc.currentTime/vc.duration:0;$('#cBar').style.width=r*100+'%';li.forEach((x,i)=>x.classList.toggle('on',r>=i/3&&r>0))});
+vc.addEventListener('ended',()=>sc.classList.remove('playing'));
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&vc.paused&&!vc.dataset.auto){vc.dataset.auto=1;setTimeout(playCro,500)}}),{threshold:.6}).observe(sc);
+/* reveal */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('.rv').forEach(e=>{if(!e.closest('.hero'))ro.observe(e)});
+/* header, progress, active link */
+const hdr=$('#hdr'),secs=$$('[data-h]');let lastY=0;
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform=`scaleX(${h>0?y/h:0})`;
+ let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<=40)cur=s}
+ hdr.classList.toggle('dark',cur.dataset.h==='dark');hdr.classList.toggle('solid',y>40&&cur.dataset.h!=='dark');
+ hdr.classList.toggle('hide',y>lastY&&y>innerHeight*.9&&!document.body.classList.contains('cart-open'));lastY=y;
+ $$('.nav ul a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur.id))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* custom cursor */
+const cu=$('#cur');let cx=0,cy=0,tx=0,ty=0;
+addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;const t=e.target.closest('[data-cur]');cu.classList.toggle('big',!!t);cu.textContent=t?t.dataset.cur:''});
+(function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)})();
+</script>
+</body>
+</html>
