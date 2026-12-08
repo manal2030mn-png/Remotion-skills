@@ -29,6 +29,11 @@ def transition(s, kind='fade'):
 def nm(sh, name):
     sh.name = '!!' + name; return sh
 
+
+def bgphoto(s, name, top=0.55, bot=0.96, fx=0.5, fy=0.5):
+    photo(s, name, 0, 0, W, H, fx=fx, fy=fy)
+    grad(s, 0, 0, W, H, [(0, NAVY, top), (0.4, NAVY, (top + bot) / 2), (1, NAVY, bot)], angle=90)
+
 slides = []
 def new(kind='fade'):
     s = prs.slides.add_slide(BL); bg(s); slides.append(s); transition(s, kind); return s
@@ -87,7 +92,7 @@ photo(s, 'traffic2', 1240, 0, 680, H, fx=0.3)
 grad(s, 1240, 0, 680, H, [(0, NAVY, 0.95), (0.6, NAVY, 0.2), (1, NAVY, 0)], angle=0)
 header(s, 'نشاط تهيئة • ٣ دقائق', 'أشعلي تفكيرك!', x=110, w=1300)
 text(s, 110, 245, 1300, 60, 'انطلقت سيارتان من السكون عند الإشارة الخضراء…', size=34, color=MUTED)
-for i, (lbl, t, c, im) in enumerate([('السيارة A', '4 ثوانٍ', LIME, 'sport'), ('السيارة B', '10 ثوانٍ', ORANGE, 'lapse')]):
+for i, (lbl, t, c, im) in enumerate([('السيارة A', '4 ثوانٍ', LIME, 'n_car'), ('السيارة B', '10 ثوانٍ', ORANGE, 'n_carroad')]):
     x = 760 - i * 650
     card(s, x, 340, 600, 300, CARD, radius=30)
     photo(s, im, x + 380, 360, 200, 260, fx=0.5)
@@ -105,6 +110,7 @@ notes(s, 'الإجابة: السيارة A تسارعها ≈ 6.9 m/s² والس
 # ---------- 4 DEFINITION ----------
 PAGE[0] = 4
 s = new()
+bgphoto(s, 'n_street', top=0.22, bot=0.88)
 header(s, 'المفهوم الأساسي', 'ما هو التسارع؟', num='01')
 text(s, 760, 245, 1050, 130, [[('التسارع: ', {'bold': True, 'color': LIME}), ('المعدّل الزمني لتغيّر السرعة المتجهة، أي مقدار التغيّر في السرعة خلال كل ثانية.', {})]], size=36, lh=1.35)
 card(s, 110, 245, 600, 420, CARD, radius=34)
@@ -120,8 +126,7 @@ for i, (k, v, c) in enumerate(facts):
     rect(s, 1792, y + 25, 8, 85, c)
     text(s, 800, y + 18, 960, 45, k, size=26, color=c, bold=True)
     text(s, 800, y + 62, 960, 60, v, size=34, bold=True)
-photo(s, 'watch', 110, 700, 290, 230, fy=0.5)
-photo(s, 'speedo2', 420, 700, 290, 230, fx=0.5)
+photo(s, 'n_glow', 110, 700, 600, 230, fy=0.5)
 grad(s, 110, 700, 600, 230, [(0, NAVY, 0), (1, NAVY, 0.75)], angle=90)
 text(s, 140, 850, 540, 70, 'مثال: 2 m/s² تعني أن السرعة تزداد 2 m/s كل ثانية', size=26, bold=True)
 footer2(s)
@@ -152,6 +157,7 @@ footer2(s)
 # ---------- 6 AVG vs INST ----------
 PAGE[0] = 6
 s = new()
+bgphoto(s, 'n_traintun', top=0.22, bot=0.88)
 header(s, 'نوعان من التسارع', 'المتوسط واللحظي', num='03')
 for i, (t, d, f, c, im) in enumerate([
     ('التسارع المتوسط', 'التغيّر الكلي في السرعة مقسوماً على الفترة الزمنية كاملة.', 'ميل الخط القاطع بين نقطتين على منحنى (v–t)', LIME, 'train'),
@@ -185,6 +191,7 @@ footer2(s)
 # ---------- 7 V-T GRAPH ----------
 PAGE[0] = 7
 s = new()
+bgphoto(s, 'n_neon', top=0.22, bot=0.88)
 header(s, 'قراءة الرسوم البيانية', 'منحنى السرعة – الزمن', num='04')
 card(s, 110, 250, 900, 700, NAVY2, radius=30)
 ox, oy, gw, gh = 200, 860, 760, 540
@@ -214,8 +221,7 @@ footer2(s)
 # ---------- 8 EQUATIONS ----------
 PAGE[0] = 8
 s = new()
-photo(s, 'board', 0, 0, W, H)
-grad(s, 0, 0, W, H, [(0, NAVY, 0.88), (1, NAVY, 0.97)], angle=90)
+bgphoto(s, 'n_hwy', top=0.22, bot=0.88)
 header(s, 'أدوات حل المسائل', 'معادلات الحركة بتسارع ثابت', num='05')
 eqs = [('vf = vi + a t', 'لا تحتوي على الإزاحة  d', LIME, '①'),
        ('d = vi t + ½ a t²', 'لا تحتوي على السرعة النهائية  vf', SKY, '②'),
@@ -399,6 +405,7 @@ qs = [('ما وحدة قياس التسارع؟', 'm/s²', 'speedo2'),
       ('سقط حجر من السكون، ما سرعته بعد 2 s؟', '19.6 m/s', 'sky2')]
 for state in (0, 1):
     s = new('fade' if state == 0 else 'morph')
+    bgphoto(s, 'n_tunnel', top=0.22, bot=0.88)
     header(s, 'تقويم ختامي', 'اختبري نفسك ✍' if state == 0 else 'الإجابات ✅', num='08')
     for i, (q, a, im) in enumerate(qs):
         col = i % 2; row = i // 2
@@ -425,6 +432,7 @@ sm = [('التعريف', 'a = Δv / Δt', 'بوحدة m/s² وكمية متجه�
       ('السقوط الحر', 'g = 9.8 m/s²', 'لجميع الأجسام بإهمال الهواء', 'تسارع ثابت نحو مركز الأرض', PINK, True)]
 for focus in (-1, 0, 1, 2, 3):
     s = new('fade' if focus == -1 else 'morph')
+    bgphoto(s, 'n_race', top=0.05, bot=0.85, fy=0.45)
     header(s, 'تذكّري دائماً', 'الخلاصة', num='09')
     big, gap = 700, 20
     if focus == -1: widths = [410] * 4; gap = 20
