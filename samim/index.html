@@ -189,7 +189,12 @@ footer .cp{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;font-size
  .values,.bk{grid-template-columns:1fr}
  .nav img{height:36px}
  .sv{padding:26px 22px}
- .hero:before{background:linear-gradient(0deg,rgba(7,24,39,.96) 20%,rgba(11,34,56,.7))}
+ .hero{align-items:flex-end}
+ .hero video{height:62%;object-position:32% 50%;filter:grayscale(.15) contrast(1.05)}
+ .hero:before{background:linear-gradient(180deg,rgba(11,34,56,.35) 0%,rgba(11,34,56,.12) 22%,rgba(7,24,39,.55) 46%,var(--deep) 62%)}
+ .hero:after{display:none}
+ .hero .wrap{padding-top:0;padding-bottom:84px}
+ .scroll{display:none}
  .demo{display:none}
 }
 </style>
