@@ -8,7 +8,7 @@ NS_P159 = 'http://schemas.microsoft.com/office/powerpoint/2015/09/main'
 def transition(s, kind='fade'):
     sld = s._element
     for el in sld.findall('{%s}AlternateContent' % NS_MC): sld.remove(el)
-    ac = etree.SubElement(sld, '{%s}AlternateContent' % NS_MC, nsmap={'mc': NS_MC})
+    ac = etree.SubElement(sld, '{%s}AlternateContent' % NS_MC, nsmap={'mc': NS_MC, 'p14': NS_P14, 'p159': NS_P159})
     if kind == 'morph':
         ch = etree.SubElement(ac, '{%s}Choice' % NS_MC); ch.set('Requires', 'p159')
         tr = etree.SubElement(ch, '{%s}transition' % NS_P, nsmap={'p14': NS_P14, 'p159': NS_P159})
@@ -90,7 +90,7 @@ def strat_phase(phase, keys, pcolor):
         s = new('fade' if k == 0 else 'morph')
         bgphoto(s, 'n_street', top=0.6, bot=0.95)
         text(s, 900, 60, 910, 40, [[('دليل المعلمة', {'color': LIME, 'bold': True}), ('  •  استراتيجيات ' + phase, {'color': MUTED})]], size=26)
-        chip(s, 110, 55, 300, 54, 'استراتيجيات ' + phase, color=pcolor, size=24)
+        chip(s, 110, 55, 400, 54, 'استراتيجيات ' + phase, color=pcolor, size=24)
         # two tabs
         wide, small, gap = 900, 600, 20
         x = 1810
