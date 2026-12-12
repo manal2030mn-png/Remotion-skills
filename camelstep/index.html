@@ -257,7 +257,7 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
 const MOODS={classic:"كلاسيكية وحلوة",fruit:"فاكهية ومنعشة",floral:"عطرية وخفيفة",unique:"فريدة ومعقدة"};
 const MOOD_ICON={classic:"🍫",fruit:"🍊",floral:"🌸",unique:"✨"};
 const SECTIONS=[
- {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{pos:"50% 50%",video:"video/espresso.mp4",poster:"video/espresso-poster.jpg",text:"مزيج غيد: إيحاءات الشوكولاتة الداكنة والكراميل، وقوام مخملي مع الحليب."}},
+ {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{pos:"50% 45%",video:"video/espresso.mp4",poster:"video/espresso-poster.jpg",text:"مزيج غيد: إيحاءات الشوكولاتة الداكنة والكراميل، وقوام مخملي مع الحليب."}},
  {id:"filter",tab:"مقطّرة",title:"القهوة المقطّرة",en:"SLOW BAR",note:"محاصيل مختارة",banner:{video:"video/v60-wide.mp4",poster:"web/v60.jpg",text:"نحضّرها على مهل بالـ V60، عشان تطلع كل إيحاءات المحصول."}},
  {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض",banner:{pos:"20% 50%",video:"video/cold.mp4",poster:"video/cold-poster.jpg",text:"انتعاش يمهّد لنكهة القهوة.. من الآيس لاتيه إلى مياهنا الغازية."}},
  {id:"saudi",tab:"سعودية",title:"القهوة السعودية",en:"SAUDI COFFEE",note:"بالهيل والزعفران",banner:{pos:"21% 50%",video:"video/saudi.mp4",poster:"video/saudi-poster.jpg",text:"قوجي محمّصة شقراء، تنقدّم بالدلة مع التمر."}},
@@ -265,7 +265,7 @@ const SECTIONS=[
 ];
 const ITEMS=[
  {s:"espresso",n:"إسبريسو",d:"شوت مركّز بكريما ذهبية",p:14,img:"web/p-espresso.jpg",m:"classic",org:"مزيج غيد · برازيل وكولومبيا",notes:["شوكولاتة داكنة","كراميل","مكسرات"],acid:2,body:4,sweet:3,cup:30,desc:"قلب البار. ٢٠ جرام بن، ٢٨ ثانية، وكريما ذهبية تقول لك إن الاستخلاص مضبوط."},
- {s:"espresso",n:"لاتيه",d:"الكلاسيكي مع رسمة الحليب",p:19,img:"web/p-latte.jpg",m:"classic",org:"مزيج غيد",notes:["حليب","شوكولاتة بالحليب"],acid:1,body:3,sweet:4,cup:85,tag:"الأكثر طلبًا",desc:"لاتيه ناعم بطبقة رغوة خفيفة ورسمة بيد باريستا خطوة جمل."},
+ {s:"espresso",n:"لاتيه",d:"الكلاسيكي مع رسمة الحليب",p:19,img:"web/p-latte.jpg",vid:"video/espresso.mp4",m:"classic",org:"مزيج غيد",notes:["حليب","شوكولاتة بالحليب"],acid:1,body:3,sweet:4,cup:85,tag:"الأكثر طلبًا",desc:"لاتيه ناعم بطبقة رغوة خفيفة ورسمة بيد باريستا خطوة جمل."},
  {s:"espresso",n:"كورتادو",d:"إسبريسو بكمية حليب متوازنة",p:16,img:"web/p-cortado.jpg",m:"classic",org:"مزيج غيد",notes:["كراميل","حليب","مكسرات"],acid:2,body:3,sweet:3,cup:60,desc:"توازن مثالي بين قوة الإسبريسو ونعومة الحليب، في كاس صغير."},
  {s:"espresso",n:"شوكولاتة القرفة والزنجبيل",d:"شوكولاتة داكنة بلمسة شتوية",p:19,img:"web/p-choco.jpg",m:"unique",org:"مشروب الموسم",notes:["شوكولاتة داكنة","قرفة","زنجبيل"],acid:1,body:4,sweet:4,cup:85,tag:"موسمي",desc:"امتزاج القرفة والزنجبيل مع الشوكولاتة الداكنة يصنع طابعًا شتويًا متزنًا ودافئًا."},
  {s:"filter",n:"إثيوبيا ميشيشا",d:"V60 · من مرتفعات قوجي",p:26,img:"web/p-mishesha.jpg",vid:"video/v60-close.mp4",m:"floral",org:"إثيوبيا · قوجي",notes:["زهور","توت","شاي"],acid:4,body:2,sweet:4,cup:75,tag:"محصول جديد",desc:"من مرتفعات قوجي في جنوب إثيوبيا، بطابع غني يعكس عمق المكان."},
