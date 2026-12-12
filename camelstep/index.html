@@ -68,7 +68,7 @@ main{padding:6px 0 40px;position:relative}
 .head h2 small{display:block;font-size:12px;color:var(--sand);font-weight:500;letter-spacing:1px;margin-bottom:4px}
 .head span{font-size:12px;color:var(--muted)}
 
-.banner{position:relative;height:190px;border-radius:22px;overflow:hidden;margin-bottom:14px}
+.banner{position:relative;height:250px;border-radius:22px;overflow:hidden;margin-bottom:14px}
 .banner video,.banner img{width:100%;height:100%;object-fit:cover}
 .banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,18,13,.85),rgba(26,18,13,0) 60%)}
 .banner p{position:absolute;bottom:14px;right:16px;left:16px;z-index:2;font-size:13.5px;line-height:1.7;color:var(--sand3)}
@@ -173,8 +173,8 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
   .head h2{font-size:40px}
   .head h2 small{font-size:13px;letter-spacing:3px}
   .head span{font-size:14px}
-  .row{display:grid;grid-template-columns:380px 1fr;gap:28px;align-items:start}
-  .banner{position:sticky;top:110px;height:520px;margin:0;border-radius:26px}
+  .row{display:grid;grid-template-columns:470px 1fr;gap:28px;align-items:start}
+  .banner{position:sticky;top:110px;height:430px;margin:0;border-radius:26px}
   .banner p{font-size:16px;bottom:24px;right:24px;left:24px}
   .grid{grid-template-columns:repeat(3,1fr);gap:18px}
   .ph{aspect-ratio:1/1}
@@ -257,10 +257,10 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
 const MOODS={classic:"كلاسيكية وحلوة",fruit:"فاكهية ومنعشة",floral:"عطرية وخفيفة",unique:"فريدة ومعقدة"};
 const MOOD_ICON={classic:"🍫",fruit:"🍊",floral:"🌸",unique:"✨"};
 const SECTIONS=[
- {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{img:"web/latte.jpg",text:"مزيج غيد: إيحاءات الشوكولاتة الداكنة والكراميل، وقوام مخملي مع الحليب."}},
+ {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{pos:"28% 50%",video:"video/espresso.mp4",poster:"video/espresso-poster.jpg",text:"مزيج غيد: إيحاءات الشوكولاتة الداكنة والكراميل، وقوام مخملي مع الحليب."}},
  {id:"filter",tab:"مقطّرة",title:"القهوة المقطّرة",en:"SLOW BAR",note:"محاصيل مختارة",banner:{video:"video/v60-wide.mp4",poster:"web/v60.jpg",text:"نحضّرها على مهل بالـ V60، عشان تطلع كل إيحاءات المحصول."}},
- {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض",banner:{video:"video/cold.mp4",poster:"video/cold-poster.jpg",text:"انتعاش يمهّد لنكهة القهوة.. من الآيس لاتيه إلى مياهنا الغازية."}},
- {id:"saudi",tab:"سعودية",title:"القهوة السعودية",en:"SAUDI COFFEE",note:"بالهيل والزعفران",banner:{video:"video/saudi.mp4",poster:"video/saudi-poster.jpg",text:"قوجي محمّصة شقراء، تنقدّم بالدلة مع التمر."}},
+ {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض",banner:{pos:"20% 50%",video:"video/cold.mp4",poster:"video/cold-poster.jpg",text:"انتعاش يمهّد لنكهة القهوة.. من الآيس لاتيه إلى مياهنا الغازية."}},
+ {id:"saudi",tab:"سعودية",title:"القهوة السعودية",en:"SAUDI COFFEE",note:"بالهيل والزعفران",banner:{pos:"21% 50%",video:"video/saudi.mp4",poster:"video/saudi-poster.jpg",text:"قوجي محمّصة شقراء، تنقدّم بالدلة مع التمر."}},
  {id:"sweet",tab:"حلا",title:"الحلا",en:"SWEETS",note:"يرافق قهوتك",banner:{video:"video/sweet.mp4",poster:"video/sweet-poster.jpg",text:"حلا يُحضّر يوميًا بنكهات من أرضنا."}}
 ];
 const ITEMS=[
@@ -291,7 +291,7 @@ SECTIONS.forEach((s,i)=>{
   tabs.appendChild(t);
   const sec=document.createElement("section");sec.className="sec";sec.id=s.id;
   let b="";
-  if(s.banner){b=`<div class="banner">${s.banner.video?`<video src="${s.banner.video}" poster="${s.banner.poster}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${s.banner.img}" alt="" loading="lazy">`}<p>${s.banner.text}</p></div>`}
+  if(s.banner){b=`<div class="banner">${s.banner.video?`<video style="object-position:${s.banner.pos||'50% 50%'}" src="${s.banner.video}" poster="${s.banner.poster}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${s.banner.img}" alt="" loading="lazy">`}<p>${s.banner.text}</p></div>`}
   sec.innerHTML=`<div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="head"><h2><small>${s.en}</small>${s.title}</h2><span>${s.note}</span></div><div class="row">${b}<div class="grid"></div></div>`;
   const g=sec.querySelector(".grid");
