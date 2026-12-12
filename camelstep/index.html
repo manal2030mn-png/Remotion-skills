@@ -202,6 +202,26 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
   .info .desc{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.mark,.hero p,.start{opacity:1;transform:none}}
+
+/* ---------- section accents ---------- */
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(227,154,75,.10),transparent 60%),var(--navy)}
+.sec{--ac:#E39A4B;--ac2:#F2C08A}
+.sec:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(closest-side at 80% 35%,color-mix(in srgb,var(--ac) 15%,transparent),transparent)}
+.steps i{background:var(--ac)}
+.head h2 small{color:var(--ac);font-weight:700}
+.head h2:after{content:"";display:block;width:46px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.banner{box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent),0 18px 50px -18px color-mix(in srgb,var(--ac) 55%,transparent)}
+.banner:after{content:"";position:absolute;inset:auto 0 0 0;height:55%;z-index:1;pointer-events:none;background:linear-gradient(0deg,color-mix(in srgb,var(--ac) 28%,rgba(20,13,9,.85)),transparent)}
+.card{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--ac) 9%,var(--card)));border-color:color-mix(in srgb,var(--ac) 22%,transparent)}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;z-index:3;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.price b{color:var(--ac2)}
+.price i{background:var(--ac);color:#1A120D;font-weight:700}
+.tag{background:var(--ac);color:#1A120D;font-weight:600;backdrop-filter:none}
+.tab.on{background:var(--tac,var(--sand2));color:#1A120D}
+.mood{border-color:color-mix(in srgb,var(--mc) 45%,transparent);background:color-mix(in srgb,var(--mc) 10%,transparent)}
+.mood.on{border-color:var(--mc);background:var(--mc);color:#1A120D;font-weight:600}
+.journey i{background:linear-gradient(90deg,#E39A4B,#5FB3D3,#E8C547,#E0A526,#D2667D)}
+@media(min-width:1000px){.card:hover{border-color:var(--ac);box-shadow:0 18px 40px -10px color-mix(in srgb,var(--ac) 45%,transparent)}.card:hover .price i{background:var(--ac2);color:#1A120D}}
 </style>
 </head>
 <body>
@@ -283,12 +303,14 @@ const ITEMS=[
 const $=s=>document.querySelector(s);
 const main=$("#main"),tabs=$("#tabs"),moods=$("#moods");
 let mood=null;
+const ACC={espresso:["#E39A4B","#F5C48C"],filter:["#4FA3C7","#9FD3E8"],cold:["#E2C044","#F3DE8A"],saudi:["#D9A21F","#F0CB6A"],sweet:["#C9576E","#EE9AAB"]};
+const MC={classic:"#C98A55",fruit:"#E9973F",floral:"#D27FA0",unique:"#8FB06A"};
 
 SECTIONS.forEach((s,i)=>{
   const t=document.createElement("button");t.className="tab"+(i?"":" on");t.textContent=s.tab;t.dataset.id=s.id;
   t.onclick=()=>{const el=document.getElementById(s.id);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-$(".nav").offsetHeight+30,behavior:"smooth"})};
   tabs.appendChild(t);
-  const sec=document.createElement("section");sec.className="sec";sec.id=s.id;
+  const sec=document.createElement("section");sec.className="sec";sec.id=s.id;const A=ACC[s.id];sec.style.setProperty("--ac",A[0]);sec.style.setProperty("--ac2",A[1]);t.style.setProperty("--tac",A[1]);
   let b="";
   if(s.banner){b=`<div class="banner">${s.banner.video?`<video src="${s.banner.video}" poster="${s.banner.poster}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${s.banner.img}" alt="" loading="lazy">`}<p>${s.banner.text}</p></div>`}
   sec.innerHTML=`<div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -303,7 +325,7 @@ SECTIONS.forEach((s,i)=>{
   main.appendChild(sec);
 });
 Object.entries(MOODS).forEach(([k,v])=>{
-  const m=document.createElement("button");m.className="mood";m.innerHTML=`<span>${MOOD_ICON[k]}</span>${v}`;
+  const m=document.createElement("button");m.className="mood";m.style.setProperty("--mc",MC[k]||"#D9B98A");m.innerHTML=`<span>${MOOD_ICON[k]}</span>${v}`;
   m.onclick=()=>{mood=mood===k?null:k;document.querySelectorAll(".mood").forEach(e=>e.classList.toggle("on",e===m&&mood));
     document.querySelectorAll(".card").forEach(c=>c.classList.toggle("dim",!!mood&&c.dataset.m!==mood))};
   moods.appendChild(m);
