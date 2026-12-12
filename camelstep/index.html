@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>خطوة جمل — المنيو</title>
-<meta name="theme-color" content="#0E2233">
+<meta name="theme-color" content="#1A120D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0E2233; --navy2:#13304A; --brand:#1C5C7F; --brand2:#365A7A;
-  --sand:#D9B98A; --sand2:#EBD8B7; --sand3:#F6EEDF; --ink:#F6EEDF; --muted:#A9B8C6;
-  --card:#132C42; --line:rgba(235,216,183,.14);
+  --navy:#1A120D; --navy2:#271B14; --brand:#9C6B45; --brand2:#B8865A;
+  --sand:#D9B98A; --sand2:#EBD8B7; --sand3:#F6EEDF; --ink:#F6EEDF; --muted:#BFA88E;
+  --card:#2A1E16; --line:rgba(235,216,183,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 /* ---------- hero ---------- */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
 .hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,51,.35) 0%,rgba(14,34,51,0) 30%,rgba(14,34,51,.25) 55%,rgba(14,34,51,.92) 86%,var(--navy) 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,18,13,.35) 0%,rgba(26,18,13,0) 30%,rgba(26,18,13,.25) 55%,rgba(26,18,13,.92) 86%,var(--navy) 100%)}
 .hero-in{position:relative;z-index:2;width:100%;padding:0 22px 64px;text-align:center}
 .mark{display:inline-flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(18px);animation:up 1.2s .3s cubic-bezier(.2,.7,.2,1) forwards}
 .mark .logo{width:76px;height:76px;object-fit:contain}
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
 /* ---------- sticky nav ---------- */
-.nav{position:sticky;top:0;z-index:50;background:rgba(14,34,51,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:50;background:rgba(26,18,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 16px 10px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;padding:8px 15px;border-radius:40px;font-size:14px;color:var(--muted);border:1px solid transparent;transition:.3s}
@@ -70,7 +70,7 @@ main{padding:6px 0 40px;position:relative}
 
 .banner{position:relative;height:190px;border-radius:22px;overflow:hidden;margin-bottom:14px}
 .banner video,.banner img{width:100%;height:100%;object-fit:cover}
-.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,34,51,.85),rgba(14,34,51,0) 60%)}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,18,13,.85),rgba(26,18,13,0) 60%)}
 .banner p{position:absolute;bottom:14px;right:16px;left:16px;z-index:2;font-size:13.5px;line-height:1.7;color:var(--sand3)}
 
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -82,7 +82,7 @@ main{padding:6px 0 40px;position:relative}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
 .card.in .ph img{animation:breathe 9s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1.08)}}
-.tag{position:absolute;top:10px;right:10px;font-size:10.5px;padding:4px 9px;border-radius:20px;background:rgba(14,34,51,.72);backdrop-filter:blur(6px);color:var(--sand2)}
+.tag{position:absolute;top:10px;right:10px;font-size:10.5px;padding:4px 9px;border-radius:20px;background:rgba(26,18,13,.72);backdrop-filter:blur(6px);color:var(--sand2)}
 .body{padding:11px 12px 13px}
 .body h3{font-size:15.5px;font-weight:600;line-height:1.35}
 .body p{font-size:11.5px;color:var(--muted);margin:4px 0 9px;line-height:1.55;min-height:36px}
@@ -104,7 +104,7 @@ main{padding:6px 0 40px;position:relative}
 /* beans strip */
 .take{margin:30px 16px 0;border-radius:24px;overflow:hidden;position:relative;min-height:220px;display:flex;align-items:flex-end}
 .take img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.take:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,34,51,0),rgba(14,34,51,.92) 70%)}
+.take:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,18,13,0),rgba(26,18,13,.92) 70%)}
 .take div{position:relative;z-index:2;padding:22px;max-width:70%}
 .take h3{font-size:22px;margin-bottom:6px}
 .take p{font-size:13px;color:var(--sand3);line-height:1.7;margin-bottom:12px}
@@ -115,16 +115,16 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
 .note{display:inline-block;margin-top:10px;font-size:10.5px;padding:4px 10px;border:1px dashed var(--line);border-radius:20px}
 
 /* ---------- sheet ---------- */
-.veil{position:fixed;inset:0;background:rgba(5,14,22,.6);opacity:0;pointer-events:none;transition:.4s;z-index:80}
+.veil{position:fixed;inset:0;background:rgba(12,8,5,.6);opacity:0;pointer-events:none;transition:.4s;z-index:80}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;max-height:92svh;overflow:auto;background:var(--navy2);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 60px rgba(0,0,0,.5)}
 .open .veil{opacity:1;pointer-events:auto}
 .open .sheet{transform:none}
 .grab{position:absolute;top:10px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:4px;background:rgba(255,255,255,.35);z-index:3}
-.close{position:absolute;top:16px;left:16px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(14,34,51,.6);backdrop-filter:blur(6px);font-size:18px}
+.close{position:absolute;top:16px;left:16px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(26,18,13,.6);backdrop-filter:blur(6px);font-size:18px}
 .media{position:relative;height:300px;overflow:hidden}
 .media img,.media video{width:100%;height:100%;object-fit:cover}
 .media img{animation:breathe 10s ease-in-out infinite alternate}
-.media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--navy2),rgba(19,48,74,0) 45%)}
+.media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--navy2),rgba(39,27,20,0) 45%)}
 .info{padding:0 20px 34px;margin-top:-34px;position:relative;z-index:2}
 .info .org{font-size:12px;color:var(--sand);letter-spacing:.5px}
 .info h3{font-size:28px;margin:4px 0 8px}
@@ -197,7 +197,7 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
   .grab{display:none}
   .close{left:auto;right:16px}
   .media{height:auto;min-height:560px;order:2}
-  .media:after{background:linear-gradient(270deg,var(--navy2),rgba(19,48,74,0) 30%)}
+  .media:after{background:linear-gradient(270deg,var(--navy2),rgba(39,27,20,0) 30%)}
   .info{margin:0;padding:48px 44px;overflow:auto;max-height:84vh}
   .info h3{font-size:38px}
   .info .desc{font-size:16px}
@@ -257,9 +257,9 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
 const MOODS={classic:"كلاسيكية وحلوة",fruit:"فاكهية ومنعشة",floral:"عطرية وخفيفة",unique:"فريدة ومعقدة"};
 const MOOD_ICON={classic:"🍫",fruit:"🍊",floral:"🌸",unique:"✨"};
 const SECTIONS=[
- {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{img:"web/bar.jpg",text:"من بار فروعنا: مزيج غيد بإيحاءات الشوكولاتة الداكنة والكراميل."}},
+ {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{img:"web/latte.jpg",text:"مزيج غيد: إيحاءات الشوكولاتة الداكنة والكراميل، وقوام مخملي مع الحليب."}},
  {id:"filter",tab:"مقطّرة",title:"القهوة المقطّرة",en:"SLOW BAR",note:"محاصيل مختارة",banner:{video:"video/v60-wide.mp4",poster:"web/v60.jpg",text:"نحضّرها على مهل بالـ V60، عشان تطلع كل إيحاءات المحصول."}},
- {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض",banner:{img:"web/can.jpg",text:"انتعاش يمهّد لنكهة القهوة.. من الآيس لاتيه إلى مياهنا الغازية."}},
+ {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض",banner:{img:"web/iced.jpg",text:"انتعاش يمهّد لنكهة القهوة.. من الآيس لاتيه إلى مياهنا الغازية."}},
  {id:"saudi",tab:"سعودية",title:"القهوة السعودية",en:"SAUDI COFFEE",note:"بالهيل والزعفران",banner:{img:"web/saudi.jpg",text:"قوجي محمّصة شقراء، تنقدّم بالدلة مع التمر."}},
  {id:"sweet",tab:"حلا",title:"الحلا",en:"SWEETS",note:"يرافق قهوتك",banner:{img:"web/dessert.jpg",text:"حلا يُحضّر يوميًا بنكهات من أرضنا."}}
 ];
