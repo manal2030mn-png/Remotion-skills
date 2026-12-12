@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,51,.35) 0%,rgba(14,34,51,0) 30%,rgba(14,34,51,.25) 55%,rgba(14,34,51,.92) 86%,var(--navy) 100%)}
 .hero-in{position:relative;z-index:2;width:100%;padding:0 22px 64px;text-align:center}
 .mark{display:inline-flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(18px);animation:up 1.2s .3s cubic-bezier(.2,.7,.2,1) forwards}
-.mark svg{width:74px;height:74px}
+.mark .logo{width:76px;height:76px;object-fit:contain}
 .mark h1{font-size:46px;font-weight:700;letter-spacing:-.5px;line-height:1}
 .mark small{font-size:12px;letter-spacing:6px;color:var(--sand2);font-weight:500}
 .hero p{margin:18px auto 26px;max-width:330px;color:var(--sand3);opacity:0;animation:up 1.2s .7s cubic-bezier(.2,.7,.2,1) forwards;font-weight:300;line-height:1.8}
@@ -152,7 +152,7 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
 @media (min-width:1024px){
   .hero-in{text-align:right;padding:0 7vw 9vh;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
   .mark{align-items:flex-start}
-  .mark svg{width:86px;height:86px}
+  .mark .logo{width:92px;height:92px}
   .mark h1{font-size:96px}
   .mark small{font-size:14px;letter-spacing:10px}
   .hero p{grid-column:1;margin:22px 0 0;max-width:460px;font-size:19px;text-align:right}
@@ -213,7 +213,7 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
   <video src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
   <div class="hero-in">
     <div class="mark">
-      <svg viewBox="0 0 64 64" fill="#EBD8B7" aria-hidden="true"><g transform="rotate(-14 22 34)"><path d="M14 22c0-6 3-10 7-10s5 4 5 10-1 13-5 13-7-6-7-13z"/><path d="M27 23c0-6 2-10 5-10s5 4 5 10-1 12-4 12-6-5-6-12z" opacity=".9"/><ellipse cx="25" cy="42" rx="9" ry="7"/></g><g transform="rotate(10 46 30)" opacity=".55"><path d="M37 14c0-5 2-8 5-8s4 3 4 8-1 10-4 10-5-4-5-10z"/><path d="M47 15c0-5 2-8 4-8s4 3 4 8-1 9-3 9-5-4-5-9z"/><ellipse cx="46" cy="30" rx="7" ry="5.5"/></g></svg>
+      <img class="logo" src="web/logo.png" alt="شعار خطوة جمل">
       <h1>خطوة جمل</h1>
       <small>CAMEL STEP</small>
     </div>
@@ -230,7 +230,7 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
 <main id="main"></main>
 
 <section class="take">
-  <img src="web/beans.jpg" alt="حبوب قهوة محمّصة" loading="lazy">
+  <img src="web/kit.jpg" alt="مجموعة القهوة المقطرة من خطوة جمل" loading="lazy">
   <div>
     <h3>خذ رحلتك معك</h3>
     <p>كل المحاصيل اللي تذوقتها هنا متوفرة حبوب أو مطحونة، محمّصة في محمصتنا بالرياض.</p>
@@ -257,29 +257,29 @@ footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
 const MOODS={classic:"كلاسيكية وحلوة",fruit:"فاكهية ومنعشة",floral:"عطرية وخفيفة",unique:"فريدة ومعقدة"};
 const MOOD_ICON={classic:"🍫",fruit:"🍊",floral:"🌸",unique:"✨"};
 const SECTIONS=[
- {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{img:"web/latte.jpg",text:"من مزيج غيد: شوكولاتة داكنة، كراميل، وقوام مخملي مع الحليب."}},
+ {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{img:"web/bar.jpg",text:"من بار فروعنا: مزيج غيد بإيحاءات الشوكولاتة الداكنة والكراميل."}},
  {id:"filter",tab:"مقطّرة",title:"القهوة المقطّرة",en:"SLOW BAR",note:"محاصيل مختارة",banner:{video:"video/v60-wide.mp4",poster:"web/v60.jpg",text:"نحضّرها على مهل بالـ V60، عشان تطلع كل إيحاءات المحصول."}},
- {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض",banner:{img:"web/iced.jpg",text:"شوت دبل فوق حليب بارد وثلج، أو كولد برو منقوع ١٨ ساعة."}},
+ {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض",banner:{img:"web/can.jpg",text:"انتعاش يمهّد لنكهة القهوة.. من الآيس لاتيه إلى مياهنا الغازية."}},
  {id:"saudi",tab:"سعودية",title:"القهوة السعودية",en:"SAUDI COFFEE",note:"بالهيل والزعفران",banner:{img:"web/saudi.jpg",text:"قوجي محمّصة شقراء، تنقدّم بالدلة مع التمر."}},
- {id:"sweet",tab:"حلا",title:"الحلا",en:"SWEETS",note:"يرافق قهوتك",banner:{img:"web/dessert.jpg",text:"حلا بالتمر يُحضّر يوميًا، يكمّل قهوتك."}}
+ {id:"sweet",tab:"حلا",title:"الحلا",en:"SWEETS",note:"يرافق قهوتك",banner:{img:"web/dessert.jpg",text:"حلا يُحضّر يوميًا بنكهات من أرضنا."}}
 ];
 const ITEMS=[
- {s:"espresso",n:"إسبريسو",d:"شوت مركّز بكريما ذهبية",p:14,img:"web/espresso.jpg",m:"classic",org:"مزيج غيد · برازيل وكولومبيا",notes:["شوكولاتة داكنة","كراميل","مكسرات"],acid:2,body:4,sweet:3,cup:30,desc:"قلب البار. ٢٠ جرام بن، ٢٨ ثانية، وكريما ذهبية تقول لك إن الاستخلاص مضبوط."},
- {s:"espresso",n:"كورتادو",d:"إسبريسو مع حليب مخملي قليل",p:16,img:"web/espresso.jpg",m:"classic",org:"مزيج غيد",notes:["كاكاو","سكر بني"],acid:2,body:4,sweet:4,cup:45,desc:"توازن مثالي بين قوة الإسبريسو ونعومة الحليب، بكمية صغيرة."},
- {s:"espresso",n:"فلات وايت",d:"دبل شوت وحليب ناعم",p:18,img:"web/latte.jpg",m:"classic",org:"مزيج غيد",notes:["حليب مخملي","كراميل","بندق"],acid:2,body:4,sweet:4,cup:65,desc:"دبل ريستريتو مع طبقة حليب رقيقة، تحس بالقهوة في كل رشفة."},
- {s:"espresso",n:"لاتيه",d:"الكلاسيكي مع رسمة الحليب",p:19,img:"web/latte.jpg",m:"classic",org:"مزيج غيد",notes:["حليب","شوكولاتة بالحليب"],acid:1,body:3,sweet:4,cup:85,desc:"لاتيه ناعم بطبقة رغوة خفيفة ورسمة بيد باريستا خطوة جمل."},
- {s:"espresso",n:"سبانش لاتيه",d:"لاتيه بالحليب المكثف",p:21,img:"web/latte.jpg",m:"classic",org:"مزيج غيد",notes:["حليب مكثف","توفي"],acid:1,body:4,sweet:5,cup:85,tag:"الأكثر طلبًا",desc:"حلاوة الحليب المكثف مع شوت مركّز.. المفضل عند ضيوفنا."},
- {s:"filter",n:"إثيوبيا أناسورا",d:"V60 · زهور وبرغموت",p:24,img:"web/v60.jpg",vid:"video/v60-close.mp4",m:"floral",org:"إثيوبيا · معالجة مغسولة",notes:["ياسمين","برغموت","شاي أسود"],acid:4,body:2,sweet:3,cup:75,desc:"كوب خفيف وشفاف، مثل الشاي، بعطر الياسمين ولمسة حمضيات."},
- {s:"filter",n:"كينيا قيتيتو",d:"V60 · كشمش وجريب فروت",p:24,img:"web/v60.jpg",vid:"video/v60-close.mp4",m:"fruit",org:"كينيا · معالجة مغسولة",notes:["كشمش أسود","جريب فروت","طماطم حلوة"],acid:5,body:3,sweet:3,cup:75,desc:"حموضة حيوية وفاكهة داكنة.. كوب يصحّيك."},
- {s:"filter",n:"رواندا نيورا",d:"V60 · توتيات وعسل",p:24,img:"web/v60.jpg",vid:"video/v60-close.mp4",m:"fruit",org:"رواندا · معالجة مجففة",notes:["فراولة","عسل","تمر هندي"],acid:4,body:3,sweet:4,cup:75,desc:"حلاوة التوتيات مع قوام عسلي ناعم."},
- {s:"filter",n:"اليمن سيلة",d:"V60 · محصول مميز",p:38,img:"web/v60.jpg",vid:"video/v60-close.mp4",m:"unique",org:"اليمن · معالجة مجففة",notes:["فواكه مجففة","توابل","نبيذ"],acid:3,body:4,sweet:4,cup:75,tag:"محصول مميز",desc:"من مدرجات اليمن.. كوب معقّد بطبقات من الفواكه المجففة والتوابل."},
+ {s:"espresso",n:"إسبريسو",d:"شوت مركّز بكريما ذهبية",p:14,img:"web/espcup.jpg",m:"classic",org:"مزيج غيد · برازيل وكولومبيا",notes:["شوكولاتة داكنة","كراميل","مكسرات"],acid:2,body:4,sweet:3,cup:30,desc:"قلب البار. ٢٠ جرام بن، ٢٨ ثانية، وكريما ذهبية تقول لك إن الاستخلاص مضبوط."},
+ {s:"espresso",n:"كورتادو",d:"إسبريسو مع حليب مخملي قليل",p:16,img:"web/espresso2.jpg",m:"classic",org:"مزيج غيد",notes:["كاكاو","سكر بني"],acid:2,body:4,sweet:4,cup:45,desc:"توازن مثالي بين قوة الإسبريسو ونعومة الحليب، بكمية صغيرة."},
+ {s:"espresso",n:"لاتيه",d:"الكلاسيكي مع رسمة الحليب",p:19,img:"web/latte.jpg",m:"classic",org:"مزيج غيد",notes:["حليب","شوكولاتة بالحليب"],acid:1,body:3,sweet:4,cup:85,tag:"الأكثر طلبًا",desc:"لاتيه ناعم بطبقة رغوة خفيفة ورسمة بيد باريستا خطوة جمل."},
+ {s:"espresso",n:"شوكولاتة القرفة والزنجبيل",d:"شوكولاتة داكنة بلمسة شتوية",p:19,img:"web/choco.jpg",m:"unique",org:"مشروب الموسم",notes:["شوكولاتة داكنة","قرفة","زنجبيل"],acid:1,body:4,sweet:4,cup:85,tag:"موسمي",desc:"امتزاج القرفة والزنجبيل مع الشوكولاتة الداكنة يصنع طابعًا شتويًا متزنًا ودافئًا."},
+ {s:"filter",n:"إثيوبيا ميشيشا",d:"V60 · من مرتفعات قوجي",p:26,img:"web/mishesha.jpg",vid:"video/v60-close.mp4",m:"floral",org:"إثيوبيا · قوجي",notes:["زهور","توت","شاي"],acid:4,body:2,sweet:4,cup:75,tag:"محصول جديد",desc:"من مرتفعات قوجي في جنوب إثيوبيا، بطابع غني يعكس عمق المكان."},
+ {s:"filter",n:"كولومبيا لاس بالماس",d:"V60 · جبال الجنوب الكولومبي",p:26,img:"web/colombia.jpg",vid:"video/v60-close.mp4",m:"fruit",org:"كولومبيا · ١٤٥٠–١٦٠٠ م",notes:["كرز","بنفسج","سكر قصب"],acid:4,body:3,sweet:4,cup:75,desc:"في الجنوب الكولومبي، حيث تحتضن الجبال الغيوم، ينضج هذا المحصول على مهل."},
+ {s:"filter",n:"كينيا قيتيتو",d:"V60 · كشمش وجريب فروت",p:24,img:"web/bag.jpg",vid:"video/v60-close.mp4",m:"fruit",org:"كينيا · معالجة مغسولة",notes:["كشمش أسود","جريب فروت","طماطم حلوة"],acid:5,body:3,sweet:3,cup:75,desc:"حموضة حيوية وفاكهة داكنة.. كوب يصحّيك."},
+ {s:"filter",n:"اليمن سيلة",d:"كيمكس · محصول مميز",p:38,img:"web/chemex.jpg",m:"unique",org:"اليمن · معالجة مجففة",notes:["فواكه مجففة","توابل","نبيذ"],acid:3,body:4,sweet:4,cup:75,tag:"محصول مميز",desc:"من مدرجات اليمن.. نحضّره بالكيمكس، كوب معقّد بطبقات من الفواكه المجففة والتوابل."},
  {s:"cold",n:"آيس لاتيه",d:"إسبريسو وحليب بارد على الثلج",p:20,img:"web/iced.jpg",m:"classic",live:1,org:"مزيج غيد",notes:["حليب بارد","كراميل"],acid:1,body:3,sweet:4,cup:90,desc:"البارد اللي ما يخيّب. شوت دبل فوق حليب بارد وثلج."},
- {s:"cold",n:"كولد برو",d:"منقوع ١٨ ساعة · كولومبيا",p:22,img:"web/iced.jpg",m:"fruit",live:1,org:"كولومبيا ديسكانسو",notes:["كرز","شوكولاتة","ناعم"],acid:2,body:3,sweet:4,cup:90,desc:"ننقعه بارد ١٨ ساعة، فيطلع ناعم وحلو بدون مرارة."},
- {s:"cold",n:"آيس V60",d:"كوستاريكا باراتيلا",p:24,img:"web/iced.jpg",m:"fruit",live:1,org:"كوستاريكا · معالجة عسلية",notes:["خوخ","قصب سكر"],acid:4,body:2,sweet:4,cup:90,desc:"مقطّرة مباشرة على الثلج، تحبس كل العطر والانتعاش."},
- {s:"saudi",n:"دلة قوجي",d:"قهوة سعودية بالهيل · تكفي ٤",p:28,img:"web/saudi.jpg",m:"unique",org:"قوجي · تحميص أشقر",notes:["هيل","زعفران","قرنفل"],acid:2,body:2,sweet:2,cup:55,tag:"ضيافة",desc:"دلة كاملة بالهيل والزعفران، تنقدّم مع تمر سكري فاخر."},
- {s:"saudi",n:"تمر بالسحلب",d:"تمر وسحلب وهيل",p:19,img:"web/saudi.jpg",m:"classic",org:"جديد",notes:["تمر","سحلب","هيل"],acid:1,body:4,sweet:5,cup:85,tag:"جديد",desc:"يلتقي مذاق التمر بغنى السحلب وعبق الهيل.. دفا الشتاء."},
- {s:"sweet",n:"تشيزكيك التمر",d:"بالكراميل المملح",p:26,img:"web/dessert.jpg",m:"classic",org:"يُحضّر يوميًا",notes:["تمر","كراميل","كريمة"],acid:1,body:4,sweet:5,cup:0,desc:"قاعدة بسكويت، كريمة جبن، وطبقة تمر بالكراميل المملح."},
- {s:"sweet",n:"كيكة التمر",d:"دافية مع صوص التوفي",p:22,img:"web/dessert.jpg",m:"classic",org:"يُحضّر يوميًا",notes:["تمر","توفي","قرفة"],acid:1,body:4,sweet:5,cup:0,desc:"كيكة تمر طرية تنقدّم دافية مع صوص التوفي."}
+ {s:"cold",n:"آيس V60",d:"مقطّرة على الثلج",p:24,img:"web/v60.jpg",m:"fruit",org:"كوستاريكا · معالجة عسلية",notes:["خوخ","قصب سكر"],acid:4,body:2,sweet:4,cup:90,desc:"مقطّرة مباشرة على الثلج، تحبس كل العطر والانتعاش."},
+ {s:"cold",n:"مياه غازية",d:"نقية ومنعشة",p:9,img:"web/sparkling.jpg",m:"fruit",org:"من خطوة جمل",notes:["فوّارة","نقية"],acid:1,body:1,sweet:1,cup:0,desc:"مياه غازية بمذاق نقي ومنعش، ترافق قهوتك من الإسبريسو إلى المقطّرة."},
+ {s:"saudi",n:"مجموعة القهوة السعودية",d:"قوجي بالهيل · تكفي ٤",p:28,img:"web/ramadan.jpg",m:"unique",org:"قوجي · تحميص أشقر",notes:["هيل","زعفران","قرنفل"],acid:2,body:2,sweet:2,cup:55,tag:"ضيافة",desc:"تجربة متكاملة تجسّد أصالة الضيافة السعودية بروح خطوة جمل."},
+ {s:"saudi",n:"تمر بالسحلب",d:"تمر وسحلب وهيل",p:19,img:"web/sahlab.jpg",m:"classic",org:"جديد",notes:["تمر","سحلب","هيل"],acid:1,body:4,sweet:5,cup:85,tag:"جديد",desc:"يلتقي مذاق التمر بغنى السحلب وعبق الهيل.. دفا الشتاء."},
+ {s:"saudi",n:"مستخلص التمر",d:"يحلّي قهوتك طبيعيًا",p:12,img:"web/syrup.jpg",m:"classic",org:"تمر طبيعي",notes:["تمر","كراميل"],acid:1,body:2,sweet:5,cup:0,desc:"من خلاصة التمر ودفء طعمه، يحلّي التجربة دون أن يفقدها طابعها."},
+ {s:"sweet",n:"براوني",d:"بقطع الشوكولاتة",p:14,img:"web/brownie.jpg",m:"classic",org:"يُحضّر يوميًا",notes:["شوكولاتة","كاكاو"],acid:1,body:5,sweet:5,cup:0,desc:"براوني غني بقطع الشوكولاتة، نكهة عميقة تكمّل قهوتك."},
+ {s:"sweet",n:"فطيرة التين",d:"بطابع محلي",p:18,img:"web/fig.jpg",m:"classic",org:"يُحضّر يوميًا",notes:["تين","زبدة","عسل"],acid:2,body:3,sweet:4,cup:0,tag:"موسمي",desc:"من نكهة الأرض ودفء الموسم، فطيرة تروي حكاية التين."}
 ];
 
 const $=s=>document.querySelector(s);
