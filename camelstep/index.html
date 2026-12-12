@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>خطوة جمل — المنيو</title>
+<meta name="theme-color" content="#0E2233">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0E2233; --navy2:#13304A; --brand:#1C5C7F; --brand2:#365A7A;
+  --sand:#D9B98A; --sand2:#EBD8B7; --sand3:#F6EEDF; --ink:#F6EEDF; --muted:#A9B8C6;
+  --card:#132C42; --line:rgba(235,216,183,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--navy);color:var(--ink);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+
+/* ---------- journey bar ---------- */
+.journey{position:fixed;inset:0 0 auto 0;height:4px;z-index:60;background:rgba(235,216,183,.12)}
+.journey i{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(90deg,var(--sand),var(--sand2))}
+.journey b{position:absolute;top:-13px;right:0;font-size:20px;transform:scaleX(-1);transition:right .1s linear;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,34,51,.35) 0%,rgba(14,34,51,0) 30%,rgba(14,34,51,.25) 55%,rgba(14,34,51,.92) 86%,var(--navy) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:0 22px 64px;text-align:center}
+.mark{display:inline-flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(18px);animation:up 1.2s .3s cubic-bezier(.2,.7,.2,1) forwards}
+.mark svg{width:74px;height:74px}
+.mark h1{font-size:46px;font-weight:700;letter-spacing:-.5px;line-height:1}
+.mark small{font-size:12px;letter-spacing:6px;color:var(--sand2);font-weight:500}
+.hero p{margin:18px auto 26px;max-width:330px;color:var(--sand3);opacity:0;animation:up 1.2s .7s cubic-bezier(.2,.7,.2,1) forwards;font-weight:300;line-height:1.8}
+.start{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:50px;background:var(--sand2);color:var(--navy);font-weight:600;opacity:0;animation:up 1.2s 1s cubic-bezier(.2,.7,.2,1) forwards;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.start span{display:inline-block;animation:step 1.4s infinite}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* ---------- sticky nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(14,34,51,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 16px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 15px;border-radius:40px;font-size:14px;color:var(--muted);border:1px solid transparent;transition:.3s}
+.tab.on{color:var(--navy);background:var(--sand2);font-weight:600}
+.moods{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;align-items:center}
+.moods::-webkit-scrollbar{display:none}
+.moods em{flex:none;font-style:normal;font-size:12px;color:var(--sand);margin-left:4px}
+.mood{flex:none;font-size:12.5px;padding:6px 12px;border-radius:30px;border:1px solid var(--line);color:var(--sand3);transition:.3s;display:flex;gap:6px;align-items:center}
+.mood.on{border-color:var(--sand);background:rgba(217,185,138,.16)}
+
+/* ---------- sections + footsteps ---------- */
+main{padding:6px 0 40px;position:relative}
+.sec{position:relative;padding:34px 16px 8px}
+.steps{display:flex;justify-content:center;gap:16px;height:46px;margin:0 auto 12px}
+.steps i{width:13px;height:19px;background:var(--sand);opacity:0;border-radius:50% 50% 45% 45%;transform:scale(.4);position:relative}
+.steps i:before,.steps i:after{content:"";position:absolute;top:-5px;width:5px;height:6px;border-radius:50%;background:inherit}
+.steps i:before{right:1px}.steps i:after{left:1px}
+.steps i:nth-child(odd){margin-top:22px}
+.sec.seen .steps i{animation:print .5s forwards}
+.sec.seen .steps i:nth-child(2){animation-delay:.25s}.sec.seen .steps i:nth-child(3){animation-delay:.5s}.sec.seen .steps i:nth-child(4){animation-delay:.75s}
+@keyframes print{60%{opacity:.75;transform:scale(1.15)}to{opacity:.45;transform:scale(1)}}
+.head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.head h2{font-size:26px;font-weight:700}
+.head h2 small{display:block;font-size:12px;color:var(--sand);font-weight:500;letter-spacing:1px;margin-bottom:4px}
+.head span{font-size:12px;color:var(--muted)}
+
+.banner{position:relative;height:190px;border-radius:22px;overflow:hidden;margin-bottom:14px}
+.banner video,.banner img{width:100%;height:100%;object-fit:cover}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,34,51,.85),rgba(14,34,51,0) 60%)}
+.banner p{position:absolute;bottom:14px;right:16px;left:16px;z-index:2;font-size:13.5px;line-height:1.7;color:var(--sand3)}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{position:relative;background:var(--card);border-radius:20px;overflow:hidden;text-align:right;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .4s,filter .4s;opacity:0;transform:translateY(24px)}
+.card.in{opacity:1;transform:none}
+.card.dim{opacity:.28;filter:grayscale(.7)}
+.card:active{transform:scale(.97)}
+.ph{position:relative;aspect-ratio:1/1.05;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.card.in .ph img{animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.08)}}
+.tag{position:absolute;top:10px;right:10px;font-size:10.5px;padding:4px 9px;border-radius:20px;background:rgba(14,34,51,.72);backdrop-filter:blur(6px);color:var(--sand2)}
+.body{padding:11px 12px 13px}
+.body h3{font-size:15.5px;font-weight:600;line-height:1.35}
+.body p{font-size:11.5px;color:var(--muted);margin:4px 0 9px;line-height:1.55;min-height:36px}
+.price{display:flex;align-items:center;justify-content:space-between}
+.price b{font-size:16px;color:var(--sand2);font-weight:700}
+.price b small{font-size:10.5px;font-weight:400;color:var(--muted);margin-right:3px}
+.price i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(217,185,138,.15);color:var(--sand2);font-size:16px}
+
+/* iced: code-made life */
+.live .ph:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);transform:translateX(120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,30%{transform:translateX(120%)}70%,100%{transform:translateX(-120%)}}
+.drops{position:absolute;inset:0;z-index:3;pointer-events:none}
+.drops i{position:absolute;width:3px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 2px rgba(255,255,255,.6);animation:drip 5s linear infinite;opacity:0}
+@keyframes drip{0%{opacity:0;transform:translateY(0)}10%{opacity:.9}80%{opacity:.8}100%{opacity:0;transform:translateY(46px)}}
+.dust{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:18%;width:2px;height:2px;border-radius:50%;background:var(--sand2);opacity:0;animation:dust 6s linear infinite}
+@keyframes dust{0%{opacity:0;transform:translate(0,0)}15%{opacity:.8}100%{opacity:0;transform:translate(-90px,-26px)}}
+
+/* beans strip */
+.take{margin:30px 16px 0;border-radius:24px;overflow:hidden;position:relative;min-height:220px;display:flex;align-items:flex-end}
+.take img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.take:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,34,51,0),rgba(14,34,51,.92) 70%)}
+.take div{position:relative;z-index:2;padding:22px;max-width:70%}
+.take h3{font-size:22px;margin-bottom:6px}
+.take p{font-size:13px;color:var(--sand3);line-height:1.7;margin-bottom:12px}
+.take a{display:inline-block;font-size:13px;padding:8px 16px;border-radius:30px;background:var(--sand2);color:var(--navy);font-weight:600;text-decoration:none}
+
+footer{text-align:center;padding:40px 20px 50px;color:var(--muted);font-size:12px;line-height:2}
+footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
+.note{display:inline-block;margin-top:10px;font-size:10.5px;padding:4px 10px;border:1px dashed var(--line);border-radius:20px}
+
+/* ---------- sheet ---------- */
+.veil{position:fixed;inset:0;background:rgba(5,14,22,.6);opacity:0;pointer-events:none;transition:.4s;z-index:80}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;max-height:92svh;overflow:auto;background:var(--navy2);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.open .veil{opacity:1;pointer-events:auto}
+.open .sheet{transform:none}
+.grab{position:absolute;top:10px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:4px;background:rgba(255,255,255,.35);z-index:3}
+.close{position:absolute;top:16px;left:16px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(14,34,51,.6);backdrop-filter:blur(6px);font-size:18px}
+.media{position:relative;height:300px;overflow:hidden}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.media img{animation:breathe 10s ease-in-out infinite alternate}
+.media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--navy2),rgba(19,48,74,0) 45%)}
+.info{padding:0 20px 34px;margin-top:-34px;position:relative;z-index:2}
+.info .org{font-size:12px;color:var(--sand);letter-spacing:.5px}
+.info h3{font-size:28px;margin:4px 0 8px}
+.info .desc{color:var(--sand3);font-size:14px;line-height:1.85;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.chips span{font-size:12px;padding:6px 11px;border-radius:20px;background:rgba(217,185,138,.12);color:var(--sand2);border:1px solid rgba(217,185,138,.22)}
+.meters{display:grid;gap:12px;margin:18px 0 20px}
+.meter{display:grid;grid-template-columns:62px 1fr 26px;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.meter div{height:7px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter div i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(270deg,var(--sand),var(--sand2));transition:width 1.1s cubic-bezier(.2,.8,.2,1) .35s}
+.meter b{color:var(--sand2);font-weight:600;text-align:left}
+.cupbox{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cup{position:relative;width:46px;height:50px;border:2.5px solid var(--sand2);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;flex:none}
+.cup:after{content:"";position:absolute;left:-12px;top:10px;width:9px;height:18px;border:2.5px solid var(--sand2);border-right:0;border-radius:10px 0 0 10px}
+.cup i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#4a2a14,#8a5530);transition:height 1.6s cubic-bezier(.3,.7,.2,1) .4s}
+.cupbox p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.cupbox p b{display:block;color:var(--sand3);font-size:14px}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding:16px 18px;border-radius:18px;background:var(--sand2);color:var(--navy)}
+.buy b{font-size:22px}
+.buy span{font-size:13px;font-weight:600}
+@media (min-width:760px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  main,.nav .tabs,.nav .moods{max-width:980px;margin-inline:auto}
+  .sheet{max-width:520px;margin-inline:auto;border-radius:28px 28px 0 0}
+  .banner{height:260px}
+  .take{max-width:948px;margin-inline:auto}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.mark,.hero p,.start{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="journey" aria-hidden="true"><i></i><b>🐪</b></div>
+
+<header class="hero">
+  <img class="poster" src="video/hero-poster.jpg" alt="">
+  <video src="video/hero.mp4" poster="video/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero-in">
+    <div class="mark">
+      <svg viewBox="0 0 64 64" fill="#EBD8B7" aria-hidden="true"><g transform="rotate(-14 22 34)"><path d="M14 22c0-6 3-10 7-10s5 4 5 10-1 13-5 13-7-6-7-13z"/><path d="M27 23c0-6 2-10 5-10s5 4 5 10-1 12-4 12-6-5-6-12z" opacity=".9"/><ellipse cx="25" cy="42" rx="9" ry="7"/></g><g transform="rotate(10 46 30)" opacity=".55"><path d="M37 14c0-5 2-8 5-8s4 3 4 8-1 10-4 10-5-4-5-10z"/><path d="M47 15c0-5 2-8 4-8s4 3 4 8-1 9-3 9-5-4-5-9z"/><ellipse cx="46" cy="30" rx="7" ry="5.5"/></g></svg>
+      <h1>خطوة جمل</h1>
+      <small>CAMEL STEP</small>
+    </div>
+    <p>قهوة مختصة نحمّصها بأنفسنا من ٢٠١٤.. كل كوب خطوة في رحلة.</p>
+    <a class="start" href="#menu">ابدأ الرحلة <span>↓</span></a>
+  </div>
+</header>
+
+<nav class="nav" id="menu">
+  <div class="tabs" id="tabs"></div>
+  <div class="moods" id="moods"><em>وش مزاجك؟</em></div>
+</nav>
+
+<main id="main"></main>
+
+<section class="take">
+  <img src="web/beans.jpg" alt="حبوب قهوة محمّصة" loading="lazy">
+  <div>
+    <h3>خذ رحلتك معك</h3>
+    <p>كل المحاصيل اللي تذوقتها هنا متوفرة حبوب أو مطحونة، محمّصة في محمصتنا بالرياض.</p>
+    <a href="https://camelstep.com" target="_blank" rel="noopener">تسوّق القهوة ←</a>
+  </div>
+</section>
+
+<footer>
+  <b>خطوة جمل</b>
+  فروعنا: الرياض · الدمام · المدينة المنورة<br>
+  يوميًا من ٦ الصبح إلى ١٢ الليل
+  <div class="note">نموذج تجريبي — الأسعار والأوقات للعرض فقط · تصميم MENOVA</div>
+</footer>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <span class="grab"></span>
+  <button class="close" id="close" aria-label="إغلاق">✕</button>
+  <div class="media" id="media"></div>
+  <div class="info" id="info"></div>
+</div>
+
+<script>
+const MOODS={classic:"كلاسيكية وحلوة",fruit:"فاكهية ومنعشة",floral:"عطرية وخفيفة",unique:"فريدة ومعقدة"};
+const MOOD_ICON={classic:"🍫",fruit:"🍊",floral:"🌸",unique:"✨"};
+const SECTIONS=[
+ {id:"espresso",tab:"إسبريسو",title:"الإسبريسو",en:"ESPRESSO BAR",note:"مزيج غيد — توليفتنا اليومية",banner:{img:"web/latte.jpg",text:"من مزيج غيد: شوكولاتة داكنة، كراميل، وقوام مخملي مع الحليب."}},
+ {id:"filter",tab:"مقطّرة",title:"القهوة المقطّرة",en:"SLOW BAR",note:"محاصيل مختارة",banner:{video:"video/v60-wide.mp4",poster:"web/v60.jpg",text:"نحضّرها على مهل بالـ V60، عشان تطلع كل إيحاءات المحصول."}},
+ {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض"},
+ {id:"saudi",tab:"سعودية",title:"القهوة السعودية",en:"SAUDI COFFEE",note:"بالهيل والزعفران",banner:{img:"web/saudi.jpg",text:"قوجي محمّصة شقراء، تنقدّم بالدلة مع التمر."}},
+ {id:"sweet",tab:"حلا",title:"الحلا",en:"SWEETS",note:"يرافق قهوتك"}
+];
+const ITEMS=[
+ {s:"espresso",n:"إسبريسو",d:"شوت مركّز بكريما ذهبية",p:14,img:"web/espresso.jpg",m:"classic",org:"مزيج غيد · برازيل وكولومبيا",notes:["شوكولاتة داكنة","كراميل","مكسرات"],acid:2,body:4,sweet:3,cup:30,desc:"قلب البار. ٢٠ جرام بن، ٢٨ ثانية، وكريما ذهبية تقول لك إن الاستخلاص مضبوط."},
+ {s:"espresso",n:"كورتادو",d:"إسبريسو مع حليب مخملي قليل",p:16,img:"web/espresso.jpg",m:"classic",org:"مزيج غيد",notes:["كاكاو","سكر بني"],acid:2,body:4,sweet:4,cup:45,desc:"توازن مثالي بين قوة الإسبريسو ونعومة الحليب، بكمية صغيرة."},
+ {s:"espresso",n:"فلات وايت",d:"دبل شوت وحليب ناعم",p:18,img:"web/latte.jpg",m:"classic",org:"مزيج غيد",notes:["حليب مخملي","كراميل","بندق"],acid:2,body:4,sweet:4,cup:65,desc:"دبل ريستريتو مع طبقة حليب رقيقة، تحس بالقهوة في كل رشفة."},
+ {s:"espresso",n:"لاتيه",d:"الكلاسيكي مع رسمة الحليب",p:19,img:"web/latte.jpg",m:"classic",org:"مزيج غيد",notes:["حليب","شوكولاتة بالحليب"],acid:1,body:3,sweet:4,cup:85,desc:"لاتيه ناعم بطبقة رغوة خفيفة ورسمة بيد باريستا خطوة جمل."},
+ {s:"espresso",n:"سبانش لاتيه",d:"لاتيه بالحليب المكثف",p:21,img:"web/latte.jpg",m:"classic",org:"مزيج غيد",notes:["حليب مكثف","توفي"],acid:1,body:4,sweet:5,cup:85,tag:"الأكثر طلبًا",desc:"حلاوة الحليب المكثف مع شوت مركّز.. المفضل عند ضيوفنا."},
+ {s:"filter",n:"إثيوبيا أناسورا",d:"V60 · زهور وبرغموت",p:24,img:"web/v60.jpg",vid:"video/v60-close.mp4",m:"floral",org:"إثيوبيا · معالجة مغسولة",notes:["ياسمين","برغموت","شاي أسود"],acid:4,body:2,sweet:3,cup:75,desc:"كوب خفيف وشفاف، مثل الشاي، بعطر الياسمين ولمسة حمضيات."},
+ {s:"filter",n:"كينيا قيتيتو",d:"V60 · كشمش وجريب فروت",p:24,img:"web/v60.jpg",vid:"video/v60-close.mp4",m:"fruit",org:"كينيا · معالجة مغسولة",notes:["كشمش أسود","جريب فروت","طماطم حلوة"],acid:5,body:3,sweet:3,cup:75,desc:"حموضة حيوية وفاكهة داكنة.. كوب يصحّيك."},
+ {s:"filter",n:"رواندا نيورا",d:"V60 · توتيات وعسل",p:24,img:"web/v60.jpg",vid:"video/v60-close.mp4",m:"fruit",org:"رواندا · معالجة مجففة",notes:["فراولة","عسل","تمر هندي"],acid:4,body:3,sweet:4,cup:75,desc:"حلاوة التوتيات مع قوام عسلي ناعم."},
+ {s:"filter",n:"اليمن سيلة",d:"V60 · محصول مميز",p:38,img:"web/v60.jpg",vid:"video/v60-close.mp4",m:"unique",org:"اليمن · معالجة مجففة",notes:["فواكه مجففة","توابل","نبيذ"],acid:3,body:4,sweet:4,cup:75,tag:"محصول مميز",desc:"من مدرجات اليمن.. كوب معقّد بطبقات من الفواكه المجففة والتوابل."},
+ {s:"cold",n:"آيس لاتيه",d:"إسبريسو وحليب بارد على الثلج",p:20,img:"web/iced.jpg",m:"classic",live:1,org:"مزيج غيد",notes:["حليب بارد","كراميل"],acid:1,body:3,sweet:4,cup:90,desc:"البارد اللي ما يخيّب. شوت دبل فوق حليب بارد وثلج."},
+ {s:"cold",n:"كولد برو",d:"منقوع ١٨ ساعة · كولومبيا",p:22,img:"web/iced.jpg",m:"fruit",live:1,org:"كولومبيا ديسكانسو",notes:["كرز","شوكولاتة","ناعم"],acid:2,body:3,sweet:4,cup:90,desc:"ننقعه بارد ١٨ ساعة، فيطلع ناعم وحلو بدون مرارة."},
+ {s:"cold",n:"آيس V60",d:"كوستاريكا باراتيلا",p:24,img:"web/iced.jpg",m:"fruit",live:1,org:"كوستاريكا · معالجة عسلية",notes:["خوخ","قصب سكر"],acid:4,body:2,sweet:4,cup:90,desc:"مقطّرة مباشرة على الثلج، تحبس كل العطر والانتعاش."},
+ {s:"saudi",n:"دلة قوجي",d:"قهوة سعودية بالهيل · تكفي ٤",p:28,img:"web/saudi.jpg",m:"unique",org:"قوجي · تحميص أشقر",notes:["هيل","زعفران","قرنفل"],acid:2,body:2,sweet:2,cup:55,tag:"ضيافة",desc:"دلة كاملة بالهيل والزعفران، تنقدّم مع تمر سكري فاخر."},
+ {s:"saudi",n:"تمر بالسحلب",d:"تمر وسحلب وهيل",p:19,img:"web/saudi.jpg",m:"classic",org:"جديد",notes:["تمر","سحلب","هيل"],acid:1,body:4,sweet:5,cup:85,tag:"جديد",desc:"يلتقي مذاق التمر بغنى السحلب وعبق الهيل.. دفا الشتاء."},
+ {s:"sweet",n:"تشيزكيك التمر",d:"بالكراميل المملح",p:26,img:"web/dessert.jpg",m:"classic",org:"يُحضّر يوميًا",notes:["تمر","كراميل","كريمة"],acid:1,body:4,sweet:5,cup:0,desc:"قاعدة بسكويت، كريمة جبن، وطبقة تمر بالكراميل المملح."},
+ {s:"sweet",n:"كيكة التمر",d:"دافية مع صوص التوفي",p:22,img:"web/dessert.jpg",m:"classic",org:"يُحضّر يوميًا",notes:["تمر","توفي","قرفة"],acid:1,body:4,sweet:5,cup:0,desc:"كيكة تمر طرية تنقدّم دافية مع صوص التوفي."}
+];
+
+const $=s=>document.querySelector(s);
+const main=$("#main"),tabs=$("#tabs"),moods=$("#moods");
+let mood=null;
+
+SECTIONS.forEach((s,i)=>{
+  const t=document.createElement("button");t.className="tab"+(i?"":" on");t.textContent=s.tab;t.dataset.id=s.id;
+  t.onclick=()=>{const el=document.getElementById(s.id);window.scrollTo({top:el.offsetTop-$(".nav").offsetHeight+40,behavior:"smooth"})};
+  tabs.appendChild(t);
+  const sec=document.createElement("section");sec.className="sec";sec.id=s.id;
+  let b="";
+  if(s.banner){b=`<div class="banner">${s.banner.video?`<video src="${s.banner.video}" poster="${s.banner.poster}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${s.banner.img}" alt="" loading="lazy">`}<p>${s.banner.text}</p></div>`}
+  sec.innerHTML=`<div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="head"><h2><small>${s.en}</small>${s.title}</h2><span>${s.note}</span></div>${b}<div class="grid"></div>`;
+  const g=sec.querySelector(".grid");
+  ITEMS.filter(x=>x.s===s.id).forEach(x=>{
+    const c=document.createElement("button");c.className="card"+(x.live?" live":"");c.dataset.m=x.m;
+    c.innerHTML=`<div class="ph"><img src="${x.img}" alt="${x.n}" loading="lazy">${x.tag?`<span class="tag">${x.tag}</span>`:""}${x.live?liveFx():""}</div>
+    <div class="body"><h3>${x.n}</h3><p>${x.d}</p><div class="price"><b>${x.p}<small>ر.س</small></b><i>+</i></div></div>`;
+    c.onclick=()=>openSheet(x);g.appendChild(c);
+  });
+  main.appendChild(sec);
+});
+Object.entries(MOODS).forEach(([k,v])=>{
+  const m=document.createElement("button");m.className="mood";m.innerHTML=`<span>${MOOD_ICON[k]}</span>${v}`;
+  m.onclick=()=>{mood=mood===k?null:k;document.querySelectorAll(".mood").forEach(e=>e.classList.toggle("on",e===m&&mood));
+    document.querySelectorAll(".card").forEach(c=>c.classList.toggle("dim",!!mood&&c.dataset.m!==mood))};
+  moods.appendChild(m);
+});
+function liveFx(){
+  let d='<span class="drops">';for(let i=0;i<5;i++)d+=`<i style="right:${34+Math.random()*30}%;top:${30+Math.random()*25}%;animation-delay:${(i*1.1).toFixed(1)}s"></i>`;
+  d+='</span><span class="dust">';for(let i=0;i<8;i++)d+=`<i style="right:${Math.random()*60}%;animation-delay:${(i*.75).toFixed(2)}s"></i>`;return d+"</span>";
+}
+
+/* reveal + footsteps + active tab */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.classList.contains("sec")?"seen":"in");io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll(".sec,.card").forEach((el,i)=>{if(el.classList.contains("card"))el.style.transitionDelay=(i%2)*90+"ms";io.observe(el)});
+const bar=$(".journey i"),camel=$(".journey b");
+function onScroll(){
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  bar.style.width=(p*100)+"%";camel.style.right=`calc(${p*100}% - 12px)`;
+  let cur=SECTIONS[0].id;SECTIONS.forEach(s=>{const el=document.getElementById(s.id);if(el.getBoundingClientRect().top<180)cur=s.id});
+  document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.id===cur;if(on&&!t.classList.contains("on"))t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});t.classList.toggle("on",on)});
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* sheet */
+function openSheet(x){
+  $("#media").innerHTML=x.vid?`<video src="${x.vid}" poster="${x.img}" autoplay muted loop playsinline></video>`:`<img src="${x.img}" alt="">`;
+  const meter=(l,v)=>`<div class="meter"><span>${l}</span><div><i data-w="${v*20}"></i></div><b>${v}/5</b></div>`;
+  $("#info").innerHTML=`<div class="org">${x.org}</div><h3>${x.n}</h3><p class="desc">${x.desc}</p>
+   <div class="chips">${x.notes.map(n=>`<span>${n}</span>`).join("")}<span>${MOOD_ICON[x.m]} ${MOODS[x.m]}</span></div>
+   ${x.s==="sweet"?"":`<div class="meters">${meter("الحموضة",x.acid)}${meter("القوام",x.body)}${meter("الحلاوة",x.sweet)}</div>
+   <div class="cupbox"><div class="cup"><i data-h="${x.cup}"></i></div><p><b>حجم الكوب</b>${x.cup<40?"صغير ومركّز":x.cup<70?"وسط":"كبير"} · يتحضّر خلال ${x.s==="filter"?"٤ دقايق":"دقيقتين"}</p></div>`}
+   <div class="buy"><span>اطلب من الباريستا</span><b>${x.p} ر.س</b></div>`;
+  document.body.classList.add("open");$("#sheet").scrollTop=0;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll(".meter i").forEach(i=>i.style.width=i.dataset.w+"%");
+    const c=document.querySelector(".cup i");if(c)c.style.height=c.dataset.h+"%";
+  }));
+}
+function closeSheet(){document.body.classList.remove("open");setTimeout(()=>{const v=$("#media video");if(v)v.pause()},500)}
+$("#close").onclick=closeSheet;$("#veil").onclick=closeSheet;
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+</script>
+</body>
+</html>
