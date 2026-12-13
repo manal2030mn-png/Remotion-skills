@@ -150,7 +150,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hero .logo{border-width:3px}
 @media(min-width:900px){.hero .ttl{font-size:130px}.htop .sub{font-size:24px}}
 
-.duck{display:none}
+.duck{position:absolute;right:-5%;bottom:54px;height:18svh;width:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
+@media(max-width:899px){.media{transform:translateX(-65%)}}
 @media(min-width:900px){
   .duck{display:block;position:absolute;right:1.5%;bottom:56px;height:min(56svh,27vw);width:auto;z-index:1;opacity:.95;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.18))}
   .htop{right:auto;left:41%;width:30%}
@@ -271,7 +272,7 @@ vid.querySelector("source:last-child").addEventListener("error",()=>vid.remove()
 function prog(){const r=hero.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
 function frame(){const p=prog();
  if(ok&&vid.duration){const t=Math.min(vid.duration-.05,p*1.15*vid.duration);cur+=(t-cur)*.18;if(Math.abs(vid.currentTime-cur)>.02)vid.currentTime=cur}
- else pic.style.transform=`translateX(-50%) scale(${1+p*.06})`;
+ else pic.style.transform=`translateX(${innerWidth>=900?-50:-65}%) scale(${1+p*.06})`;
  $("#htop").style.opacity=innerWidth>=900?1:p>.8?Math.max(0,1-(p-.8)/.12):1;
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame)})();
