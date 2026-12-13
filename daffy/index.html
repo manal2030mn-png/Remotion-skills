@@ -97,7 +97,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .sheet p{color:var(--mut);font-size:14px;line-height:1.8;margin-top:10px}
 .combo{display:flex;gap:8px;margin-top:14px}
 .combo span{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;font-size:12px;color:var(--txt)}
-.combo span em{display:block;font-style:normal;font-size:22px;margin-bottom:2px}
+.combo span em{display:none}
 .sheet .buy{display:flex;align-items:center;justify-content:space-between;margin-top:18px;background:var(--lime);color:var(--ink);border-radius:20px;padding:12px 12px 12px 18px}
 .sheet .buy b{font-family:"Lalezar";font-weight:400;font-size:30px}
 .sheet .buy b small{font-family:"IBM Plex Sans Arabic";font-size:12px;margin-right:4px}
@@ -144,6 +144,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .hint{left:auto;right:calc(6% + 22% );transform:translateX(50%);bottom:90px}
   .media{left:1%;margin-left:0;bottom:auto;top:calc(50% - 17vw);width:60%;-webkit-mask-image:linear-gradient(to left,transparent,#000 24%),linear-gradient(transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,transparent,#000 24%),linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 }
+
+.ttl{font-family:"Lalezar";font-weight:400;font-size:66px;line-height:1;color:var(--ink);margin-top:14px;letter-spacing:.5px}
+.htop .sub{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:17px;margin-top:8px;color:rgba(11,11,11,.75)}
+.hero .logo{border-width:3px}
+@media(min-width:900px){.ttl{font-size:120px}.htop .sub{font-size:24px}}
 </style>
 </head>
 <body>
@@ -155,10 +160,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <video class="media" id="hv" muted playsinline preload="auto"><source src="video/hero.webm" type="video/webm; codecs=vp9"><source src="video/hero.mp4" type="video/mp4"></video>
   <div class="htop" id="htop">
     <div class="logo"><img src="img/logo.jpg" alt="Daffy Duck"></div>
-    <div class="cheese" id="cheese"><h1>دافي داك</h1></div>
-    <div class="sub">غيّرنا مفهوم البرقر 🔥</div>
+    <h1 class="ttl">دافي داك</h1>
+    <div class="sub">غيّرنا مفهوم البرقر</div>
   </div>
-  <div class="hint" id="hint">انزل وشوف وش داخله <b>👇</b></div>
   <div class="marquee"><div class="disp" id="mq"></div></div>
  </div>
 </header>
@@ -167,13 +171,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <main id="main"></main>
 
 <footer class="foot">
-  <h4 class="disp">جوعان؟ 🍔</h4>
+  <h4 class="disp">جوعان؟</h4>
   <p>اطلب الحين واستلم طلبك سخن</p>
   <div class="soc"><a href="#" onclick="return false">اطلب أونلاين</a><a href="#" onclick="return false">واتساب</a><a href="#" onclick="return false">الموقع على الخريطة</a></div>
   <span class="note">نموذج تجريبي من MENOVA</span>
 </footer>
 
-<button class="fab" id="fab">🛒 اطلب الآن</button>
+<button class="fab" id="fab">اطلب الآن</button>
 <div class="veil" id="veil"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true">
   <button class="x" id="x" aria-label="إغلاق">✕</button>
@@ -189,12 +193,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 <script>
 const SECS=[
- {id:"beef",tab:"🥩 لحم",t:"وجبات",em:"اللحم",note:"لحم طازج يوميًا",banner:"img/i1.jpg"},
- {id:"chicken",tab:"🍗 دجاج",t:"وجبات",em:"الدجاج",note:"مشوي أو كريسبي",banner:"img/i10.jpg"},
- {id:"fries",tab:"🍟 بطاطس",t:"بطاطس",em:"دافي داك",note:"الأكثر طلبًا",banner:"img/i19.jpg"},
- {id:"sides",tab:"🥟 جانبية",t:"أطباق",em:"جانبية",note:"تكمّل وجبتك",banner:null},
- {id:"sauce",tab:"🥫 صوصات",t:"صوصات",em:"دافي داك",note:"٢ ريال للصوص",banner:null},
- {id:"box",tab:"📦 بوكسات",t:"بوكسات",em:"العائلة",note:"للجمعات والطلعات",banner:null}
+ {id:"beef",tab:"لحم",t:"وجبات",em:"اللحم",note:"لحم طازج يوميًا",banner:"img/i1.jpg"},
+ {id:"chicken",tab:"دجاج",t:"وجبات",em:"الدجاج",note:"مشوي أو كريسبي",banner:"img/i10.jpg"},
+ {id:"fries",tab:"بطاطس",t:"بطاطس",em:"دافي داك",note:"الأكثر طلبًا",banner:"img/i19.jpg"},
+ {id:"sides",tab:"جانبية",t:"أطباق",em:"جانبية",note:"تكمّل وجبتك",banner:null},
+ {id:"sauce",tab:"صوصات",t:"صوصات",em:"دافي داك",note:"٢ ريال للصوص",banner:null},
+ {id:"box",tab:"بوكسات",t:"بوكسات",em:"العائلة",note:"للجمعات والطلعات",banner:null}
 ];
 const MEAL="ساندويتش + بطاطس + مشروب";
 const IT=[
@@ -215,9 +219,9 @@ const IT=[
  ["box","بوكس ٦ برقر كلاسيك لحم",89,33,"box"],["box","بوكس ٦ برقر كلاسيك دجاج",79,34,"box"]
 ];
 const DESC={meal:"وجبة دافي داك كاملة، تجيك سخنة ومشبعة: "+MEAL+".",kids:"وجبة على قد الصغار، فيها كل اللي يحبونه.",fries:"بطاطس دافي داك الذهبية، بإضافات تخليها وجبة لحالها.",side:"قطع مقرمشة تجيك مع صوص دافي داك.",sauce:"صوص من صوصات دافي داك الخاصة، يضيف لوجبتك نكهة ثانية.",box:"بوكس الجمعات: ٦ برقر + ٣ بطاطس + ٣ صوص، يكفي الشلة كلها."};
-const COMBO={meal:[["🍔","ساندويتش"],["🍟","بطاطس"],["🥤","مشروب"]],kids:[["🍔","ساندويتش"],["🍟","بطاطس"],["🧃","عصير"]],box:[["🍔","٦ برقر"],["🍟","٣ بطاطس"],["🥫","٣ صوص"]]};
+const COMBO={meal:[["","ساندويتش"],["","بطاطس"],["","مشروب"]],kids:[["","ساندويتش"],["","بطاطس"],["","عصير"]],box:[["","٦ برقر"],["","٣ بطاطس"],["","٣ صوص"]]};
 const $=s=>document.querySelector(s);
-$("#mq").textContent=" DAFFY DUCK ✦ دافي داك ✦ غيرنا مفهوم البرقر ✦ ".repeat(6);
+$("#mq").textContent=" DAFFY DUCK  •  دافي داك  •  غيّرنا مفهوم البرقر  • ".repeat(6);
 const tabs=$("#tabs"),main=$("#main");
 function go(id){const el=document.getElementById(id);scrollTo({top:el.getBoundingClientRect().top+scrollY-$(".nav").offsetHeight-4,behavior:"smooth"})}
 SECS.forEach((s,i)=>{
@@ -227,7 +231,7 @@ SECS.forEach((s,i)=>{
   const g=sec.lastElementChild;
   IT.filter(x=>x[0]===s.id).forEach(x=>{
     const c=document.createElement("button");c.className="card"+(x[0]==="box"?" wide":"");
-    c.innerHTML=`${x[5]?'<span class="badge">🔥 الأكثر مبيعًا</span>':""}<div class="ph"><img src="img/i${x[3]}.jpg" alt="${x[1]}" loading="lazy"></div><div class="bd"><h3>${x[1]}</h3><div class="pr"><b>${x[2]}<small>ر.س</small></b><i>+</i></div></div>`;
+    c.innerHTML=`${x[5]?'<span class="badge">الأكثر مبيعًا</span>':""}<div class="ph"><img src="img/i${x[3]}.jpg" alt="${x[1]}" loading="lazy"></div><div class="bd"><h3>${x[1]}</h3><div class="pr"><b>${x[2]}<small>ر.س</small></b><i>+</i></div></div>`;
     c.onclick=()=>openSheet(x);g.appendChild(c);
   });
   main.appendChild(sec);
@@ -242,7 +246,7 @@ function onScroll(){
 addEventListener("scroll",onScroll,{passive:true});
 function openSheet(x){
   $("#sImg").src=`img/i${x[3]}.jpg`;$("#sName").textContent=x[1];
-  $("#sTag").textContent=x[5]?"🔥 الأكثر مبيعًا":({meal:"وجبة",kids:"للأطفال",fries:"بطاطس",side:"جانبي",sauce:"صوص",box:"بوكس عائلي"})[x[4]];
+  $("#sTag").textContent=x[5]?"الأكثر مبيعًا":({meal:"وجبة",kids:"للأطفال",fries:"بطاطس",side:"جانبي",sauce:"صوص",box:"بوكس عائلي"})[x[4]];
   $("#sDesc").textContent=DESC[x[4]];
   $("#sCombo").innerHTML=(COMBO[x[4]]||[]).map(c=>`<span><em>${c[0]}</em>${c[1]}</span>`).join("");
   $("#sPrice").innerHTML=`${x[2]}<small>ر.س</small>`;
@@ -251,8 +255,6 @@ function openSheet(x){
 function closeSheet(){document.body.classList.remove("open")}
 $("#x").onclick=closeSheet;$("#veil").onclick=closeSheet;
 
-/* ===== cheese drips ===== */
-(function(){const c=$("#cheese");const n=innerWidth>=900?9:7;for(let i=0;i<n;i++){const d=document.createElement("i");const w=6+Math.random()*7;d.style.cssText=`left:${8+i*(84/(n-1))+(Math.random()*6-3)}%;--w:${w}px;--h:${18+Math.random()*(innerWidth>=900?60:40)}px;--d:${2.6+Math.random()*2.4}s;--dl:${.6+Math.random()*2}s`;c.appendChild(d)}})();
 /* ===== scroll hero ===== */
 (function(){
 const hero=$("#hero"),vid=$("#hv"),pic=$("#hpic");let ok=false,cur=0;
@@ -263,7 +265,6 @@ function frame(){const p=prog();
  if(ok&&vid.duration){const t=Math.min(vid.duration-.05,p*1.15*vid.duration);cur+=(t-cur)*.18;if(Math.abs(vid.currentTime-cur)>.02)vid.currentTime=cur}
  else pic.style.transform=`scale(${1+p*.14}) translateY(${-p*3}%)`;
  $("#htop").style.opacity=innerWidth>=900?1:p>.8?Math.max(0,1-(p-.8)/.12):1;
- $("#hint").style.opacity=p>.04?0:1;
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame)})();
 </script>
