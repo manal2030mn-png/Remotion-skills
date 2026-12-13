@@ -1,0 +1,190 @@
+{
+"secs": [
+"وجبات اللحم",
+"وجبات الدجاج",
+"بطاطس دافي داك",
+"صوصات",
+"المنيـو باركود",
+"اطباق جانبية",
+"بوكسات العائله"
+],
+"items": [
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/jltmxzf8kytuiaawgjdk?_a=ATADJAA0",
+"n": "وجبة كلاسيك لحم",
+"p": "18.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/ux7evcmwclilpzjzz7es?_a=ATADJAA0",
+"n": "وجبة كلاسيك لحم دبل",
+"p": "26.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/wbqvc7hkjii5bucf5n7x?_a=ATADJAA0",
+"n": "وجبة جوسي الحم",
+"p": "17.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/nyjrggrjx6xjn4ns70ig?_a=ATADJAA0",
+"n": "وجبة جوسي اللحم الدبل",
+"p": "22.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/psaszv8tf2czmtpgkbn2?_a=ATADJAA0",
+"n": "وجبة عربي الحم",
+"p": "18.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/shjfacdjjrzewgogihxl?_a=ATADJAA0",
+"n": "وجبة عربي اللحم الدبل",
+"p": "24.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/dq1ikkjw5hibiymjlg17?_a=ATADJAA0",
+"n": "وجبة اطفال برقر لحم",
+"p": "12.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/vzl5pc5jqhlmr4agljij?_a=ATADJAA0",
+"n": "وجبة كلاسيك الدجاج المشوي",
+"p": "17.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/udjjy51kuk0enrea6oku?_a=ATADJAA0",
+"n": "وجبة كلاسيك الدجاج الدبل المشوي",
+"p": "24.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/apxxrsdlrqgnsjyysm6k?_a=ATADJAA0",
+"n": "وجبة كريسبي الدجاج المقرمش",
+"p": "18.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/daclrjv3aourrhybwlj0?_a=ATADJAA0",
+"n": "وجبة كريسبي الدجاج الدبل",
+"p": "22.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/d7hs4ul0yvahqtcaigid?_a=ATADJAA0",
+"n": "وجبة جوسي الدجاج المشوي بخبز البطاطس",
+"p": "15.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/vfbqjkgdvvvry0dfqhuf?_a=ATADJAA0",
+"n": "وجبة جوسي الدجاج الدبل المشوي مع خبز البطاطس",
+"p": "19.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/lkcrmcgmlvmk56q9ccjt?_a=ATADJAA0",
+"n": "وجبة عربي الدجاج المشوي",
+"p": "17.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/zy8atjrzpkeovliq9wiq?_a=ATADJAA0",
+"n": "وجبة عربي الدجاج المشوي الدبل",
+"p": "22.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/kiwvst9szlzfjc65um7o?_a=ATADJAA0",
+"n": "وجبة اطفال برقر دجاج",
+"p": "11.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/fpglwssez1b4imbmpx1i?_a=ATADJAA0",
+"n": "وجبة نقتس الدجاج للاطفال",
+"p": "11.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/fmjxnbij561icmc4ogit?_a=ATADJAA0",
+"n": "وجبه فاهيتا الدجاج",
+"p": "16.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/pmudnvxahi3smmvgbk3v?_a=ATADJAA0",
+"n": "وجبه تندوري الدجاج",
+"p": "16.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/gl9jag2qw1khetouonzo?_a=ATADJAA0",
+"n": "بطاطس الراهي باللحم - الاكثر مبيعاً",
+"p": "14.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/i2m6573zfattc4xun2gm?_a=ATADJAA0",
+"n": "بطاطس الراهي بالدجاج الكريسبي",
+"p": "13.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/pwwprfbeaj9tbshard3g?_a=ATADJAA0",
+"n": "بطاطس دافي داك بالجبن الشدر",
+"p": "9.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/sqyylj2t8f1xrknzwbbj?_a=ATADJAA0",
+"n": "سوبر دافي داك",
+"p": "2"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/ytsttucxkudiwmpkccvt?_a=ATADJAA0",
+"n": "سبايسي دافي داك",
+"p": "2"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/dsknpbhfw8qurkkxrtrf?_a=ATADJAA0",
+"n": "دافي داك ثوم",
+"p": "2"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/kehby0jpxulk0vwepjqb?_a=ATADJAA0",
+"n": "دافي داك صوص",
+"p": "2"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/ggdogvryembi7klghgk6?_a=ATADJAA0",
+"n": "هلابينو",
+"p": "2"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/zeunsz5lr7a8cykptehs?_a=ATADJAA0",
+"n": "جبنة الشدر الطبيعي",
+"p": "2"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/vwskyphzcjzdbal0ctdg?_a=ATADJAA0",
+"n": "امسح الباركود بالـكاميرا"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/dk2zxpn9l4flgshkbbsf?_a=ATADJAA0",
+"n": "واتس اب -"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/dnqhubcgqb7upjkwoacz?_a=ATADJAA0",
+"n": "سيبرنق رول من 4 قطـع مع صوص",
+"p": "9.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/dvd3xnnk6bbumnfg49qv?_a=ATADJAA0",
+"n": "سمبوسة دافي داك 4 قطع مع صوص",
+"p": "9.75"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/uhfvmsfzwe5u5mbixsle?_a=ATADJAA0",
+"n": "رقم الجوال"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/dkddxkzai2h6mhtmgdtp?_a=ATADJAA0",
+"n": "بوكس 6 برقر كلاسيك لحم 3 بطاطس 3 صوص",
+"p": "89"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/xbczdymwg2d0qoohgqcy?_a=ATADJAA0",
+"n": "بوكس كلاسيك الدجاج 6 برقر و3 بطاطس و3 صوص",
+"p": "79"
+},
+{
+"img": "https://res.cloudinary.com/foodleeio/image/upload/c_limit,h_1000,w_1000/f_auto/v1/menu-itmes/yoxkmxrpuvraqcskpw6z?_a=ATADJAA0",
+"n": "بوكس كلاسيك اللحم",
+"p": "89"
+}
+]
+}
