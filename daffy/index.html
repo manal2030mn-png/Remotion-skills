@@ -149,6 +149,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .htop .sub{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:17px;margin-top:8px;color:rgba(11,11,11,.75)}
 .hero .logo{border-width:3px}
 @media(min-width:900px){.hero .ttl{font-size:130px}.htop .sub{font-size:24px}}
+
+.duck{display:none}
+@media(min-width:900px){
+  .duck{display:block;position:absolute;right:1.5%;bottom:56px;height:min(56svh,27vw);width:auto;z-index:1;opacity:.95;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.18))}
+  .htop{right:auto;left:41%;width:30%}
+  .hero .ttl{font-size:clamp(84px,8.2vw,130px);white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -163,6 +170,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <h1 class="ttl">دافي داك</h1>
     <div class="sub">غيّرنا مفهوم البرقر</div>
   </div>
+  <img class="duck" src="img/duck.png" alt="">
   <div class="marquee"><div class="disp" id="mq"></div></div>
  </div>
 </header>
