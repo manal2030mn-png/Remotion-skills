@@ -299,8 +299,8 @@ $("#pv").onclick=()=>rail.scrollBy({left:240,behavior:"smooth"});
 const hv=$("#hv"),showV=()=>{$("#vis").classList.add("has-video");hv.play().catch(()=>{})};if(hv.readyState>=2)showV();else hv.addEventListener("loadeddata",showV);hv.addEventListener("ended",()=>{$("#vis").classList.add("done");built=true;tt=hv.duration});
 /* scroll up = burger closes (reverse), scroll down = builds again */
 let built=false,tt=0,lastY=0,idle=0,rebuild=false;const heroEl=$("#hero");
-addEventListener("scroll",()=>{const H=heroEl.offsetHeight,cy=Math.min(scrollY,H),dy=cy-lastY;lastY=cy;if(!built||!dy)return;
- const d=hv.duration||5;tt=Math.max(0,Math.min(d,tt+dy*d/(H*.85)));rebuild=false;
+addEventListener("scroll",()=>{const H=heroEl.offsetHeight*.6,cy=Math.min(scrollY,H),dy=cy-lastY;lastY=cy;if(!built||!dy)return;
+ const d=hv.duration||5;tt=Math.max(0,Math.min(d,tt+dy*d/H));rebuild=false;
  },{passive:true});
 (function loop(){if(built){const d=hv.duration||5;
  if(rebuild){tt=Math.min(d,tt+1/60);if(tt>=d)rebuild=false}
