@@ -296,7 +296,18 @@ const rail=$("#rail");
 $("#nx").onclick=()=>rail.scrollBy({left:-240,behavior:"smooth"});
 $("#pv").onclick=()=>rail.scrollBy({left:240,behavior:"smooth"});
 /* video drop-in */
-const hv=$("#hv"),showV=()=>{$("#vis").classList.add("has-video");hv.play().catch(()=>{})};if(hv.readyState>=2)showV();else hv.addEventListener("loadeddata",showV);hv.addEventListener("ended",()=>$("#vis").classList.add("done"));
+const hv=$("#hv"),showV=()=>{$("#vis").classList.add("has-video");hv.play().catch(()=>{})};if(hv.readyState>=2)showV();else hv.addEventListener("loadeddata",showV);hv.addEventListener("ended",()=>{$("#vis").classList.add("done");built=true;tt=hv.duration});
+/* scroll up = burger reverses, stop at top = rebuilds */
+let built=false,tt=0,lastY=0,idle=0,rebuild=false;const heroEl=$("#hero");
+addEventListener("scroll",()=>{const H=heroEl.offsetHeight,cy=Math.min(scrollY,H),dy=cy-lastY;lastY=cy;if(!built||!dy)return;
+ const d=hv.duration||5;tt=Math.max(0,Math.min(d,tt+dy*d/(H*.85)));rebuild=false;
+ clearTimeout(idle);idle=setTimeout(()=>{if(scrollY<heroEl.offsetHeight*.5)rebuild=true},650)},{passive:true});
+(function loop(){if(built){const d=hv.duration||5;
+ if(rebuild){tt=Math.min(d,tt+1/60);if(tt>=d)rebuild=false}
+ if(!hv.paused)hv.pause();
+ const diff=tt-hv.currentTime;if(Math.abs(diff)>.02&&!hv.seeking)hv.currentTime=hv.currentTime+diff*(rebuild?1:.35);
+ $("#vis").classList.toggle("done",tt>d-.08)}
+ requestAnimationFrame(loop)})();
 /* embers */
 (function(){const c=$("#embers"),x=c.getContext("2d");let P=[],W,H;
 function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener("resize",rs);
