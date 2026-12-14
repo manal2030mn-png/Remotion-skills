@@ -1,153 +1,89 @@
-/* =========================================
-   Safety Point - Rekaz custom CSS
-   الصقيه كامل في خانة CSS واحفظي التغييرات
-   ========================================= */
-
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
 
-:root {
-  --sp-black: #0f0f10;
-  --sp-ink: #1c1c1e;
-  --sp-soft: #f5f5f3;
-  --sp-line: #e7e7e4;
-  --sp-glow: #34e07a;          /* أخضر أضواء القفل */
-  --sp-radius: 18px;
-  --sp-shadow: 0 10px 30px rgba(0, 0, 0, .08);
-  --sp-shadow-hover: 0 18px 44px rgba(0, 0, 0, .14);
-}
+/* ===== Safety Point - Rekaz CSS v2 ===== */
 
-/* ---------- الخط ---------- */
-body, h1, h2, h3, h4, h5, h6, p, a, li, span, button, input, textarea, select, label {
+/* الخط */
+body, h1, h2, h3, h4, p, a, li, span, button, input, textarea, label {
   font-family: 'IBM Plex Sans Arabic', sans-serif !important;
 }
 
-html { scroll-behavior: smooth; }
-
-body { background: #fff; color: var(--sp-ink); }
-
-/* ---------- العناوين ---------- */
-h1 { font-weight: 700 !important; letter-spacing: -.5px; line-height: 1.25 !important; }
-h2 { font-weight: 700 !important; position: relative; }
-h3 { font-weight: 600 !important; }
-p  { line-height: 1.85; }
-
-/* خط أخضر صغير تحت عناوين الأقسام */
-section h2::after {
+/* العناوين */
+h1, h2 {
+  font-weight: 700 !important;
+  color: #0f0f10 !important;
+  letter-spacing: -.3px;
+}
+h2::after {
   content: "";
   display: block;
-  width: 46px;
+  width: 48px;
   height: 3px;
-  margin: 12px auto 0;
+  margin-top: 12px;
   border-radius: 3px;
-  background: var(--sp-glow);
-  box-shadow: 0 0 12px rgba(52, 224, 122, .6);
+  background: #34e07a;
+  box-shadow: 0 0 12px rgba(52, 224, 122, .7);
 }
+p { line-height: 1.9 !important; }
 
-/* ---------- ظهور الأقسام بتدرّج أول ما يفتح الموقع ---------- */
+/* ظهور ناعم للعناوين والصور أول ما يفتح الموقع */
 @keyframes spFadeUp {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(22px); }
   to   { opacity: 1; transform: none; }
 }
-main section, body > div section {
-  animation: spFadeUp .8s cubic-bezier(.2, .7, .2, 1) both;
+h1, h2, p, img {
+  animation: spFadeUp .9s cubic-bezier(.2, .7, .2, 1) both;
 }
-main section:nth-of-type(2) { animation-delay: .12s; }
-main section:nth-of-type(3) { animation-delay: .24s; }
-main section:nth-of-type(4) { animation-delay: .36s; }
-main section:nth-of-type(5) { animation-delay: .48s; }
+h2, p { animation-delay: .15s; }
+img   { animation-delay: .25s; }
 
-/* ---------- الأزرار ---------- */
-button, a[class*="btn"], a[class*="button"], [role="button"] {
-  border-radius: 999px !important;
-  transition: transform .25s ease, box-shadow .25s ease, background .25s ease !important;
+/* الصور */
+img {
+  border-radius: 18px !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .12);
+  transition: transform .5s ease;
 }
-button:hover, a[class*="btn"]:hover, a[class*="button"]:hover, [role="button"]:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .18), 0 0 0 3px rgba(52, 224, 122, .25);
-}
+img:hover { transform: scale(1.03); }
+header img, footer img { box-shadow: none !important; animation: none !important; border-radius: 0 !important; }
 
-/* لمعة تمر على الزر */
+/* الأزرار: دائرية + لمعة تمر عليها */
 @keyframes spShine {
-  0%   { background-position: -160% 0; }
+  0%        { background-position: -160% 0; }
   60%, 100% { background-position: 260% 0; }
 }
-a[class*="btn"], a[class*="button"] {
-  background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
-  background-size: 220% 100%;
-  background-repeat: no-repeat;
+button, a[href*="book"], a[href*="checkout"] {
+  border-radius: 999px !important;
+  background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .3) 50%, transparent 65%) !important;
+  background-size: 220% 100% !important;
+  background-repeat: no-repeat !important;
   animation: spShine 3.6s ease-in-out infinite;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .18), 0 0 0 2px rgba(52, 224, 122, .35);
+  transition: transform .25s ease;
 }
+button:active { transform: scale(.97); }
 
-/* ---------- الصور ---------- */
-section img {
-  border-radius: var(--sp-radius);
-  transition: transform .6s cubic-bezier(.2, .7, .2, 1), filter .6s ease;
-}
-section img:hover { transform: scale(1.03); }
-
-/* حركة طفو خفيفة لصورة القفل في الواجهة */
-@keyframes spFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-10px); }
-}
-main section:first-of-type img {
-  animation: spFloat 5s ease-in-out infinite;
-  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .18));
-}
-
-/* ---------- البطاقات (المميزات، الخدمات، آراء العملاء) ---------- */
-section [class*="card"], section [class*="Card"], section [class*="item"], section [class*="feature"] {
-  border-radius: var(--sp-radius) !important;
-  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
-}
-section [class*="card"]:hover, section [class*="Card"]:hover, section [class*="feature"]:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--sp-shadow-hover);
-  border-color: rgba(52, 224, 122, .45) !important;
-}
-
-/* ---------- الأسئلة الشائعة ---------- */
-details, [class*="accordion"] > div, [class*="faq"] > div {
-  border-radius: 16px !important;
-  border: 1px solid var(--sp-line) !important;
-  background: #fff;
-  transition: box-shadow .3s ease, border-color .3s ease;
-}
-details:hover, [class*="accordion"] > div:hover, [class*="faq"] > div:hover {
-  border-color: rgba(52, 224, 122, .55) !important;
-  box-shadow: var(--sp-shadow);
-}
-details[open] { border-color: var(--sp-glow) !important; }
-summary { cursor: pointer; font-weight: 600; }
-
-/* ---------- الهيدر ---------- */
+/* الهيدر ضبابي */
 header {
   backdrop-filter: saturate(160%) blur(12px);
   -webkit-backdrop-filter: saturate(160%) blur(12px);
-  background: rgba(255, 255, 255, .82) !important;
-  box-shadow: 0 1px 0 var(--sp-line);
+  background: rgba(255, 255, 255, .85) !important;
+  box-shadow: 0 1px 0 #ececea;
 }
 
-/* ---------- الفوتر ---------- */
-footer { position: relative; }
-footer::before {
-  content: "";
-  position: absolute;
-  top: 0; right: 0; left: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--sp-glow), transparent);
-  opacity: .7;
-}
-footer a { transition: color .25s ease, padding .25s ease; }
-footer a:hover { color: var(--sp-glow) !important; padding-right: 4px; }
+/* الفوتر: خط أخضر فوق */
+footer { border-top: 2px solid #34e07a !important; }
+footer a:hover { color: #34e07a !important; }
 
-/* ---------- الجوال ---------- */
-@media (max-width: 768px) {
-  h1 { font-size: 1.7rem !important; }
-  main section:first-of-type img { animation-duration: 6s; }
+/* الأسئلة الشائعة */
+details {
+  border-radius: 16px !important;
+  transition: border-color .3s ease, box-shadow .3s ease;
+}
+details[open] {
+  border-color: #34e07a !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .07);
 }
 
-/* احترام إعداد تقليل الحركة في الجوال */
+/* احترام إعداد تقليل الحركة */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
