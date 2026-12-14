@@ -268,7 +268,7 @@ SECS.forEach((s,i)=>{
   });
   main.appendChild(sec);
 });
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.05,rootMargin:"0px 0px 20% 0px"});
 document.querySelectorAll(".card").forEach((c,i)=>{c.style.transitionDelay=(i%2)*90+"ms";io.observe(c)});
 function onScroll(){
   $("#fab").classList.toggle("show",scrollY>innerHeight*.7);
@@ -296,18 +296,17 @@ const rail=$("#rail");
 $("#nx").onclick=()=>rail.scrollBy({left:-240,behavior:"smooth"});
 $("#pv").onclick=()=>rail.scrollBy({left:240,behavior:"smooth"});
 /* video drop-in */
-const hv=$("#hv"),showV=()=>{$("#vis").classList.add("has-video");hv.play().catch(()=>{})};if(hv.readyState>=2)showV();else hv.addEventListener("loadeddata",showV);hv.addEventListener("ended",()=>{$("#vis").classList.add("done");built=true;tt=hv.duration});
-/* scroll up = burger closes (reverse), scroll down = builds again */
-let built=false,tt=0,lastY=0,idle=0,rebuild=false;const heroEl=$("#hero");
-addEventListener("scroll",()=>{const H=heroEl.offsetHeight*.6,cy=Math.min(scrollY,H),dy=cy-lastY;lastY=cy;if(!built||!dy)return;
- const d=hv.duration||5;tt=Math.max(0,Math.min(d,tt+dy*d/H));rebuild=false;
- },{passive:true});
-(function loop(){if(built){const d=hv.duration||5;
- if(rebuild){tt=Math.min(d,tt+1/60);if(tt>=d)rebuild=false}
- if(!hv.paused)hv.pause();
- const diff=tt-hv.currentTime;if(Math.abs(diff)>.02&&!hv.seeking)hv.currentTime=hv.currentTime+diff*(rebuild?1:.35);
- $("#vis").classList.toggle("done",tt>d-.08)}
- requestAnimationFrame(loop)})();
+const hv=$("#hv"),vis=$("#vis"),heroEl=$("#hero"),showV=()=>{vis.classList.add("has-video");hv.play().catch(()=>{})};
+if(hv.readyState>=2)showV();else hv.addEventListener("loadeddata",showV);
+/* back at the top = burger closes (plays in reverse, fully in view); scroll down a little = builds again */
+let target=1,away=false,rt=0,last=performance.now();
+const setT=t=>{if(t===target)return;target=t;if(t===0){rt=hv.currentTime;hv.pause()}else{hv.play().catch(()=>{})}};
+addEventListener("scroll",()=>{const H=heroEl.offsetHeight;if(scrollY>H*.8)away=true;
+ if(scrollY<30&&away){away=false;setT(0)}else if(scrollY>60&&scrollY<H*.8&&target===0)setT(1)},{passive:true});
+(function loop(now){const dt=Math.min(.05,(now-last)/1000||0);last=now;const d=hv.duration;
+ if(d){if(target===0&&rt>0){rt=Math.max(0,rt-dt);if(!hv.seeking)hv.currentTime=rt}
+  vis.classList.toggle("done",target===1&&hv.currentTime>d-.1)}
+ requestAnimationFrame(loop)})(performance.now());
 /* embers */
 (function(){const c=$("#embers"),x=c.getContext("2d");let P=[],W,H;
 function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener("resize",rs);
