@@ -17,21 +17,70 @@ img{display:block;max-width:100%}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .disp{font-family:"Lalezar",system-ui,sans-serif;font-weight:400}
 
+/* top bar */
+.top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px 5vw}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Lalezar";font-size:24px;color:var(--txt);text-decoration:none}
+.brand img{width:42px;height:42px;border-radius:50%;border:2px solid var(--lime)}
+.links{display:none;gap:28px;font-size:14px;color:var(--mut)}
+.links a{color:inherit;text-decoration:none;transition:color .2s}.links a:hover{color:var(--txt)}
+.pill{background:var(--lime);color:var(--ink);padding:10px 20px;border-radius:30px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+
 /* hero */
-.hero{position:relative;min-height:100svh;background:var(--lime);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:70px 20px 0}
-.hero .ring{position:absolute;inset:auto -30% -18% -30%;height:70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.35),transparent)}
-.hero .logo{width:120px;height:120px;border-radius:50%;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);border:4px solid var(--ink);animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
-.hero h1{font-size:64px;line-height:1;margin-top:18px;animation:up .8s .2s both}
-.hero h1 span{display:block;font-size:26px;letter-spacing:.5px;margin-top:6px}
-.hero .burger{position:relative;width:118%;max-width:620px;margin-top:22px;animation:float 5s ease-in-out infinite, up .9s .35s both;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
-.hero .burger img{border-radius:28px;border:4px solid var(--ink)}
-.marquee{position:absolute;bottom:0;left:0;right:0;background:var(--ink);color:var(--lime);padding:12px 0;overflow:hidden;white-space:nowrap;transform:rotate(-3deg) translateY(10px);transform-origin:center}
-.marquee div{display:inline-block;animation:mq 14s linear infinite;font-size:26px;letter-spacing:2px}
-.cta{position:absolute;bottom:86px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--lime);padding:14px 26px;border-radius:40px;font-weight:700;font-size:16px;box-shadow:0 10px 25px rgba(0,0,0,.3);animation:up .8s .6s both;white-space:nowrap}
-@keyframes pop{from{transform:scale(.3);opacity:0}}
-@keyframes up{from{transform:translateY(30px);opacity:0}}
-@keyframes float{50%{transform:translateY(-12px) rotate(-1.5deg)}}
-@keyframes mq{to{transform:translateX(50%)}}
+.hero{position:relative;min-height:100svh;grid-template-columns:minmax(0,1fr);background:radial-gradient(120% 80% at 30% 75%,#1c1208 0%,#0B0B0B 55%);overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding-top:84px}
+.vis{position:relative;height:46svh;min-height:300px}
+.fire{position:absolute;left:50%;bottom:4%;width:120%;max-width:900px;height:60%;transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 100%,rgba(255,120,20,.55),rgba(255,70,0,.18) 45%,transparent 70%);filter:blur(6px);animation:flick 2.4s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.85;transform:translateX(-50%) scaleY(1)}40%{opacity:1;transform:translateX(-50%) scaleY(1.06)}70%{opacity:.75;transform:translateX(-50%) scaleY(.97)}}
+.grill{position:absolute;left:50%;bottom:6%;width:92%;max-width:760px;height:16%;transform:translateX(-50%) perspective(400px) rotateX(55deg);background:repeating-linear-gradient(90deg,#2a2a2a 0 6px,transparent 6px 26px);opacity:.9;-webkit-mask-image:radial-gradient(closest-side,#000 60%,transparent);mask-image:radial-gradient(closest-side,#000 60%,transparent)}
+.burger{position:absolute;left:50%;bottom:12%;width:min(78vw,560px);transform:translateX(-50%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(255,120,20,.15));animation:drop 1.1s cubic-bezier(.2,1.3,.4,1) both,hover 6s 1.1s ease-in-out infinite}
+.burger img{width:100%;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+@keyframes drop{from{transform:translate(-50%,-60px) scale(.9);opacity:0}}
+@keyframes hover{50%{transform:translate(-50%,-10px)}}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.smoke{position:absolute;bottom:30%;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);filter:blur(14px);animation:rise 7s linear infinite;opacity:0}
+.smoke.s2{left:58%;animation-delay:2.3s}.smoke.s1{left:34%}.smoke.s3{left:46%;animation-delay:4.6s}
+@keyframes rise{0%{transform:translateY(40px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-260px) scale(1.6);opacity:0}}
+#hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;-webkit-mask-image:linear-gradient(to left,transparent,#000 18%);mask-image:linear-gradient(to left,transparent,#000 18%)}
+.vis.has-video>*:not(#hv){display:none}.vis.has-video #hv{display:block}
+.copy{position:relative;z-index:5;padding:0 6vw;text-align:right;margin-top:-4svh}
+.vis{order:-1}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{font-size:12px;font-weight:600;color:var(--lime);border:1px solid var(--line);background:rgba(164,224,4,.06);padding:6px 12px;border-radius:20px}
+.head{font-family:"Lalezar";font-weight:400;font-size:clamp(56px,15vw,150px);line-height:.98;margin-top:14px;color:transparent;-webkit-text-stroke:2px var(--lime);text-shadow:0 0 18px rgba(164,224,4,.45),0 0 60px rgba(164,224,4,.25);animation:glow 3s ease-in-out infinite}
+.head b{display:block;font-weight:400;color:var(--lime);-webkit-text-stroke:0}
+@keyframes glow{50%{text-shadow:0 0 26px rgba(164,224,4,.7),0 0 80px rgba(164,224,4,.35)}}
+.lead{margin-top:14px;color:var(--mut);font-size:15px;line-height:1.8;max-width:420px}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btn{padding:13px 24px;border-radius:30px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}
+.btn.f{background:var(--lime);color:var(--ink);box-shadow:0 10px 30px rgba(164,224,4,.25)}
+.btn.o{border:1.5px solid rgba(255,255,255,.25);color:var(--txt)}
+.reveal{opacity:0;transform:translateY(24px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* best strip */
+.strip{position:relative;z-index:5;padding:26px 0 22px}
+.strip h5{font-size:15px;font-weight:700;padding:0 6vw 12px;display:flex;justify-content:space-between;align-items:center}
+.arr{display:flex;gap:8px}.arr button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);font-size:16px;transition:.2s}.arr button:hover{border-color:var(--lime);color:var(--lime)}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 6vw 4px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.mini{flex:none;width:170px;scroll-snap-align:start;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:18px;overflow:hidden;text-align:right;transition:.3s}
+.mini:hover{border-color:var(--lime);transform:translateY(-4px)}
+.mini img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.mini div{padding:9px 11px}
+.mini h6{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini b{display:block;margin-top:3px;color:var(--lime);font-family:"Lalezar";font-weight:400;font-size:17px}
+.mini b small{font-family:"IBM Plex Sans Arabic";font-size:11px;color:var(--mut);margin-right:3px}
+@media(min-width:900px){
+ .links{display:flex}
+ .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto;align-items:center;padding-top:70px}
+ .copy{grid-column:1;grid-row:1;padding:0 6vw 0 0;margin:0}
+ .vis{order:0}
+ .vis{grid-column:2;grid-row:1;height:78svh}
+ .strip{grid-column:1/-1;grid-row:2}
+ .burger{width:min(44vw,640px)}
+ .head{font-size:clamp(84px,8.6vw,150px)}
+ .lead{font-size:17px}
+ .mini{width:210px}
+}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:40;background:rgba(11,11,11,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -115,71 +164,39 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   .wide{grid-column:span 2}
 }
 
-/* ===== bite hero ===== */
-.hero{display:block;min-height:0;height:240svh;padding:0;background:var(--lime);overflow:visible}
-.stage{position:sticky;top:0;height:100svh;overflow:hidden;background:linear-gradient(#9ABE48,#A0C24E 55%,#ABC95B)}
-.media{position:absolute;left:50%;bottom:40px;height:min(64svh,128vw);width:auto;aspect-ratio:600/778;transform:translateX(-50%);object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 12%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 12%,#000 90%,transparent);mask-composite:intersect;transform-origin:30% 70%;will-change:transform}
-#hv{opacity:0;transition:opacity .5s}#hv.ready{opacity:1}
-.htop{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;align-items:center;padding-top:calc(34px + env(safe-area-inset-top));z-index:3;transition:opacity .3s}
-.hero .logo{width:92px;height:92px;animation:stamp .7s .1s cubic-bezier(.2,1.5,.4,1) both}
-@keyframes stamp{0%{transform:scale(3) rotate(-25deg);opacity:0}60%{transform:scale(.9) rotate(4deg);opacity:1}80%{transform:scale(1.05) rotate(-2deg)}}
-.cheese{position:relative;margin-top:10px;filter:url(#goo) drop-shadow(2.5px 0 0 #0B0B0B) drop-shadow(-2.5px 0 0 #0B0B0B) drop-shadow(0 2.5px 0 #0B0B0B) drop-shadow(0 -2.5px 0 #0B0B0B) drop-shadow(0 7px 0 #0B0B0B)}
-.cheese h1{font-family:"Lalezar";font-weight:400;font-size:72px;line-height:1.05;color:#FFC52E;margin:0;animation:none;white-space:nowrap}
-.cheese i{position:absolute;top:62%;width:var(--w);height:0;background:#FFC52E;border-radius:0 0 99px 99px;animation:drip var(--d) var(--dl) cubic-bezier(.5,0,.6,1) infinite}
-.cheese i:after{content:"";position:absolute;left:50%;bottom:-6px;width:calc(var(--w) * 1.5);height:calc(var(--w) * 1.5);transform:translateX(-50%);border-radius:50%;background:#FFC52E}
-@keyframes drip{0%{height:0}55%{height:var(--h)}80%{height:var(--h);opacity:1}100%{height:calc(var(--h) + 14px);opacity:0}}
-.htop .sub{margin-top:16px;font-family:"Lalezar";font-size:24px;color:var(--ink);animation:up .8s .5s both}
-.hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);z-index:3;background:var(--ink);color:var(--lime);padding:12px 22px;border-radius:40px;font-weight:700;font-size:15px;white-space:nowrap;box-shadow:0 10px 25px rgba(0,0,0,.3);animation:up .8s .8s both;transition:opacity .3s}
-.hint b{display:inline-block;animation:bob 1.2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(5px)}}
-.yum{position:absolute;inset:0;display:grid;place-items:center;z-index:2;font-family:"Lalezar";font-size:64px;color:var(--ink);opacity:0;transform:scale(.6);transition:.4s cubic-bezier(.2,1.5,.4,1);pointer-events:none;text-align:center;line-height:1.1}
-.yum.on{opacity:1;transform:none}
-.yum small{display:block;font-family:"IBM Plex Sans Arabic";font-size:16px;font-weight:700;margin-top:10px}
-.stage .marquee{z-index:3}
-@media(min-width:900px){
-  .htop{left:auto;right:6%;top:50%;transform:translateY(-50%);padding:0;width:44%}
-  .cheese h1{font-size:128px}
-  .htop .sub{font-size:36px}
-  .hero .logo{width:120px;height:120px}
-  .hint{left:auto;right:calc(6% + 22% );transform:translateX(50%);bottom:90px}
-  .media{left:27%;bottom:auto;top:4svh;height:88svh;}
-}
-
-.hero .ttl{font-family:"Lalezar";font-weight:400;font-size:66px;line-height:1;color:var(--ink);margin-top:14px;letter-spacing:.5px}
-.htop .sub{font-family:"IBM Plex Sans Arabic";font-weight:600;font-size:17px;margin-top:8px;color:rgba(11,11,11,.75)}
-.hero .logo{border-width:3px}
-@media(min-width:900px){.hero .ttl{font-size:130px}.htop .sub{font-size:24px}}
-
-.duck{position:absolute;right:-5%;bottom:54px;height:18svh;width:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 12px 18px rgba(0,0,0,.18))}
-@media(max-width:899px){.media{transform:translateX(-65%)}}
-@media(min-width:900px){
-  .duck{display:block;position:absolute;right:1.5%;bottom:56px;height:min(56svh,27vw);width:auto;z-index:1;opacity:.95;pointer-events:none;filter:drop-shadow(0 20px 30px rgba(0,0,0,.18))}
-  .htop{right:auto;left:41%;width:30%}
-  .hero .ttl{font-size:clamp(84px,8.2vw,130px);white-space:nowrap}
-}
 </style>
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"/></filter></svg>
 <header class="hero" id="hero">
- <div class="stage">
-  <img class="media" id="hpic" src="img/hero.jpg" alt="">
-  <video class="media" id="hv" muted playsinline preload="auto"><source src="video/hero.webm" type="video/webm; codecs=vp9"><source src="video/hero.mp4" type="video/mp4"></video>
-  <div class="htop" id="htop">
-    <div class="logo"><img src="img/logo.jpg" alt="Daffy Duck"></div>
-    <h1 class="ttl">دافي داك</h1>
-    <div class="sub">غيّرنا مفهوم البرقر</div>
-  </div>
-  <img class="duck" src="img/duck.png" alt="">
-  <div class="marquee"><div class="disp" id="mq"></div></div>
+ <div class="top">
+  <a class="brand" href="#"><img src="img/logo.jpg" alt="">دافي داك</a>
+  <nav class="links"><a href="#beef">المنيو</a><a href="#best">الأكثر طلبًا</a><a href="#contact">تواصل معنا</a></nav>
+  <a class="pill" href="#" onclick="return false">اطلب الآن</a>
+ </div>
+ <div class="copy">
+  <div class="chips reveal" style="animation-delay:.1s"><span>برقر طازج يوميًا</span><span>على الفحم</span></div>
+  <h1 class="head reveal" style="animation-delay:.25s">لما يجيك<b>الجوع</b></h1>
+  <p class="lead reveal" style="animation-delay:.45s">لحم ودجاج طازج، جبن يسيح، وصوصات دافي داك الخاصة. وجبتك تطلع من النار لين يدك.</p>
+  <div class="btns reveal" style="animation-delay:.6s"><a class="btn f" href="#beef">شوف المنيو</a><a class="btn o" href="#" onclick="return false">اطلب الآن</a></div>
+ </div>
+ <div class="vis" id="vis">
+  <div class="fire"></div><div class="grill"></div>
+  <span class="smoke s1"></span><span class="smoke s2"></span><span class="smoke s3"></span>
+  <div class="burger"><img src="img/burger-cut.webp" alt="برقر دافي داك"></div>
+  <canvas id="embers"></canvas>
+  <video id="hv" muted playsinline autoplay loop preload="auto"><source src="video/build.mp4" type="video/mp4"></video>
+ </div>
+ <div class="strip" id="best">
+  <h5>الأكثر طلبًا <span class="arr"><button id="nx" aria-label="التالي">›</button><button id="pv" aria-label="السابق">‹</button></span></h5>
+  <div class="rail" id="rail"></div>
  </div>
 </header>
 
 <nav class="nav"><div class="tabs" id="tabs"></div></nav>
 <main id="main"></main>
 
-<footer class="foot">
+<footer class="foot" id="contact">
   <h4 class="disp">جوعان؟</h4>
   <p>اطلب الحين واستلم طلبك سخن</p>
   <div class="soc"><a href="#" onclick="return false">اطلب أونلاين</a><a href="#" onclick="return false">واتساب</a><a href="#" onclick="return false">الموقع على الخريطة</a></div>
@@ -230,7 +247,6 @@ const IT=[
 const DESC={meal:"وجبة دافي داك كاملة، تجيك سخنة ومشبعة: "+MEAL+".",kids:"وجبة على قد الصغار، فيها كل اللي يحبونه.",fries:"بطاطس دافي داك الذهبية، بإضافات تخليها وجبة لحالها.",side:"قطع مقرمشة تجيك مع صوص دافي داك.",sauce:"صوص من صوصات دافي داك الخاصة، يضيف لوجبتك نكهة ثانية.",box:"بوكس الجمعات: ٦ برقر + ٣ بطاطس + ٣ صوص، يكفي الشلة كلها."};
 const COMBO={meal:[["","ساندويتش"],["","بطاطس"],["","مشروب"]],kids:[["","ساندويتش"],["","بطاطس"],["","عصير"]],box:[["","٦ برقر"],["","٣ بطاطس"],["","٣ صوص"]]};
 const $=s=>document.querySelector(s);
-$("#mq").textContent=" DAFFY DUCK  •  دافي داك  •  غيّرنا مفهوم البرقر  • ".repeat(6);
 const tabs=$("#tabs"),main=$("#main");
 function go(id){const el=document.getElementById(id);scrollTo({top:el.getBoundingClientRect().top+scrollY-$(".nav").offsetHeight-4,behavior:"smooth"})}
 SECS.forEach((s,i)=>{
@@ -264,18 +280,24 @@ function openSheet(x){
 function closeSheet(){document.body.classList.remove("open")}
 $("#x").onclick=closeSheet;$("#veil").onclick=closeSheet;
 
-/* ===== scroll hero ===== */
-(function(){
-const hero=$("#hero"),vid=$("#hv"),pic=$("#hpic");let ok=false,cur=0;
-const rdy=()=>{if(ok)return;ok=true;vid.pause();vid.classList.add("ready")};vid.addEventListener("loadeddata",rdy);if(vid.readyState>=2)rdy();
-vid.querySelector("source:last-child").addEventListener("error",()=>vid.remove());
-function prog(){const r=hero.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))}
-function frame(){const p=prog();
- if(ok&&vid.duration){const t=Math.min(vid.duration-.05,p*1.15*vid.duration);cur+=(t-cur)*.18;if(Math.abs(vid.currentTime-cur)>.02)vid.currentTime=cur}
- else pic.style.transform=`translateX(${innerWidth>=900?-50:-65}%) scale(${1+p*.06})`;
- $("#htop").style.opacity=innerWidth>=900?1:p>.8?Math.max(0,1-(p-.8)/.12):1;
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame)})();
+/* best rail */
+const rail=$("#rail");
+[0,9,19,2,10,21,33,1].map(i=>IT.find(x=>x[3]===i)).filter(Boolean).forEach(x=>{
+ const m=document.createElement("button");m.className="mini";
+ m.innerHTML=`<img src="img/i${x[3]}.jpg" alt="" loading="lazy"><div><h6>${x[1]}</h6><b>${x[2]}<small>ر.س</small></b></div>`;
+ m.onclick=()=>openSheet(x);rail.appendChild(m)});
+$("#nx").onclick=()=>rail.scrollBy({left:-240,behavior:"smooth"});
+$("#pv").onclick=()=>rail.scrollBy({left:240,behavior:"smooth"});
+/* video drop-in */
+const hv=$("#hv");hv.addEventListener("loadeddata",()=>$("#vis").classList.add("has-video"));
+/* embers */
+(function(){const c=$("#embers"),x=c.getContext("2d");let P=[],W,H;
+function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener("resize",rs);
+function add(){P.push({x:W*(.25+Math.random()*.5),y:H*.9,vx:(Math.random()-.5)*.6,vy:-(.6+Math.random()*1.4),r:(1+Math.random()*2)*devicePixelRatio,l:1})}
+(function f(){x.clearRect(0,0,W,H);if(P.length<60&&Math.random()<.5)add();
+P=P.filter(p=>p.l>0);for(const p of P){p.x+=p.vx*devicePixelRatio;p.y+=p.vy*devicePixelRatio;p.vx+=(Math.random()-.5)*.08;p.l-=.008;
+x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=`rgba(255,${120+Math.random()*80|0},40,${p.l})`;x.shadowBlur=8;x.shadowColor="#ff7a1a";x.fill()}
+requestAnimationFrame(f)})()})();
 </script>
 </body>
 </html>
