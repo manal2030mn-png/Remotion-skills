@@ -39,14 +39,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .smoke{position:absolute;bottom:30%;width:160px;height:160px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.10),transparent);filter:blur(14px);animation:rise 7s linear infinite;opacity:0}
 .smoke.s2{left:58%;animation-delay:2.3s}.smoke.s1{left:34%}.smoke.s3{left:46%;animation-delay:4.6s}
 @keyframes rise{0%{transform:translateY(40px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-260px) scale(1.6);opacity:0}}
-#hv{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none;-webkit-mask-image:radial-gradient(ellipse 70% 72% at 50% 55%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 70% 72% at 50% 55%,#000 62%,transparent 100%)}
-.vis.has-video>*:not(#hv){display:none}.vis.has-video #hv{display:block}
+#hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 80%;display:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 12%,#000 82%,transparent 100%)}
+.vis.has-video>*:not(#hv):not(#embers):not(.endcta){display:none}.vis.has-video #hv{display:block}#embers{z-index:2}.endcta{display:none;position:absolute;z-index:3;left:50%;bottom:3%;transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:.7s cubic-bezier(.2,.8,.2,1)}.vis.done .endcta{opacity:1;transform:translate(-50%,0);pointer-events:auto}.endcta a{display:inline-block;font-weight:700;font-size:14px;color:var(--lime);border:1px solid rgba(164,224,4,.55);background:rgba(11,11,11,.55);backdrop-filter:blur(6px);padding:11px 26px;border-radius:30px;box-shadow:0 0 24px rgba(164,224,4,.25)}
 .copy{position:relative;z-index:5;padding:0 6vw;text-align:right;margin-top:-4svh}
 .vis{order:-1}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips span{font-size:12px;font-weight:600;color:var(--lime);border:1px solid var(--line);background:rgba(164,224,4,.06);padding:6px 12px;border-radius:20px}
 .head{font-weight:700;font-size:clamp(50px,13vw,128px);line-height:1.05;letter-spacing:-1.5px;margin-top:16px;color:var(--txt)}
-.head b{display:block;font-weight:700;color:var(--lime);text-shadow:0 0 24px rgba(164,224,4,.45),0 0 70px rgba(164,224,4,.2);animation:glow 3s ease-in-out infinite}
+.head b{display:block;font-weight:700;color:var(--lime);text-shadow:0 0 10px rgba(164,224,4,.6),0 0 34px rgba(164,224,4,.45),0 0 90px rgba(164,224,4,.3);animation:glow 3s ease-in-out infinite}
 @keyframes glow{50%{text-shadow:0 0 34px rgba(164,224,4,.65),0 0 90px rgba(164,224,4,.3)}}
 .lead{margin-top:14px;color:var(--mut);font-size:15px;line-height:1.8;max-width:420px}
 .btns{display:flex;gap:10px;margin-top:20px}
@@ -72,9 +72,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @media(min-width:900px){
  .links{display:flex}
  .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:1fr auto;align-items:center;padding-top:70px}
- .copy{grid-column:1;grid-row:1;padding:0 6vw 0 0;margin:0}
+ .copy{grid-column:1/-1;grid-row:1;padding:0 6vw 0 0;margin:0}
  .vis{order:0}
- .vis{grid-column:2;grid-row:1;height:78svh}
+ .vis{grid-column:1/-1;grid-row:1;height:100%;min-height:74svh;align-self:stretch}
+ .vis.has-video:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to left,#0B0B0B 0%,rgba(11,11,11,.85) 26%,transparent 52%)}
+ #hv{left:36%;right:auto;top:auto;bottom:0;width:auto;height:112%;aspect-ratio:16/9;transform:translateX(-50%);-webkit-mask-image:radial-gradient(ellipse 50% 56% at 50% 52%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 56% at 50% 52%,#000 58%,transparent 100%)}
+ .endcta{left:36%;display:block}
+ .copy{position:relative;z-index:5;max-width:46vw;justify-self:start}
  .strip{grid-column:1/-1;grid-row:2}
  .burger{width:min(44vw,640px)}
  .head{font-size:clamp(76px,7.4vw,128px)}
@@ -187,6 +191,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
   <span class="smoke s1"></span><span class="smoke s2"></span><span class="smoke s3"></span>
   <div class="burger"><img src="img/burger-cut.webp" alt="برقر دافي داك"></div>
   <canvas id="embers"></canvas>
+  <div class="endcta"><a href="#beef">اطلبه الحين</a></div>
   <video id="hv" muted playsinline autoplay preload="auto"><source src="video/build.webm" type="video/webm"><source src="video/build.mp4" type="video/mp4"></video>
  </div>
  <div class="strip" id="best">
@@ -291,7 +296,7 @@ const rail=$("#rail");
 $("#nx").onclick=()=>rail.scrollBy({left:-240,behavior:"smooth"});
 $("#pv").onclick=()=>rail.scrollBy({left:240,behavior:"smooth"});
 /* video drop-in */
-const hv=$("#hv"),showV=()=>{$("#vis").classList.add("has-video");hv.play().catch(()=>{})};if(hv.readyState>=2)showV();else hv.addEventListener("loadeddata",showV);
+const hv=$("#hv"),showV=()=>{$("#vis").classList.add("has-video");hv.play().catch(()=>{})};if(hv.readyState>=2)showV();else hv.addEventListener("loadeddata",showV);hv.addEventListener("ended",()=>$("#vis").classList.add("done"));
 /* embers */
 (function(){const c=$("#embers"),x=c.getContext("2d");let P=[],W,H;
 function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener("resize",rs);
