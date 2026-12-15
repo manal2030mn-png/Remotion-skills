@@ -212,6 +212,8 @@ footer small{font-size:12px;opacity:.6}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .rv{opacity:1;transform:none}
 }
+.demo{position:fixed;bottom:22px;right:22px;z-index:60;background:rgba(54,19,29,.88);color:#FFF3E6;font-size:12px;letter-spacing:.2px;padding:8px 15px;border-radius:30px;border:1px solid rgba(201,162,122,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);pointer-events:none}
+@media (max-width:600px){.demo{bottom:14px;right:14px;font-size:11px;padding:6px 12px}}
 </style>
 </head>
 <body>
@@ -318,7 +320,7 @@ footer small{font-size:12px;opacity:.6}
       <a href="https://bianchi.yallaqrcodes.com/branch/1/" target="_blank" rel="noopener" aria-label="اطلب">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 7h12l-1 12H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></a>
     </div>
-    <small>بيانكي · نجران</small>
+    <small>بيانكي · نجران — نموذج تجريبي، تصميم MENOVA</small>
   </div>
 </footer>
 
@@ -417,5 +419,6 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){sauce.addEventListene
 /* final fan */
 new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.3}).observe(document.getElementById('fan'));
 </script>
+<div class="demo">نموذج تجريبي · MENOVA</div>
 </body>
 </html>
