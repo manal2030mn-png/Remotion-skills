@@ -38,7 +38,7 @@ MessLess مناديل مخصصة لإزالة البقع، صممناها لك �
 ================ إعدادات سلة ================
 • اللون الأساسي: #2A4D4A
 • الخلفية: أبيض
-• الخط: Tajawal (أو Cairo)
+• الخط العربي: Readex Pro (من Google Fonts)، والإنجليزي: Poppins
 • الشعار: logo-on-light.png للهيدر، logo-on-dark.png للفوتر
 • البنر: banner-desktop للكمبيوتر، banner-mobile للجوال، وbanner-offer-desktop بنر ثاني للعرض
 • صور المنتج بالترتيب: 01-main ← 02-box ← 03-features ← 04-how-to-use ← 05-offers
