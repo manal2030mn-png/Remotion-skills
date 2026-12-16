@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MessLess · تصميم المتجر</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2A4D4A;--g2:#3E6B66;--t:#99D2CA;--bg:#F7F8F7;--mut:#7a8684;--line:#e4e9e7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:430px;margin:0 auto;background:var(--bg);font-family:'Readex Pro',sans-serif;color:var(--g);-webkit-font-smoothing:antialiased}
+.en{font-family:Poppins,sans-serif;direction:ltr;unicode-bidi:isolate}
+img{display:block}
+
+/* header */
+.bar{background:var(--g);color:#e9f3f1;font-size:10.5px;text-align:center;padding:7px;letter-spacing:.2px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.hd .lg{height:26px}
+.hd .ic{display:flex;gap:14px}
+
+/* hero */
+.hero{position:relative;height:540px;overflow:hidden}
+.hero>img{width:100%;height:100%;object-fit:cover}
+.hero .cap{position:absolute;top:34px;right:0;left:0;text-align:center}
+.hero .cap small{display:inline-block;font-size:10px;letter-spacing:4px;color:#5f6b69;font-family:Poppins}
+.hero .cap h1{font-size:25px;font-weight:600;line-height:1.45;margin-top:8px;color:#24403e}
+.hero .cap p{font-size:11.5px;color:#56625f;margin-top:6px}
+.pillbtn{display:inline-flex;align-items:center;gap:6px;background:var(--g);color:#fff;font-size:11px;border-radius:6px;padding:7px 14px;box-shadow:0 8px 16px rgba(31,58,56,.25)}
+.hero .cap .pillbtn{margin-top:14px}
+.wave{position:absolute;left:0;bottom:-1px;width:100%;height:70px}
+
+/* categories */
+.cats{display:flex;justify-content:space-between;padding:6px 16px 4px}
+.cat{width:70px;text-align:center;font-size:10.5px;color:#4b5755}
+.cat .r{width:62px;height:62px;border-radius:50%;margin:0 auto 7px;padding:3px;background:linear-gradient(145deg,#99D2CA,#2A4D4A)}
+.cat .r img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff}
+
+/* promo */
+.promo{position:relative;margin:30px 14px 0;height:138px}
+.promo .card{position:absolute;left:0;right:0;bottom:0;height:104px;border-radius:14px;background:linear-gradient(110deg,#dcefec 0%,#b9dfd9 100%)}
+.promo .pk{position:absolute;left:8px;bottom:22px;width:170px;transform:rotate(-10deg);filter:drop-shadow(0 14px 14px rgba(20,40,38,.28))}
+.promo .pk.b{left:46px;bottom:44px;width:150px;transform:rotate(-20deg);opacity:.95}
+.promo .tx{position:absolute;right:18px;top:44px}
+.promo .tx small{font-size:11px;color:#56625f}
+.promo .tx b{display:block;font-size:19px;font-weight:600;margin-top:2px}
+.promo .strip{position:absolute;right:12px;left:190px;bottom:10px;background:var(--g);color:#fff;border-radius:8px;font-size:10.5px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center}
+.promo .strip i{font-style:normal;background:#fff;color:var(--g);border-radius:4px;padding:1px 6px;font-weight:600}
+
+/* about */
+.sec{padding:40px 16px 0}
+.about{display:flex;gap:14px;align-items:center}
+.about .tx{flex:1}
+.about .tx h3{font-size:14px;font-weight:600;margin-bottom:8px}
+.about .tx p{font-size:10.5px;line-height:2;color:#5d6866}
+.about .tx .sig{font-size:10.5px;color:var(--g);margin-top:8px;font-weight:500}
+.about .ph{flex:0 0 160px;height:150px;border-radius:12px;overflow:hidden;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+.about .ph img{width:100%;height:100%;object-fit:cover}
+
+/* section title */
+.st{text-align:center;margin-bottom:16px}
+.st h2{font-size:15px;font-weight:500;color:#3c4a48}
+.st .orn{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:8px}
+.st .orn i{display:block;width:46px;height:1.6px;background:linear-gradient(90deg,transparent,var(--g))}
+.st .orn i:last-child{background:linear-gradient(270deg,transparent,var(--g))}
+.st .orn b{width:5px;height:5px;transform:rotate(45deg);background:var(--g)}
+
+/* banners */
+.bn{position:relative;height:150px;border-radius:6px;overflow:hidden;margin-bottom:10px;box-shadow:0 6px 16px rgba(0,0,0,.06)}
+.bn>img.bg{width:100%;height:100%;object-fit:cover}
+.bn .tx{position:absolute;right:20px;top:34px;text-align:center;width:150px}
+.bn h4{font-size:20px;font-weight:700;color:var(--g)}
+.bn p{font-size:9.5px;color:#6a7573;margin:3px 0 10px;line-height:1.6}
+.bn .ob{display:inline-block;font-size:9.5px;border:1px solid var(--g);color:var(--g);border-radius:4px;padding:3px 10px;background:rgba(255,255,255,.6)}
+.bn .wm{position:absolute;right:12px;top:10px;height:12px;width:auto;opacity:.55}
+.bn .tag{position:absolute;left:10px;top:10px;font-size:9px;background:var(--g);color:#fff;border-radius:4px;padding:2px 8px}
+.bn .chips{position:absolute;left:12px;bottom:9px;display:flex;gap:3px}
+.bn .chips i{display:block;width:14px;height:4px;border-radius:2px;background:var(--t)}
+.bn .chips i:last-child{background:var(--g)}
+
+/* payment */
+.pay{margin-top:34px;position:relative}
+.pay .top{position:relative;height:120px}
+.pay .top .tx{position:absolute;right:22px;top:40px}
+.pay .top .tx b{display:block;font-size:13px;font-weight:600}
+.pay .top .tx span{font-size:10.5px;color:var(--mut)}
+.pay .band{background:var(--g);height:96px;display:flex;align-items:center;padding:0 20px 0 0}
+.pay .logos{display:flex;gap:16px;align-items:center}
+.pay .logos span{color:#fff;opacity:.92}
+.phone{position:absolute;left:28px;top:4px;width:104px;height:196px;border-radius:20px;background:linear-gradient(145deg,#2b2b2e,#0d0d0f);padding:4px;transform:rotate(14deg);box-shadow:-14px 24px 30px rgba(0,0,0,.28);z-index:3}
+.phone .scr{width:100%;height:100%;border-radius:17px;background:linear-gradient(180deg,#fff,#eef3f2);overflow:hidden;position:relative}
+.phone .nt{width:30px;height:7px;border-radius:5px;background:#111;margin:5px auto 0}
+.phone .lg{height:9px;margin:10px auto 0}
+.phone .row{margin:10px 8px 0;height:6px;border-radius:3px;background:#e3e9e7}
+.phone .row.s{width:50%}
+.phone .total{margin:12px 8px 0;display:flex;justify-content:space-between;font-size:7px;color:var(--g);font-weight:600}
+.phone .btn{margin:10px 8px 0;height:18px;border-radius:5px;background:var(--g);color:#fff;font-size:7px;display:flex;align-items:center;justify-content:center}
+.ccard{position:absolute;left:96px;top:96px;width:112px;height:70px;border-radius:9px;background:linear-gradient(135deg,#3E6B66,#1f3a38);transform:rotate(-8deg);box-shadow:0 16px 22px rgba(0,0,0,.3);z-index:4;padding:9px}
+.ccard .chip{width:15px;height:11px;border-radius:2px;background:linear-gradient(135deg,#f0dca2,#c9ad6a)}
+.ccard .n{color:#fff;font-family:Poppins;font-size:7px;letter-spacing:1.5px;margin-top:14px;opacity:.85}
+.ccard .m{position:absolute;right:9px;top:8px;height:8px}
+
+/* featured */
+.feat{background:linear-gradient(180deg,#4f817b,#3E6B66);padding:30px 0 26px;margin-top:0}
+.feat .st h2{color:#fff}
+.feat .st .orn i{background:linear-gradient(90deg,transparent,#fff)}
+.feat .st .orn i:last-child{background:linear-gradient(270deg,transparent,#fff)}
+.feat .st .orn b{background:#fff}
+.cards{display:flex;gap:8px;padding:0 14px}
+.pc{flex:1;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 10px 18px rgba(0,0,0,.14)}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover}
+.pc .b{padding:8px 8px 10px;text-align:center}
+.pc h5{font-size:11px;font-weight:600}
+.pc small{display:block;font-size:9px;color:var(--mut);margin-top:1px}
+.pc .pr{font-size:11.5px;font-weight:600;margin:5px 0 7px}
+.pc .add{display:block;font-size:9.5px;background:var(--g);color:#fff;border-radius:4px;padding:4px 0}
+.dots{display:flex;justify-content:center;gap:5px;margin-top:14px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots i.on{background:#fff}
+
+/* steps */
+.steps{display:flex;gap:8px}
+.stp{flex:1;text-align:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 6px 12px}
+.stp .n{font-family:Poppins;font-size:9px;letter-spacing:2px;color:var(--t);font-weight:600}
+.stp .ic{width:40px;height:40px;border-radius:50%;background:#eef5f4;margin:6px auto 8px;display:flex;align-items:center;justify-content:center}
+.stp b{font-size:10.5px;font-weight:500;line-height:1.6;display:block;color:#3c4a48}
+
+/* faq */
+.q{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 14px;margin-bottom:7px;font-size:11.5px;display:flex;justify-content:space-between;color:#3c4a48}
+.q.open{flex-direction:column;border-color:var(--g)}
+.q.open .h{display:flex;justify-content:space-between;font-weight:600;color:var(--g)}
+.q.open p{font-size:10.5px;color:#5d6866;margin-top:6px;line-height:1.8}
+
+/* footer */
+.ft{background:#1f3a38;color:#cfdcd9;margin-top:36px;padding:26px 20px 16px;text-align:center}
+.ft .lg{height:30px;margin:0 auto 10px}
+.ft p{font-size:10.5px;line-height:1.9}
+.ft .lk{display:flex;justify-content:center;gap:16px;margin:12px 0;font-size:10.5px}
+.ft .soc{display:flex;justify-content:center;gap:10px;margin-bottom:12px}
+.ft .soc i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+.ft .cp{font-size:9.5px;opacity:.55;border-top:1px solid rgba(255,255,255,.1);padding-top:10px}
+</style></head><body>
+
+<div class="bar">عرض ٣ بوكسات بـ ١٦٥ ريال · شحن لجميع مناطق المملكة</div>
+<div class="hd">
+  <div class="ic">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  </div>
+  <img class="lg" src="logo-onlight.png" alt="MessLess">
+  <div class="ic">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.6"><path d="M5 7h14l-1.3 12.2a1 1 0 0 1-1 .8H7.3a1 1 0 0 1-1-.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+  </div>
+</div>
+
+<section class="hero">
+  <img src="comp/hero.jpg" alt="">
+  <div class="cap">
+    <small>MESS GONE. MOVE ON.</small>
+    <h1>بقعة على ثوبك؟<br>امسحها.. وكمّل يومك</h1>
+    <p>مناديل إزالة بقع صغيرة، تشيلها معك وين ما رحت</p>
+    <span class="pillbtn">تسوّق الآن <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></span>
+  </div>
+  <svg class="wave" viewBox="0 0 430 70" preserveAspectRatio="none"><path d="M0 30C70 70 150 74 225 50S360 0 430 22V70H0z" fill="#F7F8F7"/></svg>
+</section>
+
+<div class="cats">
+  <div class="cat"><div class="r"><img src="comp/c_bag.jpg" alt=""></div>للشنطة</div>
+  <div class="cat"><div class="r"><img src="comp/c_car.jpg" alt=""></div>للسيارة</div>
+  <div class="cat"><div class="r"><img src="comp/c_shirt.jpg" alt=""></div>للدوام</div>
+  <div class="cat"><div class="r"><img src="comp/c_travel.jpg" alt=""></div>للسفر</div>
+  <div class="cat"><div class="r"><img src="comp/c_coffee.jpg" alt=""></div>لقهوتك</div>
+</div>
+
+<div class="promo">
+  <div class="card"></div>
+  <img class="pk b" src="pouch-front.png" alt="">
+  <img class="pk" src="pouch-front.png" alt="">
+  <div class="tx"><small>اطلبها الحين</small><b>وخلّك جاهز لأي بقعة!</b></div>
+  <div class="strip"><span>عرض ٣ بوكسات بـ ١٦٥ ريال</span><i>وفّر ٣٠</i></div>
+</div>
+
+<section class="sec">
+  <div class="about">
+    <div class="tx">
+      <h3>من نحن؟</h3>
+      <p>في MessLess نؤمن إن البقعة ما لازم تخرب يومك. لأنها تجي دايمًا في وقت غلط: في الدوام، في المطعم، أو قبل موعد مهم.<br>عشان كذا سوّينا مناديل صغيرة لإزالة البقع، تشيلها في شنطتك أو سيارتك، وتمسح فيها البقعة بثواني.</p>
+      <div class="sig">MessLess.. امسحها وكمّل يومك</div>
+    </div>
+    <div class="ph"><img src="comp/about.jpg" alt=""></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="st"><h2>تصفّح حسب البوكس</h2><div class="orn"><i></i><b></b><i></i></div></div>
+  <div class="bn"><img class="bg" src="comp/ban1.jpg" alt=""><img class="wm" src="logo-onlight.png" alt="">
+    <div class="tx"><h4>بوكس واحد</h4><p>١٠ عبوات · ١٠٠ منديل<br>مناسب تجربه أول مرة</p><span class="ob">تسوّق الآن ←</span></div>
+    </div>
+  <div class="bn"><img class="bg" src="comp/ban2.jpg" alt=""><img class="wm" src="logo-onlight.png" alt="">
+    <div class="tx"><h4>بوكسين</h4><p>٢٠ عبوة · ٢٠٠ منديل<br>لك وللبيت</p><span class="ob">تسوّق الآن ←</span></div>
+    </div>
+  <div class="bn"><img class="bg" src="comp/ban3.jpg" alt=""><img class="wm" src="logo-onlight.png" alt=""><span class="tag">الأكثر توفيرًا</span>
+    <div class="tx"><h4>٣ بوكسات</h4><p>٣٠ عبوة · وفّر ٣٠ ريال<br>للعائلة والسيارة والدوام</p><span class="ob">تسوّق الآن ←</span></div>
+    </div>
+</section>
+
+<section class="pay">
+  <div class="top">
+    <div class="tx"><b>تسوّق بأمان</b><span>مع خيارات دفع آمنة ومتعددة</span></div>
+    <div class="phone"><div class="scr"><div class="nt"></div><img class="lg" src="logo-onlight.png" alt=""><div class="row"></div><div class="row s"></div><div class="row"></div><div class="total"><span>١٦٥ ر.س</span><span>الإجمالي</span></div><div class="btn">ادفع الآن</div></div></div>
+    <div class="ccard"><div class="chip"></div><img class="m" src="logo-ondark.png" alt=""><div class="n">••••  ••••  2026</div></div>
+  </div>
+  <div class="band">
+    <div class="logos">
+      <span style="font-family:'Readex Pro';font-weight:700;font-size:13px;line-height:1;text-align:center">مدى<br><small class="en" style="font-size:7px;font-weight:600;letter-spacing:1px">mada</small></span>
+      <span class="en" style="font-weight:600;font-size:12px"><svg width="10" height="12" viewBox="0 0 14 17" fill="#fff" style="vertical-align:-1px"><path d="M11.6 9c0-2 1.6-2.9 1.7-3a3.7 3.7 0 0 0-2.9-1.6c-1.2-.1-2.4.7-3 .7s-1.6-.7-2.6-.7A3.9 3.9 0 0 0 1.5 6.4c-1.4 2.4-.4 6 1 8 .7 1 1.4 2 2.5 2s1.3-.6 2.5-.6 1.5.6 2.5.6 1.7-1 2.4-2a8 8 0 0 0 1.1-2.2A3.3 3.3 0 0 1 11.6 9zM9.7 3.2A3.4 3.4 0 0 0 10.5.7a3.5 3.5 0 0 0-2.3 1.2 3.2 3.2 0 0 0-.8 2.4 2.9 2.9 0 0 0 2.3-1.1z"/></svg> Pay</span>
+      <span class="en" style="font-weight:700;font-style:italic;font-size:14px;letter-spacing:.5px">VISA</span>
+      <span class="en" style="font-weight:700;font-size:13px">stc<small style="font-size:8px;font-weight:500"> pay</small></span>
+      <span><svg width="30" height="19" viewBox="0 0 30 19"><circle cx="10" cy="9.5" r="9" fill="#fff" opacity=".9"/><circle cx="20" cy="9.5" r="9" fill="#fff" opacity=".55"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<section class="feat">
+  <div class="st"><h2>منتجات مميزة</h2><div class="orn"><i></i><b></b><i></i></div></div>
+  <div class="cards">
+    <div class="pc"><img src="comp/p1.jpg" alt=""><div class="b"><h5>بوكس واحد</h5><small>١٠ عبوات</small><div class="pr">٦٥ ر.س</div><span class="add">أضف للسلة</span></div></div>
+    <div class="pc"><img src="comp/p2.jpg" alt=""><div class="b"><h5>بوكسين</h5><small>٢٠ عبوة</small><div class="pr">١٢٠ ر.س</div><span class="add">أضف للسلة</span></div></div>
+    <div class="pc"><img src="comp/p3.jpg" alt=""><div class="b"><h5>٣ بوكسات</h5><small>٣٠ عبوة</small><div class="pr">١٦٥ ر.س</div><span class="add">أضف للسلة</span></div></div>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+</section>
+
+<section class="sec">
+  <div class="st"><h2>٣ خطوات وتروح البقعة</h2><div class="orn"><i></i><b></b><i></i></div></div>
+  <div class="steps">
+    <div class="stp"><div class="n en">01</div><div class="ic"><svg width="22" height="22" viewBox="0 0 80 80" fill="none" stroke="#2A4D4A" stroke-width="4.5" stroke-linecap="round"><rect x="12" y="40" width="56" height="28" rx="9"/><path d="M32 40c2-8 0-14 4-22l12 4c-3 7-1 12-2 18"/></svg></div><b>افتح العبوة<br>واسحب منديل</b></div>
+    <div class="stp"><div class="n en">02</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.7" stroke-linecap="round"><path d="M4 15c3-1 5-5 8-5s4 4 8 3"/><path d="M6 8c2-1 4-3 6-3"/><circle cx="17" cy="7" r="1.3"/></svg></div><b>امسح البقعة<br>بلطف</b></div>
+    <div class="stp"><div class="n en">03</div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></svg></div><b>سكّر العبوة<br>بإحكام</b></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="st"><h2>الأسئلة الشائعة</h2><div class="orn"><i></i><b></b><i></i></div></div>
+  <div class="q">تنفع على كل أنواع الأقمشة؟<span>+</span></div>
+  <div class="q">كم منديل في العبوة الوحدة؟<span>+</span></div>
+  <div class="q open"><div class="h">كم مدة التوصيل؟<span>−</span></div><p>يوصلك طلبك خلال <b style="color:#2A4D4A">٢ إلى ٥ أيام عمل</b> لجميع مناطق المملكة.</p></div>
+</section>
+
+<footer class="ft">
+  <img class="lg" src="logo-ondark.png" alt="MessLess">
+  <p>مناديل إزالة بقع سريعة وسهلة، تشيلها معك وين ما رحت</p>
+  <div class="lk"><span>سياسة الاستبدال</span><span>الشحن والتوصيل</span><span>تواصل معنا</span></div>
+  <div class="soc">
+    <i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#cfdcd9" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></i>
+    <i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#cfdcd9" stroke-width="1.8"><path d="M14 3v11a3 3 0 1 1-3-3M14 3c0 3 2 5 5 5"/></svg></i>
+    <i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#cfdcd9" stroke-width="1.8"><path d="M4 20l1.5-4A8 8 0 1 1 8 19z"/></svg></i>
+  </div>
+  <div class="cp">© MessLess 2026 · جميع الحقوق محفوظة</div>
+</footer>
+</body></html>
