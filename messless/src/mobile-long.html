@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MessLess · تصميم المتجر</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Readex+Pro:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--g:#2A4D4A;--gd:#1f3a38;--t:#99D2CA;--bg:#F4F6F5;--soft:#E6ECEA;--mut:#66726f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:430px;margin:0 auto;background:#fff;font-family:'Readex Pro',sans-serif;color:var(--g)}
+.en{font-family:Poppins,sans-serif;direction:ltr;unicode-bidi:isolate}
+.mono{font-family:'JetBrains Mono',monospace;letter-spacing:3px;font-size:10px;color:#8a9896;direction:ltr;unicode-bidi:isolate}
+.bar{background:var(--g);color:#fff;font-size:11.5px;text-align:center;padding:8px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#fff}
+.hd img{height:30px}
+.hd .ic{display:flex;gap:14px}
+.hero{position:relative;height:560px;background:radial-gradient(120% 80% at 50% 30%,#fbfcfc 0%,#E6ECEA 70%,#dbe4e2 100%);overflow:hidden}
+.hero .pill{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:#fff;border-radius:30px;padding:7px 16px;font-size:12px;box-shadow:0 6px 16px rgba(42,77,74,.15);white-space:nowrap}
+.hero .wall{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.35) 40%,rgba(255,255,255,0) 60%)}
+.podium{position:absolute;left:50%;transform:translateX(-50%);bottom:100px;width:240px;height:105px}
+.podium .top{position:absolute;top:0;left:0;right:0;height:46px;border-radius:50%;background:linear-gradient(#ffffff,#eef2f1)}
+.podium .side{position:absolute;top:23px;left:0;right:0;bottom:0;background:linear-gradient(90deg,#d8e1df,#f4f7f6 45%,#cfd9d7);border-radius:0 0 50% 50%/0 0 30px 30px}
+.hero .pk{position:absolute;left:50%;bottom:150px;width:290px;transform:translateX(-50%) rotate(-6deg);filter:drop-shadow(0 24px 22px rgba(31,58,56,.28))}
+.hero .shadow{position:absolute;left:50%;bottom:175px;width:230px;height:26px;transform:translateX(-50%);background:radial-gradient(rgba(31,58,56,.25),transparent 70%)}
+.hero .txt{position:absolute;top:62px;right:0;left:0;text-align:center}
+.hero h1{font-size:30px;font-weight:700;line-height:1.35}
+.hero p{font-size:13px;color:var(--mut);margin-top:6px}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:90px}
+.btn{display:inline-block;background:var(--g);color:#fff;border-radius:30px;padding:9px 22px;font-size:13px;font-weight:500;box-shadow:0 6px 14px rgba(42,77,74,.25)}
+.btn.sm{padding:6px 14px;font-size:11px}
+.btn.lt{background:#fff;color:var(--g)}
+.hero .cta{position:absolute;bottom:62px;left:0;right:0;text-align:center;z-index:3}
+.cats{display:flex;justify-content:space-between;padding:20px 18px 10px}
+.cat{text-align:center;width:72px;font-size:11px;color:var(--g)}
+.cat .c{width:56px;height:56px;border-radius:50%;margin:0 auto 7px;background:linear-gradient(145deg,#3a6461,#2A4D4A);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(42,77,74,.22)}
+.promo{margin:26px 16px 0;position:relative;height:150px}
+.promo .card{position:absolute;bottom:0;left:0;right:0;height:96px;border-radius:18px;background:linear-gradient(100deg,#99D2CA,#cfe8e4)}
+.promo .t{position:absolute;right:18px;top:22px;z-index:2}
+.promo .t small{font-size:12px;color:var(--mut)}
+.promo .t b{display:block;font-size:22px;font-weight:700;margin-top:2px}
+.promo .strip{position:absolute;right:14px;bottom:14px;z-index:2;background:#fff;border-radius:10px;padding:6px 12px;font-size:11.5px}
+.promo img{position:absolute;left:4px;bottom:8px;width:190px;z-index:2;filter:drop-shadow(0 12px 12px rgba(0,0,0,.2))}
+.promo img.b{left:40px;bottom:36px;width:170px;transform:rotate(-12deg);z-index:1}
+.sec{padding:38px 18px 0}
+.ttl{text-align:center;font-size:20px;font-weight:600}
+.orn{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px 0 18px}
+.orn i{display:block;width:58px;height:1.5px;background:var(--g)}
+.orn b{width:6px;height:6px;border-radius:50%;background:var(--g)}
+.about{display:flex;gap:14px;align-items:center}
+.about .im{flex:0 0 150px;height:150px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#fff,#dfe7e5);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 22px rgba(0,0,0,.07)}
+.about .im img{width:150px;transform:rotate(-8deg)}
+.about h3{font-size:16px;margin-bottom:6px}
+.about p{font-size:11.5px;line-height:1.9;color:#4c5856}
+.ban{position:relative;height:150px;border-radius:16px;margin-bottom:12px;overflow:hidden;background:linear-gradient(100deg,#F4F6F5,#E3EAE8);box-shadow:0 8px 18px rgba(0,0,0,.06)}
+.ban .t{position:absolute;right:18px;top:30px}
+.ban h4{font-size:21px;font-weight:700}
+.ban p{font-size:11px;color:var(--mut);margin:4px 0 10px}
+.ban .im{position:absolute;left:8px;bottom:6px;width:200px;height:140px}
+.ban .im img{position:absolute;width:160px;filter:drop-shadow(0 10px 10px rgba(0,0,0,.2))}
+.ban .badge{position:absolute;left:12px;top:12px;background:var(--g);color:#fff;font-size:10px;border-radius:20px;padding:3px 10px;z-index:3}
+.ban.d{background:linear-gradient(100deg,#2A4D4A,#3d6763)}
+.ban.d h4,.ban.d p{color:#fff}
+.pay{margin-top:40px;position:relative;height:250px}
+.pay .tx{position:absolute;right:22px;top:20px}
+.pay .tx b{font-size:17px;display:block}
+.pay .tx span{font-size:11.5px;color:var(--mut)}
+.pay .band{position:absolute;left:0;right:0;bottom:0;height:120px;background:var(--g)}
+.pay .logos{position:absolute;right:14px;bottom:30px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start;width:190px}
+.pay .logos span{color:#fff;font-size:11px;font-family:Poppins;font-weight:600;border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:4px 9px}
+.phone{position:absolute;left:30px;bottom:26px;width:118px;height:214px;border-radius:24px;background:#111;padding:6px;transform:rotate(-12deg);box-shadow:0 20px 30px rgba(0,0,0,.3)}
+.phone .scr{width:100%;height:100%;border-radius:19px;background:linear-gradient(#fff,#eef3f2);overflow:hidden;position:relative}
+.phone .scr .nt{width:40px;height:10px;background:#111;border-radius:8px;margin:6px auto}
+.phone .scr .crd{margin:14px 8px;height:58px;border-radius:9px;background:linear-gradient(135deg,#99D2CA,#2A4D4A);position:relative}
+.phone .scr .crd:after{content:"";position:absolute;left:8px;top:12px;width:16px;height:12px;border-radius:3px;background:#e8d39a}
+.phone .scr .ok{margin:16px auto 0;width:38px;height:38px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center}
+.card2{position:absolute;left:110px;bottom:56px;width:120px;height:74px;border-radius:12px;background:linear-gradient(135deg,#2A4D4A,#1f3a38);transform:rotate(-12deg);box-shadow:0 14px 22px rgba(0,0,0,.3);color:#fff;font-size:11px;padding:10px;font-family:Poppins}
+.feat{background:var(--g);padding:34px 0 30px;margin-top:0}
+.feat .ttl{color:#fff}
+.feat .orn i,.feat .orn b{background:#fff}
+.row{display:flex;gap:10px;padding:0 16px}
+.pc{flex:1;background:#fff;border-radius:14px;padding:8px 8px 10px;text-align:center}
+.pc .im{height:82px;border-radius:10px;background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pc .im img{width:110px}
+.pc b{display:block;font-size:11px;margin-top:7px;line-height:1.5}
+.pc span{display:block;font-size:12px;font-weight:600;margin:3px 0 6px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:16px}
+.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots i.on{width:18px;border-radius:5px;background:#fff}
+.steps{display:flex;gap:10px}
+.st{flex:1;text-align:center;background:var(--bg);border-radius:14px;padding:16px 8px}
+.st .n{width:44px;height:44px;border-radius:50%;background:#fff;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 12px rgba(42,77,74,.12)}
+.st b{font-size:11.5px;line-height:1.6;display:block}
+.faq{margin-top:4px}
+.q{border:1px solid #e3eae8;border-radius:12px;padding:12px 14px;margin-bottom:8px;font-size:12.5px;display:flex;justify-content:space-between}
+.ft{background:var(--gd);color:#d9e4e2;margin-top:34px;padding:28px 20px 18px;text-align:center}
+.ft img{height:34px;margin-bottom:10px}
+.ft p{font-size:11.5px;line-height:1.9}
+.ft .lk{display:flex;justify-content:center;gap:14px;margin:12px 0;font-size:11px}
+.ft .cp{font-size:10px;opacity:.6;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;margin-top:6px}
+</style></head><body>
+
+<div class="bar">عرض ٣ بوكسات بـ ١٦٥ ريال · شحن لجميع مناطق المملكة</div>
+<div class="hd">
+  <div class="ic">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  </div>
+  <img src="logo-onlight.png" alt="MessLess">
+  <div class="ic">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.8"><path d="M5 7h14l-1.3 12.2a1 1 0 0 1-1 .8H7.3a1 1 0 0 1-1-.8z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wall"></div>
+  <div class="pill">✦ وصل حديثًا: مناديل إزالة البقع</div>
+  <div class="txt">
+    <h1>بقعة على ثوبك؟<br>امسحها وكمّل يومك</h1>
+    <p>مناديل صغيرة.. تتخلص فيها من البقع بأي مكان</p>
+  </div>
+  <div class="shadow"></div>
+  <div class="podium"><div class="side"></div><div class="top"></div></div>
+  <img class="pk" src="pouch-front.png" alt="">
+  <svg class="wave" viewBox="0 0 430 90" preserveAspectRatio="none"><path d="M0 40C90 95 180 95 260 60S390 10 430 30V90H0z" fill="#fff"/></svg>
+  <div class="cta"><span class="btn">تسوّق الآن ←</span></div>
+</section>
+
+<div class="cats">
+  <div class="cat"><div class="c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div>للشنطة</div>
+  <div class="cat"><div class="c"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M4 15l2-6h12l2 6v3H4z"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/></svg></div>للسيارة</div>
+  <div class="cat"><div class="c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="4" y="5" width="16" height="10" rx="1.5"/><path d="M2 19h20"/></svg></div>للدوام</div>
+  <div class="cat"><div class="c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 13l18-7-6 15-3-6z"/></svg></div>للسفر</div>
+  <div class="cat"><div class="c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1-3 4-3 7h3v11"/></svg></div>للمطاعم</div>
+</div>
+
+<div class="promo">
+  <div class="card"></div>
+  <img class="b" src="pouch-front.png" alt="">
+  <img src="pouch-front.png" alt="">
+  <div class="t"><small>عرض البوكسات</small><b>٣ بوكسات بـ ١٦٥</b></div>
+  <div class="strip">وفّر <b>٣٠ ريال</b> مع العرض</div>
+</div>
+
+<section class="sec">
+  <div class="ttl">من نحن؟</div>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="about">
+    <div>
+      <h3>MessLess <span style="font-weight:400;font-size:13px">.. وداعًا للبقع</span></h3>
+      <p>MessLess تساعدك تتخلص من البقع بسرعة وبدون تعقيد. لأن البقعة تجي دايمًا في وقت غلط: في الدوام، في المطعم، أو قبل موعد مهم. سوّينا مناديل صغيرة تشيلها معك، وتمسح فيها البقعة وتكمّل يومك.</p>
+      <div class="mono" style="margin-top:10px">MESS GONE. MOVE ON.</div>
+    </div>
+    <div class="im"><img src="pouch-front.png" alt=""></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="ttl">تصفّح حسب البوكس</div>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="ban">
+    <div class="t"><h4>بوكس واحد</h4><p>١٠ عبوات · ١٠٠ منديل</p><span class="btn sm">تسوّق الآن ←</span></div>
+    <div class="im"><img src="pouch-front.png" style="left:20px;top:16px;width:170px;transform:rotate(-8deg)" alt=""></div>
+  </div>
+  <div class="ban">
+    <div class="t"><h4>بوكسين</h4><p>٢٠ عبوة · ٢٠٠ منديل</p><span class="btn sm">تسوّق الآن ←</span></div>
+    <div class="im"><img src="pouch-front.png" style="left:40px;top:6px;transform:rotate(-14deg)" alt=""><img src="pouch-front.png" style="left:6px;top:40px;transform:rotate(-4deg)" alt=""></div>
+  </div>
+  <div class="ban d">
+    <span class="badge">الأكثر توفيرًا</span>
+    <div class="t"><h4>٣ بوكسات</h4><p>٣٠ عبوة · وفّر ٣٠ ريال</p><span class="btn sm lt">تسوّق الآن ←</span></div>
+    <div class="im"><img src="pouch-front.png" style="left:46px;top:0;width:150px;transform:rotate(-16deg)" alt=""><img src="pouch-front.png" style="left:24px;top:28px;width:150px;transform:rotate(-8deg)" alt=""><img src="pouch-front.png" style="left:2px;top:54px;width:150px;transform:rotate(0)" alt=""></div>
+  </div>
+</section>
+
+<section class="pay">
+  <div class="tx"><b>ادفع بالطريقة اللي تناسبك</b><span>دفع آمن وسريع داخل المتجر</span></div>
+  <div class="band"></div>
+  <div class="phone"><div class="scr"><div class="nt"></div><div class="crd"></div><div class="ok"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg></div></div></div>
+  <div class="card2">MessLess<br><span style="opacity:.6;font-size:9px">•••• 2026</span></div>
+  <div class="logos"><span>مدى</span><span>Apple Pay</span><span>VISA</span><span>Mastercard</span><span>STC Pay</span></div>
+</section>
+
+<section class="feat">
+  <div class="ttl">منتجات مميزة</div>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="row">
+    <div class="pc"><div class="im"><img src="pouch-front.png" alt=""></div><b>بوكس واحد<br><small style="font-weight:400;color:#66726f">١٠ عبوات</small></b><span>٦٥ ريال</span><i class="btn sm" style="font-style:normal">أضف للسلة</i></div>
+    <div class="pc"><div class="im"><img src="pouch-front.png" alt=""></div><b>بوكسين<br><small style="font-weight:400;color:#66726f">٢٠ عبوة</small></b><span>١٢٠ ريال</span><i class="btn sm" style="font-style:normal">أضف للسلة</i></div>
+    <div class="pc"><div class="im"><img src="pouch-front.png" alt=""></div><b>٣ بوكسات<br><small style="font-weight:400;color:#66726f">٣٠ عبوة</small></b><span>١٦٥ ريال</span><i class="btn sm" style="font-style:normal">أضف للسلة</i></div>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i></div>
+</section>
+
+<section class="sec">
+  <div class="ttl">٣ خطوات وتروح البقعة</div>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="steps">
+    <div class="st"><div class="n"><svg width="24" height="24" viewBox="0 0 80 80" fill="none" stroke="#2A4D4A" stroke-width="4"><rect x="12" y="40" width="54" height="28" rx="8"/><path d="M30 40c2-8 0-14 4-22l12 4c-3 7-1 12-2 18"/></svg></div><b>افتح العبوة<br>واسحب منديل</b></div>
+    <div class="st"><div class="n"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.8"><path d="M4 16c3-1 5-5 8-5s4 4 8 3"/><path d="M6 9c2-1 4-3 6-3"/></svg></div><b>امسح البقعة<br>بلطف</b></div>
+    <div class="st"><div class="n"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A4D4A" stroke-width="1.8"><rect x="4" y="9" width="16" height="11" rx="3"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg></div><b>سكّر العبوة<br>بإحكام</b></div>
+  </div>
+</section>
+
+<section class="sec faq">
+  <div class="ttl">الأسئلة الشائعة</div>
+  <div class="orn"><i></i><b></b><i></i></div>
+  <div class="q">تنفع على كل أنواع الأقمشة؟<span>+</span></div>
+  <div class="q">فيها كحول؟<span>+</span></div>
+  <div class="q">كم مدة التوصيل؟<span>+</span></div>
+</section>
+
+<footer class="ft">
+  <img src="logo-ondark.png" alt="MessLess">
+  <p>مناديل إزالة بقع سريعة وسهلة، تشيلها معك وين ما رحت</p>
+  <div class="lk"><span>سياسة الاستبدال</span><span>الشحن</span><span>تواصل معنا</span></div>
+  <div class="cp">© MessLess 2026 · جميع الحقوق محفوظة</div>
+</footer>
+</body></html>
