@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رشفة</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0a07;--card:#1a120c;--line:rgba(214,180,140,.22);--gold:#d6b48c;--cream:#f3e6d4;--mute:#a8957f}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--cream);font-family:'IBM Plex Sans Arabic',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Cormorant Garamond',serif}
+.bar{background:#1d140d;color:var(--gold);font-size:12.5px;text-align:center;padding:8px 12px;letter-spacing:.2px}
+header{position:absolute;top:34px;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:16px 18px}
+header svg{width:24px;height:24px;stroke:var(--cream);fill:none;stroke-width:1.6}
+.logo{font-weight:700;font-size:30px;letter-spacing:6px}
+.logo small{display:block;font-family:'Cormorant Garamond';font-size:11px;letter-spacing:6px;color:var(--gold);text-align:center;margin-top:-6px}
+.hero{position:relative;height:88vh;min-height:560px;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,4,.55) 0%,rgba(10,6,4,0) 25%,rgba(10,6,4,0) 45%,rgba(10,6,4,.85) 88%,var(--bg) 100%)}
+.hcap{position:absolute;bottom:56px;left:0;right:0;z-index:3;text-align:center;padding:0 24px}
+.hcap .en{font-style:italic;font-size:22px;color:var(--gold);letter-spacing:1px}
+.hcap h1{font-size:38px;font-weight:700;margin:6px 0 20px;line-height:1.25}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--cream);padding:12px 34px;font-size:15px;letter-spacing:1px;border-radius:2px;background:rgba(15,10,7,.35);backdrop-filter:blur(4px)}
+.btn.fill{background:var(--gold);color:#1a110b;font-weight:500}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:22px}.dots i{width:22px;height:2px;background:var(--gold)}.dots i+i{opacity:.35;width:12px}
+section{padding:46px 18px 10px}
+.st{text-align:center;margin-bottom:24px}
+.st .en{font-family:'Cormorant Garamond';font-size:15px;letter-spacing:6px;color:var(--gold);text-transform:uppercase}
+.st h2{font-size:25px;font-weight:500;margin-top:2px}
+.st .ln{width:44px;height:1px;background:var(--gold);margin:12px auto 0;opacity:.7}
+.cats{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;justify-content:space-between}
+.cat{flex:0 0 auto;text-align:center;font-size:13px;color:var(--mute);width:72px}
+.cat b{display:block;width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle at 50% 40%,#2a1d13,#140d08);margin-bottom:8px;overflow:hidden}
+.cat img{width:100%;height:100%;object-fit:contain;padding:8px}
+.cat.on{color:var(--cream)}.cat.on b{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.p{background:var(--card);border:1px solid rgba(214,180,140,.1);border-radius:4px;overflow:hidden;position:relative}
+.p .im{aspect-ratio:1;background:radial-gradient(circle at 50% 45%,#2d2015 0%,#160f0a 70%);display:flex;align-items:center;justify-content:center}
+.p .im img{width:86%;height:86%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
+.p .im img.ph{width:100%;height:100%;object-fit:cover}
+.p .tx{padding:12px 12px 14px}
+.p h3{font-size:15px;font-weight:500}
+.p .e{font-family:'Cormorant Garamond';font-size:13px;color:var(--mute);letter-spacing:1px}
+.p .pr{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.p .pr span{color:var(--gold);font-weight:500;font-size:15px}
+.p .pr a{width:30px;height:30px;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:18px;line-height:1}
+.tag{position:absolute;top:10px;right:10px;background:var(--gold);color:#1a110b;font-size:11px;padding:3px 9px;border-radius:2px;font-weight:500;z-index:2}
+.scroll{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.scroll .p{flex:0 0 46%}
+.band{position:relative;height:560px;margin-top:46px;overflow:hidden}
+.band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(10,6,4,.15) 22%,rgba(10,6,4,.2) 60%,rgba(10,6,4,.9) 92%,var(--bg))}
+.band .c{position:absolute;bottom:50px;left:0;right:0;z-index:2;text-align:center}
+.band .c p{font-family:'Cormorant Garamond';font-style:italic;font-size:21px;color:var(--cream);line-height:1.35}
+.band .c p b{font-family:'IBM Plex Sans Arabic';font-style:normal;color:var(--gold);font-weight:500}
+.about{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+.about img{width:100%;height:260px;object-fit:cover;border-radius:3px;filter:saturate(.9)}
+.about p{color:var(--mute);font-size:15px;line-height:1.9;text-align:center}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:8px}
+.info div{background:var(--bg);padding:18px 10px;text-align:center}
+.info b{display:block;color:var(--gold);font-weight:500;font-size:15px}
+.info small{color:var(--mute);font-size:12.5px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding:34px 18px 40px;text-align:center;color:var(--mute);font-size:13px}
+footer .logo{color:var(--cream);margin-bottom:14px}
+footer .lk{display:flex;gap:18px;justify-content:center;margin:16px 0;flex-wrap:wrap}
+.pay{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.pay span{border:1px solid var(--line);padding:5px 10px;border-radius:3px;font-size:11px;color:var(--cream)}
+.demo{position:fixed;bottom:12px;left:12px;z-index:9;font-size:10.5px;color:rgba(243,230,212,.75);background:rgba(15,10,7,.6);padding:4px 10px;border-radius:20px;letter-spacing:.5px;backdrop-filter:blur(3px)}
+@media(min-width:900px){
+ header{padding:22px 48px}.hero{height:92vh}.hcap h1{font-size:54px}
+ section{max-width:1180px;margin:0 auto;padding:70px 40px 10px}
+ .grid{grid-template-columns:repeat(4,1fr);gap:18px}.scroll .p{flex:0 0 23%}.scroll{margin:0;padding:0}
+ .cats{justify-content:center;gap:34px}.cat{width:96px}.cat b{width:96px;height:96px}
+ .band{height:620px}.about{grid-template-columns:1fr 1fr;gap:40px}.about p{text-align:right;font-size:17px}.about img{height:380px}
+ .info{grid-template-columns:repeat(4,1fr)}
+}
+</style></head><body>
+<div class="bar">التوصيل لحي مهد الذهب بـ ٥ ريال للطلبات فوق ٣٠ ريال ✦ أو استلم من الفرع</div>
+<header>
+ <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+ <div class="logo">رشفة<small>RUSHFA</small></div>
+ <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>
+</header>
+<div class="hero">
+ <video src="v/winter.mp4" autoplay muted loop playsinline></video>
+ <div class="hcap">
+  <div class="en serif">you &amp; me in rushfa</div>
+  <h1>دفا الشتاء في رشفة</h1>
+  <a class="btn" href="#w">اطلب بوكس الشتاء</a>
+  <div class="dots"><i></i><i></i></div>
+ </div>
+</div>
+
+<section>
+ <div class="cats">
+  <a class="cat on"><b><img src="img/hot-chocolate.webp"></b>الشتوية</a>
+  <a class="cat"><b><img src="img/freido-espresso.webp"></b>الباردة</a>
+  <a class="cat"><b><img src="img/cloud-espresso.webp"></b>الإسبريسو</a>
+  <a class="cat"><b><img src="img/tiramisu.webp"></b>الحلويات</a>
+  <a class="cat"><b><img src="img/pecan-pie.webp"></b>السناكات</a>
+ </div>
+</section>
+
+<section id="w">
+ <div class="st"><div class="en">Winter</div><h2>مجموعة الشتاء</h2><div class="ln"></div></div>
+ <div class="grid">
+  <div class="p"><span class="tag">جديد</span><div class="im"><img src="img/hot-chocolate.webp"></div><div class="tx"><h3>هوت شوكلت</h3><div class="e">Hot Chocolate</div><div class="pr"><span>١٥ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/gingerbread.webp"></div><div class="tx"><h3>جينجر بريد</h3><div class="e">Ginger Bread</div><div class="pr"><span>٧ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/french-toast.webp"></div><div class="tx"><h3>فرينش توست</h3><div class="e">French Toast</div><div class="pr"><span>١٥ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/pomegranate-chocolate.webp"></div><div class="tx"><h3>تشوكلت رمان</h3><div class="e">Pomegranate Chocolate</div><div class="pr"><span>٢٥ ر.س</span><a>+</a></div></div></div>
+ </div>
+</section>
+
+<div class="band">
+ <video src="v/coffee.mp4" autoplay muted loop playsinline></video>
+ <div class="c"><p dir="ltr">Some days begin with coffee<br>Great days begin with <b>رشفة</b></p><br><a class="btn fill" href="#c">اطلب قهوتك</a></div>
+</div>
+
+<section id="c">
+ <div class="st"><div class="en">Best Sellers</div><h2>الأكثر طلبًا</h2><div class="ln"></div></div>
+ <div class="scroll">
+  <div class="p"><div class="im"><img src="img/freido-espresso.webp"></div><div class="tx"><h3>الفريدو إسبريسو</h3><div class="e">Freido Espresso</div><div class="pr"><span>١٦ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/matcha-foam.webp"></div><div class="tx"><h3>فوم ماتشا</h3><div class="e">Matcha foam</div><div class="pr"><span>٢٥ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/cloud-espresso.webp"></div><div class="tx"><h3>كلاود إسبريسو</h3><div class="e">Cloud Espresso</div><div class="pr"><span>١٥ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img class="ph" src="img/americano.jpg"></div><div class="tx"><h3>امريكانو</h3><div class="e">Americano</div><div class="pr"><span>١٢ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/hibiscus.webp"></div><div class="tx"><h3>كركديه</h3><div class="e">Hibiscus</div><div class="pr"><span>١٢ ر.س</span><a>+</a></div></div></div>
+ </div>
+</section>
+
+<section>
+ <div class="st"><div class="en">Dessert</div><h2>الحلويات</h2><div class="ln"></div></div>
+ <div class="grid">
+  <div class="p"><div class="im"><img src="img/tiramisu.webp"></div><div class="tx"><h3>تيراميسو</h3><div class="e">Tiramisu</div><div class="pr"><span>٢٠ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/matilda-cake.webp"></div><div class="tx"><h3>ماتيلدا كيك</h3><div class="e">Matilda Cake</div><div class="pr"><span>٢٥ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/honey-cake.webp"></div><div class="tx"><h3>كيكة العسل</h3><div class="e">Honey cake</div><div class="pr"><span>٢٢ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/date-pecan-cake.webp"></div><div class="tx"><h3>كيكة التمر والبيكان</h3><div class="e">Date and Pecan Cake</div><div class="pr"><span>٢٤ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/cheese-madrid.webp"></div><div class="tx"><h3>تشيز مدريد</h3><div class="e">Cheese Madrid</div><div class="pr"><span>٢٣ ر.س</span><a>+</a></div></div></div>
+  <div class="p"><div class="im"><img src="img/dubai-sweet.webp"></div><div class="tx"><h3>حلى دبي</h3><div class="e">Dubai's sweet</div><div class="pr"><span>١٤ ر.س</span><a>+</a></div></div></div>
+ </div>
+ <div style="text-align:center;margin-top:24px"><a class="btn">عرض كل الحلويات</a></div>
+</section>
+
+<section>
+ <div class="st"><div class="en">Our Story</div><h2>عن رشفة</h2><div class="ln"></div></div>
+ <div class="about">
+  <img src="img/sign.jpg">
+  <p>في رشفة نؤمن إن اليوم الحلو يبدأ بكوب يتسوّى بحب. قهوة مختصة، وحلويات نحضرها كل يوم، وجلسة دافية تنتظرك من الصبح لين آخر الليل.</p>
+ </div>
+ <div class="info">
+  <div><b>٥ ر.س</b><small>توصيل للطلبات فوق ٣٠</small></div>
+  <div><b>مهد الذهب</b><small>منطقة التوصيل</small></div>
+  <div><b>٦ص – ٢ص</b><small>أوقات العمل</small></div>
+  <div><b>استلام</b><small>من الفرع</small></div>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">رشفة<small>RUSHFA</small></div>
+ <div class="lk"><a>الرئيسية</a><a>المنيو</a><a>سياسة الاستبدال</a><a>تواصل معنا</a></div>
+ <div>@rushfa.sa</div>
+ <div class="pay"><span>مدى</span><span>Apple Pay</span><span>VISA</span><span>Mastercard</span></div>
+</footer>
+<div class="demo">تصميم تجريبي · MENOVA</div>
+</body></html>
