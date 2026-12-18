@@ -33,6 +33,14 @@ For every new project:
 | **Badeen Display** | contemporary display | fashion, art, campaigns |
 | **Kufam** | modern Kufi with italics | tech, sport, energetic brands |
 | **Ruwudu / Alyamama** | contemporary serif | editorial, luxury, real estate |
+| **Baloo Bhaijaan 2** (400–800) | round, bubbly | kids, sweets, juice, fun brands |
+| **Cairo Play** (200–1000) | Cairo with playful ligatures | youth, gaming, sport, events |
+| **Reem Kufi Ink / Aref Ruqaa Ink** | color-font versions | big hero words, posters |
+| **Handjet** (100–900) | pixel/modular | tech, gaming, neon, night events |
+| **Vibes** | bold contemporary display | social posts, sales, youthful |
+| **Qahiri** | old Cairo Kufi | heritage, Egyptian/Levant food, coffee houses |
+| **Playpen Sans Arabic** (100–800) | handwriting | notes, kids, friendly cafes |
+| **Mirza** (400–700) | classic Naskh display | oud, perfume, heritage hospitality |
 
 ### Body / UI (readability)
 | Font | Character | Notes |
@@ -50,6 +58,11 @@ For every new project:
 | **Changa** (200–800) | squared, techy | gaming, tech, sport |
 | **Markazi Text** (400–700) | text serif | long reading, legal, books |
 | **IBM Plex Sans Arabic** | neutral corporate | only if nothing else fits |
+| **Vazirmatn** (100–900) | very clean, neutral | dashboards, forms, long UI |
+| **Estedad** (100–900) | modern, soft | apps, services, startups |
+| **Rubik** (300–900) | rounded, friendly | food delivery, apps |
+| **Harmattan** (400–700) | readable Naskh-sans | education, long text |
+| **Noto Naskh Arabic / Scheherazade New / Lateef** | traditional Naskh | Quran circles, education, legal text |
 
 ## Tajawal (always available)
 Tajawal is a core font for MENOVA: offer it in every specimen as one option, and use it whenever the client or platform (Salla/Zid theme) needs a safe, clean Arabic font. Pair a display font with Tajawal body for personality (e.g. Reem Kufi + Tajawal, El Messiri + Tajawal, Lalezar + Tajawal).
@@ -74,6 +87,10 @@ Tajawal is a core font for MENOVA: offer it in every specimen as one option, and
 | Stores (alt) | Almarai 800 | Almarai 400 | Poppins |
 | Coffee merch / minimal brown store | Tajawal 700 | Tajawal 300/400 | Jost |
 | Any project (safe + modern) | Tajawal 900 | Tajawal 400 | Manrope / Inter |
+
+## Premium (non-Google) fonts — reference only
+Popular in Saudi branding but licensed/commercial: 29LT Bukra, GE SS Two, Ping AR+LT, Somar, Frutiger Arabic, Bahij, DIN Next Arabic, Thmanyah Sans/Serif (free from Thmanyah for personal & commercial use — check license before embedding). Use them only if the client owns the license or supplies the files; otherwise pick the closest Google font:
+- 29LT Bukra → Alexandria / Kufam · GE SS Two → Tajawal / Almarai · DIN Next Arabic → Noto Kufi Arabic · Somar → Zain / Beiruti
 
 ## Setting Arabic correctly
 - `dir="rtl"` + `lang="ar"` on html; use logical CSS (`margin-inline-start`, `text-align:start`).
