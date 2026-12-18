@@ -40,7 +40,7 @@ For every new project:
 | **Alexandria** (100–900) | modern geometric, wide | great for luxury minimal + numbers |
 | **Readex Pro** (200–700) | rounded geometric | friendly, food & retail |
 | **Cairo** (200–1000) | tight, popular | dense menus, many items |
-| **Tajawal** (200–900) | light, clean | Salla/Zid default-feel, safe |
+| **Tajawal** (200–900) ⭐ | clean, modern, very Saudi | MUST-HAVE: user's favorite. Built into Salla & Zid & Canva; use 800–900 for headings, 400–500 body, 300 on dark. Bang Cafe store uses it |
 | **Almarai** (300–800) | Saudi, very readable | stores, gov-like trust |
 | **Beiruti** (200–900) | contemporary, crisp | fashion, beauty, editorial UI |
 | **Zain** (200–900) | modern, slightly condensed | stores, apps, cards |
@@ -50,6 +50,9 @@ For every new project:
 | **Changa** (200–800) | squared, techy | gaming, tech, sport |
 | **Markazi Text** (400–700) | text serif | long reading, legal, books |
 | **IBM Plex Sans Arabic** | neutral corporate | only if nothing else fits |
+
+## Tajawal (always available)
+Tajawal is a core font for MENOVA: offer it in every specimen as one option, and use it whenever the client or platform (Salla/Zid theme) needs a safe, clean Arabic font. Pair a display font with Tajawal body for personality (e.g. Reem Kufi + Tajawal, El Messiri + Tajawal, Lalezar + Tajawal).
 
 ## Ready pairings by industry (display + body + Latin)
 | Industry | Arabic display | Arabic body | Latin |
@@ -67,7 +70,10 @@ For every new project:
 | Kids / juice / fun | Reem Kufi Fun or Marhey | Readex Pro | Fredoka |
 | Ramadan / heritage events | Rakkas or Aref Ruqaa | Amiri | Cinzel |
 | Tech / apps | Kufam or Changa | Zain | Space Grotesk |
-| Stores (Salla/Zid) | Almarai 800 | Almarai 400 | Poppins |
+| Stores (Salla/Zid) | Tajawal 800 | Tajawal 400 | Poppins |
+| Stores (alt) | Almarai 800 | Almarai 400 | Poppins |
+| Coffee merch / minimal brown store | Tajawal 700 | Tajawal 300/400 | Jost |
+| Any project (safe + modern) | Tajawal 900 | Tajawal 400 | Manrope / Inter |
 
 ## Setting Arabic correctly
 - `dir="rtl"` + `lang="ar"` on html; use logical CSS (`margin-inline-start`, `text-align:start`).
