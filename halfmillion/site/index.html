@@ -2,233 +2,368 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>هاف مليون · المنيو</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هاف مليون — المنيو</title>
+<meta name="theme-color" content="#0F0E0D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#F1EBE3; --paper:#F8F4EE; --ink:#141110; --kraft:#B88A5A; --kraft-d:#8C6440;
-  --gold:#D9A441; --gold-l:#F3CF7A; --line:rgba(20,17,16,.12); --muted:#6E655D;
+  --navy:#0F0E0D; --navy2:#1B1917; --brand:#A47A4E; --brand2:#C49A6C;
+  --sand:#C9A574; --sand2:#F1EBE3; --sand3:#F7F2EC; --ink:#F7F2EC; --muted:#B7A996;
+  --card:#1C1A18; --line:rgba(241,235,227,.12);
 }
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{font-family:Alexandria,system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%}
-.lat{font-family:"Archivo Black",Alexandria,sans-serif;letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate}
+body{font-family:"Cairo",system-ui,sans-serif;background:var(--navy);color:var(--ink);overflow-x:hidden}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
-/* ---------- top bar ---------- */
-.top{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,48px);transition:background .4s,color .4s,box-shadow .4s;color:#fff}
-.top.solid{background:rgba(241,235,227,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-.logo{font-size:26px;line-height:1}
-.top nav{display:flex;gap:6px}
-.top nav a{font-size:14px;font-weight:600;padding:7px 14px;border-radius:99px;transition:background .25s}
-.top nav a:hover,.top nav a.on{background:rgba(255,255,255,.16)}
-.top.solid nav a:hover,.top.solid nav a.on{background:var(--ink);color:var(--cream)}
+/* ---------- journey bar ---------- */
+.journey{position:fixed;inset:0 0 auto 0;height:4px;z-index:60;background:rgba(235,216,183,.12)}
+.journey i{position:absolute;inset:0 0 0 auto;width:0;background:linear-gradient(90deg,var(--sand),var(--sand2))}
+.journey b{position:absolute;top:-13px;right:0;font-size:20px;transform:scaleX(-1);transition:right .1s linear;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:100svh;min-height:560px;background:#000;overflow:hidden;color:#fff}
-.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 70%,transparent 30%,rgba(0,0,0,.55) 100%),linear-gradient(to bottom,rgba(0,0,0,.55),transparent 30%,transparent 60%,rgba(0,0,0,.85))}
-.hero .txt{position:absolute;inset:auto 0 clamp(70px,12vh,130px) 0;text-align:center;padding:0 16px}
-.hero .mark{font-size:clamp(64px,12vw,150px);line-height:.9;color:var(--gold-l);text-shadow:0 0 40px rgba(217,164,65,.45);opacity:0;transform:translateY(24px) scale(.96);transition:1.2s cubic-bezier(.2,.7,.2,1)}
-.hero h1{font-weight:800;font-size:clamp(26px,4.4vw,52px);line-height:1.35;margin-top:14px;opacity:0;transform:translateY(20px);transition:1s .25s cubic-bezier(.2,.7,.2,1)}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--gold),var(--gold-l),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{font-weight:300;font-size:clamp(14px,1.6vw,18px);opacity:0;margin-top:8px;color:#e9dcc6;transition:1s .5s}
-.hero.show .mark,.hero.show h1{opacity:1;transform:none}
-.hero.show p{opacity:.9}
-.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:1.5px solid rgba(255,255,255,.6);border-radius:20px}
-.scroll-cue::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:var(--gold-l);animation:cue 1.8s infinite}
-@keyframes cue{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.hero video,.hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,13,.35) 0%,rgba(15,14,13,0) 30%,rgba(15,14,13,.25) 55%,rgba(15,14,13,.92) 86%,var(--navy) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:0 22px 64px;text-align:center}
+.mark{display:inline-flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transform:translateY(18px);animation:up 1.2s .3s cubic-bezier(.2,.7,.2,1) forwards}
+.mark .logo{width:76px;height:76px;object-fit:contain}
+.mark h1{font-size:46px;font-weight:700;letter-spacing:-.5px;line-height:1}
+.mark small{font-size:12px;letter-spacing:6px;color:var(--sand2);font-weight:500}
+.hero p{margin:18px auto 26px;max-width:330px;color:var(--sand3);opacity:0;animation:up 1.2s .7s cubic-bezier(.2,.7,.2,1) forwards;font-weight:300;line-height:1.8}
+.start{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:50px;background:var(--sand2);color:var(--navy);font-weight:600;opacity:0;animation:up 1.2s 1s cubic-bezier(.2,.7,.2,1) forwards;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.start span{display:inline-block;animation:step 1.4s infinite}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
-/* ---------- intro strip ---------- */
-.strip{background:var(--ink);color:var(--cream);overflow:hidden;white-space:nowrap;padding:14px 0;font-weight:600;font-size:15px}
-.strip .run{display:inline-flex;gap:40px;animation:run 28s linear infinite}
-.strip span::before{content:"✦";color:var(--gold);margin-left:40px}
-@keyframes run{to{transform:translateX(50%)}}
+/* ---------- sticky nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(15,14,13,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 16px 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 15px;border-radius:40px;font-size:14px;color:var(--muted);border:1px solid transparent;transition:.3s}
+.tab.on{color:var(--navy);background:var(--sand2);font-weight:600}
+.moods{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;align-items:center}
+.moods::-webkit-scrollbar{display:none}
+.moods em{flex:none;font-style:normal;font-size:12px;color:var(--sand);margin-left:4px}
+.mood{flex:none;font-size:12.5px;padding:6px 12px;border-radius:30px;border:1px solid var(--line);color:var(--sand3);transition:.3s;display:flex;gap:6px;align-items:center}
+.mood.on{border-color:var(--sand);background:rgba(217,185,138,.16)}
 
-/* ---------- sections ---------- */
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section.cat{padding:clamp(70px,10vw,120px) 0}
-section.cat:nth-of-type(even){background:var(--paper)}
-.cat-head{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:clamp(36px,6vw,64px)}
-.cat-head .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--kraft-d)}
-.cat-head .eyebrow b{font-family:"Archivo Black";font-weight:400;color:var(--ink);font-size:14px}
-.cat-head h2{font-weight:800;font-size:clamp(34px,5.4vw,68px);line-height:1.15;margin:8px 0 14px}
-.cat-head p{color:var(--muted);font-size:clamp(15px,1.5vw,17px);max-width:46ch}
-.photo{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:#ddd;box-shadow:0 30px 60px -30px rgba(20,17,16,.45)}
-.photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.photo.in img{transform:scale(1)}
-.photo .tag{position:absolute;top:16px;right:16px;background:rgba(241,235,227,.92);color:var(--ink);font-size:12px;font-weight:600;padding:6px 12px;border-radius:99px}
-.photo.cold{background:linear-gradient(160deg,#2a211b,#120e0c);display:grid;place-items:center}
-.photo.cold .glass{width:46%;aspect-ratio:3/5;border-radius:10px 10px 28px 28px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.18);position:relative;overflow:hidden}
-.photo.cold .glass i{position:absolute;inset:auto 0 0 0;height:72%;background:linear-gradient(180deg,#c59a6a,#6b4a2e);animation:fill 4s ease-in-out infinite alternate}
-.photo.cold .glass u{position:absolute;width:22%;aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.5);animation:ice 3s ease-in-out infinite}
-@keyframes fill{to{height:78%}}
-@keyframes ice{50%{transform:translateY(-8px) rotate(8deg)}}
+/* ---------- sections + footsteps ---------- */
+main{padding:6px 0 40px;position:relative}
+.sec{position:relative;padding:34px 16px 8px}
+.steps{display:flex;justify-content:center;gap:16px;height:46px;margin:0 auto 12px}
+.steps i{width:13px;height:19px;background:var(--sand);opacity:0;border-radius:50% 50% 45% 45%;transform:scale(.4);position:relative}
+.steps i:before,.steps i:after{content:"";position:absolute;top:-5px;width:5px;height:6px;border-radius:50%;background:inherit}
+.steps i:before{right:1px}.steps i:after{left:1px}
+.steps i:nth-child(odd){margin-top:22px}
+.sec.seen .steps i{animation:print .5s forwards}
+.sec.seen .steps i:nth-child(2){animation-delay:.25s}.sec.seen .steps i:nth-child(3){animation-delay:.5s}.sec.seen .steps i:nth-child(4){animation-delay:.75s}
+@keyframes print{60%{opacity:.75;transform:scale(1.15)}to{opacity:.45;transform:scale(1)}}
+.head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.head h2{font-size:26px;font-weight:700}
+.head h2 small{display:block;font-size:12px;color:var(--sand);font-weight:500;letter-spacing:1px;margin-bottom:4px}
+.head span{font-size:12px;color:var(--muted)}
 
-.items{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.item{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px;transition:transform .35s,box-shadow .35s,border-color .35s}
-.item:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(20,17,16,.4);border-color:transparent}
-.item .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.item h3{font-weight:600;font-size:19px;line-height:1.4}
-.item .en{font-size:12px;color:var(--muted);direction:ltr;text-align:right}
-.item p{font-size:14px;color:var(--muted);line-height:1.7}
-.sizes{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
-.sizes span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--paper)}
-.sizes span{direction:ltr}.sizes span b{font-weight:800;margin-left:8px;padding-left:8px;border-left:1px solid var(--line);direction:rtl;unicode-bidi:isolate}
-.star{display:inline-block;font-size:11px;font-weight:600;background:var(--ink);color:var(--gold-l);padding:3px 10px;border-radius:99px;white-space:nowrap}
-.winter .star{background:#8C2F1C;color:#fff}
+.banner{position:relative;border-radius:22px;overflow:hidden;margin-bottom:14px}
+.banner video,.banner img{display:block;width:100%;height:auto}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,14,13,.85),rgba(15,14,13,0) 60%)}
+.banner p{position:absolute;bottom:14px;right:16px;left:16px;z-index:2;font-size:13.5px;line-height:1.7;color:var(--sand3)}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{position:relative;background:var(--card);border-radius:20px;overflow:hidden;text-align:right;border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.7,.2,1),opacity .4s,filter .4s;opacity:0;transform:translateY(24px)}
+.card.in{opacity:1;transform:none}
+.card.dim{opacity:.28;filter:grayscale(.7)}
+.card:active{transform:scale(.97)}
+.ph{position:relative;aspect-ratio:1/1.05;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}
+.card.in .ph img{animation:breathe 9s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1.08)}}
+.tag{position:absolute;top:10px;right:10px;font-size:10.5px;padding:4px 9px;border-radius:20px;background:rgba(15,14,13,.72);backdrop-filter:blur(6px);color:var(--sand2)}
+.body{padding:11px 12px 13px}
+.body h3{font-size:15.5px;font-weight:600;line-height:1.35}
+.body p{font-size:11.5px;color:var(--muted);margin:4px 0 9px;line-height:1.55;min-height:36px}
+.price{display:flex;align-items:center;justify-content:space-between}
+.price b{font-size:16px;color:var(--sand2);font-weight:700}
+.price b small{font-size:10.5px;font-weight:400;color:var(--muted);margin-right:3px}
+.price i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(217,185,138,.15);color:var(--sand2);font-size:16px}
 
-/* ---------- plus ---------- */
-.plus{background:var(--ink);color:var(--cream);text-align:center;padding:clamp(70px,10vw,110px) 16px;position:relative;overflow:hidden}
-.plus .big{font-size:clamp(70px,13vw,160px);line-height:1;color:var(--gold-l)}
-.plus h2{font-weight:800;font-size:clamp(24px,3.6vw,40px);margin:12px 0 6px}
-.plus p{color:#cbbfb0}
-.plus .btn{display:inline-block;margin-top:24px;background:var(--gold);color:var(--ink);font-weight:800;padding:14px 30px;border-radius:99px;transition:transform .25s}
-.plus .btn:hover{transform:translateY(-2px)}
-.coin{position:absolute;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e3b24f 45%,#9a6a1c);opacity:.5;animation:float 7s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-22px) rotate(25deg)}}
+/* iced: code-made life */
+.live .ph:before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.22) 48%,transparent 60%);transform:translateX(120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{0%,30%{transform:translateX(120%)}70%,100%{transform:translateX(-120%)}}
+.drops{position:absolute;inset:0;z-index:3;pointer-events:none}
+.drops i{position:absolute;width:3px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 2px rgba(255,255,255,.6);animation:drip 5s linear infinite;opacity:0}
+@keyframes drip{0%{opacity:0;transform:translateY(0)}10%{opacity:.9}80%{opacity:.8}100%{opacity:0;transform:translateY(46px)}}
+.dust{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.dust i{position:absolute;bottom:18%;width:2px;height:2px;border-radius:50%;background:var(--sand2);opacity:0;animation:dust 6s linear infinite}
+@keyframes dust{0%{opacity:0;transform:translate(0,0)}15%{opacity:.8}100%{opacity:0;transform:translate(-90px,-26px)}}
 
-footer{padding:34px 16px;text-align:center;font-size:13px;color:var(--muted)}
-footer b{color:var(--ink)}
+/* beans strip */
+.take{margin:30px 16px 0;border-radius:24px;overflow:hidden;position:relative;min-height:220px;display:flex;align-items:flex-end}
+.take img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.take:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,14,13,0),rgba(15,14,13,.92) 70%)}
+.take div{position:relative;z-index:2;padding:22px;max-width:70%}
+.take h3{font-size:22px;margin-bottom:6px}
+.take p{font-size:13px;color:var(--sand3);line-height:1.7;margin-bottom:12px}
+.take a{display:inline-block;font-size:13px;padding:8px 16px;border-radius:30px;background:var(--sand2);color:var(--navy);font-weight:600;text-decoration:none}
 
-@media (max-width:860px){
-  .cat-head{grid-template-columns:1fr}
-  .photo{aspect-ratio:5/4}
-  .items{grid-template-columns:1fr}
-  .top nav{display:none}
+footer{text-align:center;padding:40px 20px 50px;color:var(--muted);font-size:12px;line-height:2}
+footer b{color:var(--sand2);font-size:15px;display:block;margin-bottom:4px}
+.note{display:inline-block;margin-top:10px;font-size:10.5px;padding:4px 10px;border:1px dashed var(--line);border-radius:20px}
+
+/* ---------- sheet ---------- */
+.veil{position:fixed;inset:0;background:rgba(12,8,5,.6);opacity:0;pointer-events:none;transition:.4s;z-index:80}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:90;max-height:92svh;overflow:auto;background:var(--navy2);border-radius:28px 28px 0 0;transform:translateY(105%);transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 -20px 60px rgba(0,0,0,.5)}
+.open .veil{opacity:1;pointer-events:auto}
+.open .sheet{transform:none}
+.grab{position:absolute;top:10px;left:50%;width:42px;height:4px;margin-left:-21px;border-radius:4px;background:rgba(255,255,255,.35);z-index:3}
+.close{position:absolute;top:16px;left:16px;z-index:3;width:36px;height:36px;border-radius:50%;background:rgba(15,14,13,.6);backdrop-filter:blur(6px);font-size:18px}
+.media{position:relative;overflow:hidden;background:#1A120D}
+.media img,.media video{display:block;width:100%;height:auto}
+.media img{animation:breathe 10s ease-in-out infinite alternate}
+.media:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--navy2),rgba(39,27,20,0) 45%)}
+.info{padding:0 20px 34px;margin-top:-34px;position:relative;z-index:2}
+.info .org{font-size:12px;color:var(--sand);letter-spacing:.5px}
+.info h3{font-size:28px;margin:4px 0 8px}
+.info .desc{color:var(--sand3);font-size:14px;line-height:1.85;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.chips span{font-size:12px;padding:6px 11px;border-radius:20px;background:rgba(217,185,138,.12);color:var(--sand2);border:1px solid rgba(217,185,138,.22)}
+.meters{display:grid;gap:12px;margin:18px 0 20px}
+.meter{display:grid;grid-template-columns:62px 1fr 26px;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.meter div{height:7px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.meter div i{display:block;height:100%;width:0;border-radius:7px;background:linear-gradient(270deg,var(--sand),var(--sand2));transition:width 1.1s cubic-bezier(.2,.8,.2,1) .35s}
+.meter b{color:var(--sand2);font-weight:600;text-align:left}
+.cupbox{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.cup{position:relative;width:46px;height:50px;border:2.5px solid var(--sand2);border-top:0;border-radius:0 0 14px 14px;overflow:hidden;flex:none}
+.cup:after{content:"";position:absolute;left:-12px;top:10px;width:9px;height:18px;border:2.5px solid var(--sand2);border-right:0;border-radius:10px 0 0 10px}
+.cup i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#4a2a14,#8a5530);transition:height 1.6s cubic-bezier(.3,.7,.2,1) .4s}
+.cupbox p{font-size:12.5px;color:var(--muted);line-height:1.6}
+.cupbox p b{display:block;color:var(--sand3);font-size:14px}
+.buy{display:flex;align-items:center;justify-content:space-between;margin-top:20px;padding:16px 18px;border-radius:18px;background:var(--sand2);color:var(--navy)}
+.buy b{font-size:22px}
+.buy span{font-size:13px;font-weight:600}
+@media (min-width:760px) and (max-width:1023px){
+  .grid{grid-template-columns:repeat(3,1fr)}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (min-width:1024px){
+  .hero-in{text-align:right;padding:0 7vw 9vh;display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px}
+  .mark{align-items:flex-start}
+  .mark .logo{width:92px;height:92px}
+  .mark h1{font-size:96px}
+  .mark small{font-size:14px;letter-spacing:10px}
+  .hero p{grid-column:1;margin:22px 0 0;max-width:460px;font-size:19px;text-align:right}
+  .hero-in>.mark{grid-column:1}
+  .start{grid-column:2;grid-row:1/3;align-self:end;padding:16px 32px;font-size:17px}
+  .hero video,.hero .poster{object-position:50% 55%}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:0 max(40px,calc((100vw - 1240px)/2))}
+  .nav .tabs{padding:16px 0;margin:0;max-width:none}
+  .nav .moods{padding:16px 0;margin:0;max-width:none}
+  .tab{font-size:15px;padding:9px 18px}
+  .tab:hover{color:var(--sand2)}
+  .mood{font-size:13px;padding:7px 14px}
+  .mood:hover{border-color:rgba(217,185,138,.5)}
+  main{max-width:1240px;margin:0 auto;padding:10px 40px 40px}
+  .sec{padding:60px 0 20px}
+  .steps{margin-bottom:22px}
+  .head{margin-bottom:26px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .head h2{font-size:40px}
+  .head h2 small{font-size:13px;letter-spacing:3px}
+  .head span{font-size:14px}
+  .row{display:grid;grid-template-columns:470px 1fr;gap:28px;align-items:start}
+  .banner{position:sticky;top:110px;margin:0;border-radius:26px}
+  .banner p{font-size:16px;bottom:24px;right:24px;left:24px}
+  .grid{grid-template-columns:repeat(3,1fr);gap:18px}
+  .ph{aspect-ratio:1/1}
+  .body{padding:14px 16px 16px}
+  .body h3{font-size:17px}
+  .body p{font-size:13px}
+  .price b{font-size:18px}
+  .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.35);border-color:rgba(217,185,138,.35)}
+  .card:hover .ph img{transform:scale(1.1)}
+  .card:hover .price i{background:var(--sand2);color:var(--navy)}
+  .take{max-width:1160px;margin:50px auto 0;min-height:340px}
+  .take div{max-width:44%;padding:44px}
+  .take h3{font-size:34px}
+  .take p{font-size:16px}
+  footer{font-size:13px}
+  /* sheet becomes a centered modal */
+  .sheet{left:50%;right:auto;top:50%;bottom:auto;width:min(1000px,92vw);max-height:84vh;border-radius:28px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;
+    transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s}
+  .open .sheet{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+  .grab{display:none}
+  .close{left:auto;right:16px}
+  .media{height:auto;order:2;display:flex;align-items:center}
+  .media:after{background:linear-gradient(270deg,var(--navy2),rgba(39,27,20,0) 30%)}
+  .info{margin:0;padding:48px 44px;overflow:auto;max-height:84vh}
+  .info h3{font-size:38px}
+  .info .desc{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.mark,.hero p,.start{opacity:1;transform:none}}
+
+/* ---------- section accents ---------- */
+body{background:radial-gradient(1200px 600px at 85% -10%,rgba(227,154,75,.10),transparent 60%),var(--navy)}
+.sec{--ac:#E39A4B;--ac2:#F2C08A}
+.sec:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(closest-side at 80% 35%,color-mix(in srgb,var(--ac) 15%,transparent),transparent)}
+.steps i{background:var(--ac)}
+.head h2 small{color:var(--ac);font-weight:700}
+.head h2:after{content:"";display:block;width:46px;height:3px;border-radius:3px;margin-top:10px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.banner{box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 35%,transparent),0 18px 50px -18px color-mix(in srgb,var(--ac) 55%,transparent)}
+.banner:after{content:"";position:absolute;inset:auto 0 0 0;height:55%;z-index:1;pointer-events:none;background:linear-gradient(0deg,color-mix(in srgb,var(--ac) 28%,rgba(20,13,9,.85)),transparent)}
+.card{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--ac) 9%,var(--card)));border-color:color-mix(in srgb,var(--ac) 22%,transparent)}
+.card:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;z-index:3;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.price b{color:var(--ac2)}
+.price i{background:var(--ac);color:#1A120D;font-weight:700}
+.tag{background:var(--ac);color:#1A120D;font-weight:600;backdrop-filter:none}
+.tab.on{background:var(--tac,var(--sand2));color:#1A120D}
+.mood{border-color:color-mix(in srgb,var(--mc) 45%,transparent);background:color-mix(in srgb,var(--mc) 10%,transparent)}
+.mood.on{border-color:var(--mc);background:var(--mc);color:#1A120D;font-weight:600}
+.journey i{background:linear-gradient(90deg,#E39A4B,#5FB3D3,#E8C547,#E0A526,#D2667D)}
+@media(min-width:1000px){.card:hover{border-color:var(--ac);box-shadow:0 18px 40px -10px color-mix(in srgb,var(--ac) 45%,transparent)}.card:hover .price i{background:var(--ac2);color:#1A120D}}
+.hm{font-family:"Cairo",sans-serif;font-weight:900;letter-spacing:-2px;line-height:1}
+.mark h1.hm{font-size:clamp(64px,14vw,150px);color:var(--sand2)}
+footer b.hm{font-size:30px;letter-spacing:-1px}
 </style>
 </head>
 <body>
+<div class="journey" aria-hidden="true"><i></i><b>☕</b></div>
 
-<header class="top" id="top">
-  <a href="#home" class="logo lat">½M</a>
-  <nav>
-    <a href="#hot">الحارة</a><a href="#cold">الباردة</a><a href="#winter">الشتوي</a><a href="#sweet">الحلا</a>
-  </nav>
+<header class="hero">
+  <img class="poster" src="img/hero-poster.jpg" alt="">
+  <video src="video/hero.mp4" poster="img/hero-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+  <div class="hero-in">
+    <div class="mark">
+      <h1 class="hm" dir="ltr">1/2M</h1>
+      <small>HALF MILLION</small>
+    </div>
+    <p>قهوتك تستاهل نص مليون.. محاصيل مختارة، وكل كوب بنفس الفخامة.</p>
+    <a class="start" href="#menu">شوف المنيو <span>↓</span></a>
+  </div>
 </header>
 
-<section class="hero" id="home">
-  <img class="poster" src="img/hero-poster.jpg" alt="">
-  <video id="hv" src="video/hero.mp4" muted playsinline preload="auto" poster="img/hero-poster.jpg"></video>
-  <div class="shade"></div>
-  <div class="txt">
-    <div class="mark lat">½M</div>
-    <h1>قهوتك تستاهل <em>نص مليون</em></h1>
-    <p>قهوة مختصة · من يوم بدينا</p>
-  </div>
-  <div class="scroll-cue"></div>
-</section>
+<nav class="nav" id="menu">
+  <div class="tabs" id="tabs"></div>
+  <div class="moods" id="moods"><em>وش مزاجك؟</em></div>
+</nav>
 
-<div class="strip"><div class="run">
-  <span>سيقنتشر <bdi class="lat">½M</bdi></span><span>دارك هوت تشوكلت</span><span>كرك موزون</span><span>سيريال لاتيه</span><span>إسبريسو فريدو</span><span>هوت كوكيز</span>
-  <span>سيقنتشر <bdi class="lat">½M</bdi></span><span>دارك هوت تشوكلت</span><span>كرك موزون</span><span>سيريال لاتيه</span><span>إسبريسو فريدو</span><span>هوت كوكيز</span>
-</div></div>
+<main id="main"></main>
 
-<main>
-<section class="cat" id="hot">
-  <div class="wrap">
-    <div class="cat-head">
-      <div class="rv">
-        <span class="eyebrow"><b>01 ر.س</b> المشروبات الحارة</span>
-        <h2>دفا الكوب<br>بين يدينك</h2>
-        <p>من السيقنتشر اللي يعرفنا فيه الكل، لين الدارك هوت تشوكلت بالتشوكلت البلجيكي الخام.</p>
-      </div>
-      <div class="photo rv"><img src="img/darkhot.jpg" alt="دارك هوت تشوكلت"><span class="tag">رجع للشتاء ☕</span></div>
-    </div>
-    <div class="items">
-      <div class="item rv"><div class="row"><h3>سيقنتشر <bdi class="lat">½M</bdi></h3><span class="star">الأشهر</span></div><div class="en">½M Signature</div><p>توقيعنا الخاص، متوازن وناعم بحلاوة موزونة.</p><div class="sizes"><span>9oz<b>15 ر.س</b></span><span>12oz<b>18 ر.س</b></span></div></div>
-      <div class="item rv"><div class="row"><h3>دارك هوت تشوكلت</h3><span class="star">موسمي</span></div><div class="en">Dark Hot Chocolate</div><p>تشوكلت بلجيكي خام، غني ودافي.</p><div class="sizes"><span>9oz</span><span>12oz</span></div></div>
-      <div class="item rv"><div class="row"><h3>لاتيه</h3></div><div class="en">Latte</div><p>إسبريسو مختص مع حليب مبخّر ورغوة ناعمة.</p><div class="sizes"><span>9oz</span><span>12oz</span></div></div>
-      <div class="item rv"><div class="row"><h3>كابتشينو</h3></div><div class="en">Cappuccino</div><p>رغوة كثيفة وإسبريسو بطعم واضح.</p><div class="sizes"><span>9oz</span><span>12oz</span></div></div>
-      <div class="item rv"><div class="row"><h3>هوت تشوكلت</h3></div><div class="en">Hot Chocolate</div><p>كلاسيكي وكريمي، يناسب كل الأوقات.</p><div class="sizes"><span>9oz</span><span>12oz</span></div></div>
-    </div>
+<section class="take">
+  <img src="img/p-westvalley.jpg" alt="محاصيل هاف مليون" loading="lazy">
+  <div>
+    <h3>هاف مليون بلس</h3>
+    <p>اشترك واستمتع بـ ٣٠ كوب بـ ٧٧ ريال بس.. وقهوتك المفضلة كل يوم.</p>
+    <a href="#menu">اكتشف المنيو ←</a>
   </div>
 </section>
 
-<section class="cat" id="cold">
-  <div class="wrap">
-    <div class="cat-head">
-      <div class="rv">
-        <span class="eyebrow"><b>02 ر.س</b> المشروبات الباردة</span>
-        <h2>برودة<br>على مزاجك</h2>
-        <p>آيس سيقنتشر، وسيريال لاتيه، وإسبريسو فريدو بمحصول إثيوبي مختص.</p>
-      </div>
-      <div class="photo cold rv"><div class="glass"><i></i><u style="top:30%;right:18%"></u><u style="top:44%;left:20%;animation-delay:-1.2s"></u><u style="top:58%;right:34%;animation-delay:-2s"></u></div><span class="tag">Iced</span></div>
-    </div>
-    <div class="items">
-      <div class="item rv"><div class="row"><h3>آيس سيقنتشر <bdi class="lat">½M</bdi></h3><span class="star">الأشهر</span></div><div class="en">Iced ½M Signature</div><p>نفس التوقيع، بنسخة باردة ومنعشة.</p><div class="sizes"><span>12oz</span><span>16oz</span></div></div>
-      <div class="item rv"><div class="row"><h3>سيريال لاتيه</h3></div><div class="en">Cereal Latte</div><p>لاتيه بارد بطعم السيريال، حلو وخفيف.</p><div class="sizes"><span>12oz<b>19 ر.س</b></span><span>16oz<b>23 ر.س</b></span></div></div>
-      <div class="item rv"><div class="row"><h3>إسبريسو فريدو</h3></div><div class="en">Espresso Freddo</div><p>إسبريسو مبرّد بحبوب إثيوبية، ورغوة كريمية ناعمة.</p><div class="sizes"><span>12oz</span></div></div>
-      <div class="item rv"><div class="row"><h3>آيس ماتشا لاتيه</h3></div><div class="en">Iced Matcha Latte</div><p>ماتشا ناعمة مع حليب بارد.</p><div class="sizes"><span>12oz<b>19 ر.س</b></span></div></div>
-      <div class="item rv"><div class="row"><h3>كركديه بارد</h3></div><div class="en">Iced Hibiscus</div><p>منعش بلون أحمر وطعم حامض خفيف.</p><div class="sizes"><span>9oz<b>17 ر.س</b></span><span>12oz<b>21 ر.س</b></span></div></div>
-    </div>
-  </div>
-</section>
+<footer>
+  <b dir="ltr" class="hm">1/2M</b>
+  هاف مليون · قهوة مختصة<br>
+  @halfmillion_sa
+  <div class="note">تصميم تجريبي — الأسعار للعرض فقط · تصميم MENOVA</div>
+</footer>
 
-<section class="cat winter" id="winter">
-  <div class="wrap">
-    <div class="cat-head">
-      <div class="rv">
-        <span class="eyebrow"><b>03 ر.س</b> الشتوي ☃️</span>
-        <h2>كرك موزون<br>وكشتة</h2>
-        <p>نكهات طبيعية، ومتوفّر في كل فروعنا حول المملكة، بس بالشتاء.</p>
-      </div>
-      <div class="photo rv"><img src="img/karak.jpg" alt="كرك موزون"><span class="tag">بس بالشتاء 🪵</span></div>
-    </div>
-    <div class="items">
-      <div class="item rv"><div class="row"><h3>كرك موزون</h3><span class="star">جديد</span></div><div class="en">Karak</div><p>كرك بالهيل والزعفران، موزون مثل ما تحبه.</p><div class="sizes"><span>9oz</span><span>12oz</span></div></div>
-      <div class="item rv"><div class="row"><h3>دارك هوت تشوكلت</h3><span class="star">موسمي</span></div><div class="en">Dark Hot Chocolate</div><p>مشروب الشتاء اللي تنتظره كل سنة.</p><div class="sizes"><span>9oz</span><span>12oz</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="cat" id="sweet">
-  <div class="wrap">
-    <div class="cat-head">
-      <div class="rv">
-        <span class="eyebrow"><b>04 ر.س</b> الحلا</span>
-        <h2>نصّك الثاني<br>من الحلا</h2>
-        <p>كل يوم نجهّز كوكيز دبل تشوكلت من الفرن، ونكمّل لذّته بآيسكريم الفانيلا.</p>
-      </div>
-      <div class="photo rv"><img src="img/cookie.jpg" alt="هوت كوكيز"><span class="tag">من الفرن 🍪</span></div>
-    </div>
-    <div class="items">
-      <div class="item rv"><div class="row"><h3>هوت كوكيز دبل تشوكلت</h3><span class="star">حلا الويكند</span></div><div class="en">Hot Double Chocolate Cookies</div><p>كوكيز دافية مع آيسكريم فانيلا يذوب معها بكل لقمة.</p></div>
-    </div>
-  </div>
-</section>
-</main>
-
-<section class="plus">
-  <span class="coin" style="top:14%;right:10%"></span><span class="coin" style="top:62%;right:22%;animation-delay:-2s;width:26px;height:26px"></span><span class="coin" style="top:24%;left:12%;animation-delay:-4s"></span><span class="coin" style="bottom:12%;left:24%;animation-delay:-1s;width:22px;height:22px"></span>
-  <div class="big lat rv">30</div>
-  <h2 class="rv">كوب قهوة مختصة بـ ٧٧ ريال بس</h2>
-  <p class="rv">مع اشتراك هاف مليون بلس، قهوتك دايمة.</p>
-  <a class="btn rv" href="#home">اشترك من التطبيق</a>
-</section>
-
-<footer>تصميم تجريبي · <b>MENOVA</b></footer>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <span class="grab"></span>
+  <button class="close" id="close" aria-label="إغلاق">✕</button>
+  <div class="media" id="media"></div>
+  <div class="info" id="info"></div>
+</div>
 
 <script>
-const hero=document.querySelector('.hero'),v=document.getElementById('hv'),top_=document.getElementById('top');
-const start=()=>{hero.classList.add('show')};
-v.addEventListener('playing',()=>setTimeout(start,2600),{once:true});
-v.play().catch(start);setTimeout(start,4000);
-v.addEventListener('ended',()=>{v.pause()});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('item')?(i%2)*90:0)+'ms';io.observe(el)});
-const links=[...document.querySelectorAll('.top nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-addEventListener('scroll',()=>{top_.classList.toggle('solid',scrollY>innerHeight*.85);let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))},{passive:true});
+const MOODS={classic:"كلاسيكية وحلوة",fruit:"فاكهية ومنعشة",floral:"عطرية وخفيفة",unique:"فريدة ومعقدة"};
+const MOOD_ICON={classic:"🍫",fruit:"🍊",floral:"🌸",unique:"✨"};
+const SECTIONS=[
+ {id:"hot",tab:"الحارة",title:"الحارة",en:"HOT BAR",note:"إسبريسو إثيوبي يومي",banner:{pos:"50% 50%",img:"img/b-espresso.jpg",text:"إسبريسو إثيوبي بكريما ذهبية.. أساس كل كوب عندنا."}},
+ {id:"filter",tab:"مقطّرة",title:"القهوة المقطّرة",en:"V60 BAR",note:"محاصيل مختارة",banner:{img:"img/b-gotito.jpg",text:"نحضّرها على مهل بالـ V60.. عشان تطلع كل نكهات المحصول."}},
+ {id:"cold",tab:"باردة",title:"الباردة",en:"COLD BAR",note:"منعشة لحر الرياض",banner:{img:"img/b-freddo.jpg",text:"إسبريسو فريدو برغوة كريمية.. البارد اللي يليق بنص مليون."}},
+ {id:"winter",tab:"شتوي",title:"الشتوي",en:"WINTER",note:"#مشروب_الشتاء",banner:{img:"img/b-karak.jpg",text:"دفا الشتاء في كوب.. نصّك الثاني ❄️"}},
+ {id:"sweet",tab:"حلا",title:"الحلا",en:"SWEETS",note:"يرافق قهوتك",banner:{img:"img/b-cookie.jpg",text:"هوت كوكيز دبل تشوكلت مع آيسكريم الفانيلا."}}
+];
+const ITEMS=[
+ {s:"hot",n:"كوب كرزة البن",d:"كوب هاف مليون الجديد",p:85,img:"img/p-cups.jpg",m:"classic",org:"إصدار خاص",notes:["حراري","أنيق"],acid:1,body:1,sweet:1,cup:0,tag:"جديد",desc:"كوب هاف مليون الجديد بلون كرزة البن.. يحافظ على قهوتك حارة لين آخر رشفة."},
+ {s:"hot",n:"إسبريسو إثيوبي",d:"شوت مركّز بكريما ذهبية",p:12,img:"img/p-espresso.jpg",m:"floral",org:"إثيوبيا",notes:["زهور","توت","شوكولاتة داكنة"],acid:3,body:4,sweet:3,cup:60,desc:"حبوب إثيوبية بإيحاءات زهرية وفاكهية، تطلع بكريما ذهبية كثيفة."},
+ {s:"filter",n:"وست فالي",d:"V60 · كوستاريكا",p:24,img:"img/p-westvalley.jpg",m:"fruit",org:"كوستاريكا · وست فالي",notes:["كراميل","أناناس","سكر بني"],acid:3,body:3,sweet:4,cup:75,tag:"محصول جديد",desc:"محصول كوستاريكي حلو ومتوازن، بإيحاءات الكراميل والأناناس."},
+ {s:"filter",n:"بانكو جوتيتو",d:"V60 · فاكهي ومنعش",p:26,img:"img/p-gotito.jpg",m:"fruit",org:"محصول مختص",notes:["توت","فواكه استوائية","عسل"],acid:4,body:2,sweet:4,cup:75,desc:"محصول فاكهي بحموضة لامعة ونهاية حلوة، يتألق في الـ V60."},
+ {s:"filter",n:"أظرف القهوة المقطّرة",d:"١٠ أظرف · قهوتك في أي مكان",p:45,img:"img/p-dripbags.jpg",m:"classic",org:"للبيت والسفر",notes:["سهلة","سريعة"],acid:2,body:3,sweet:3,cup:0,desc:"١٠ أظرف قهوة مختصة جاهزة.. افتح، صب الماي، واستمتع بكوبك في أي مكان."},
+ {s:"cold",n:"إسبريسو فريدو",d:"إسبريسو إثيوبي ورغوة كريمية",p:19,img:"img/p-freddo.jpg",m:"classic",live:1,org:"إثيوبيا",notes:["كريمي","شوكولاتة","منعش"],acid:2,body:3,sweet:3,cup:90,tag:"جديد",desc:"إسبريسو إثيوبي مخفوق مع الثلج لين يصير رغوة كريمية ناعمة."},
+ {s:"cold",n:"كركديه بارد",d:"منعش بلون الياقوت · ٩ / ١٢ أونص",p:17,img:"img/p-drip.jpg",m:"fruit",org:"بدون قهوة",notes:["كركديه","توت","منعش"],acid:4,body:1,sweet:3,cup:90,desc:"كركديه بارد بطعم منعش وحموضة خفيفة، للي يبي شي بارد بدون قهوة."},
+ {s:"winter",n:"كرك موزون",d:"شاي بالحليب والهيل",p:12,img:"img/p-karak.jpg",m:"classic",org:"مشروب الموسم",notes:["هيل","حليب","زعفران"],acid:1,body:4,sweet:4,cup:85,tag:"شتوي",desc:"كرك موزون بالهيل والحليب.. رفيقك في ليالي الشتاء."},
+ {s:"winter",n:"هوت تشوكلت",d:"شوكولاتة ساخنة كريمية",p:17,img:"img/p-choco.jpg",m:"classic",org:"مشروب الموسم",notes:["شوكولاتة","حليب","فانيلا"],acid:1,body:4,sweet:5,cup:85,desc:"شوكولاتة ساخنة غنية وكريمية تدفيك من أول رشفة."},
+ {s:"winter",n:"دارك هوت تشوكلت",d:"شوكولاتة داكنة مركّزة",p:18,img:"img/p-darkhot.jpg",m:"unique",org:"مشروب الموسم",notes:["شوكولاتة داكنة","كاكاو"],acid:1,body:5,sweet:3,cup:85,tag:"شتوي",desc:"للي يحب الشوكولاتة على أصولها.. داكنة ومركّزة."},
+ {s:"sweet",n:"هوت كوكيز",d:"دبل تشوكلت مع آيسكريم الفانيلا",p:22,img:"img/p-cookie.jpg",m:"classic",org:"يُحضّر يوميًا",notes:["شوكولاتة","فانيلا"],acid:1,body:5,sweet:5,cup:0,tag:"الأشهر",desc:"كوكيز ساخنة بالشوكولاتة، تنقدّم مع آيسكريم الفانيلا اللي يذوب عليها."},
+ {s:"sweet",n:"كوكيز",d:"طازجة بقطع الشوكولاتة",p:9,img:"img/p-cookies2.jpg",m:"classic",org:"يُحضّر يوميًا",notes:["شوكولاتة","زبدة"],acid:1,body:4,sweet:5,cup:0,desc:"كوكيز طازجة مقرمشة من برا وطرية من جوا."}
+];
+
+const $=s=>document.querySelector(s);
+const main=$("#main"),tabs=$("#tabs"),moods=$("#moods");
+let mood=null;
+const ACC={hot:["#C49A6C","#E3C49B"],filter:["#C9A574","#EAD3AE"],cold:["#B9784A","#E0A97F"],winter:["#B5483C","#E58C7E"],sweet:["#D2A45A","#F1CF8E"]};
+const MC={classic:"#C98A55",fruit:"#E9973F",floral:"#D27FA0",unique:"#8FB06A"};
+
+SECTIONS.forEach((s,i)=>{
+  const t=document.createElement("button");t.className="tab"+(i?"":" on");t.textContent=s.tab;t.dataset.id=s.id;
+  t.onclick=()=>{const el=document.getElementById(s.id);window.scrollTo({top:el.getBoundingClientRect().top+scrollY-$(".nav").offsetHeight+30,behavior:"smooth"})};
+  tabs.appendChild(t);
+  const sec=document.createElement("section");sec.className="sec";sec.id=s.id;const A=ACC[s.id];sec.style.setProperty("--ac",A[0]);sec.style.setProperty("--ac2",A[1]);t.style.setProperty("--tac",A[1]);
+  let b="";
+  if(s.banner){b=`<div class="banner">${s.banner.video?`<video src="${s.banner.video}" poster="${s.banner.poster}" muted loop playsinline autoplay preload="metadata"></video>`:`<img src="${s.banner.img}" alt="" loading="lazy">`}<p>${s.banner.text}</p></div>`}
+  sec.innerHTML=`<div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="head"><h2><small>${s.en}</small>${s.title}</h2><span>${s.note}</span></div><div class="row">${b}<div class="grid"></div></div>`;
+  const g=sec.querySelector(".grid");
+  ITEMS.filter(x=>x.s===s.id).forEach(x=>{
+    const c=document.createElement("button");c.className="card"+(x.live?" live":"");c.dataset.m=x.m;
+    c.innerHTML=`<div class="ph"><img src="${x.img}" alt="${x.n}" loading="lazy">${x.tag?`<span class="tag">${x.tag}</span>`:""}${x.live?liveFx():""}</div>
+    <div class="body"><h3>${x.n}</h3><p>${x.d}</p><div class="price"><b>${x.p}<small>ر.س</small></b><i>+</i></div></div>`;
+    c.onclick=()=>openSheet(x);g.appendChild(c);
+  });
+  main.appendChild(sec);
+});
+Object.entries(MOODS).forEach(([k,v])=>{
+  const m=document.createElement("button");m.className="mood";m.style.setProperty("--mc",MC[k]||"#D9B98A");m.innerHTML=`<span>${MOOD_ICON[k]}</span>${v}`;
+  m.onclick=()=>{mood=mood===k?null:k;document.querySelectorAll(".mood").forEach(e=>e.classList.toggle("on",e===m&&mood));
+    document.querySelectorAll(".card").forEach(c=>c.classList.toggle("dim",!!mood&&c.dataset.m!==mood))};
+  moods.appendChild(m);
+});
+function liveFx(){
+  let d='<span class="drops">';for(let i=0;i<5;i++)d+=`<i style="right:${34+Math.random()*30}%;top:${30+Math.random()*25}%;animation-delay:${(i*1.1).toFixed(1)}s"></i>`;
+  d+='</span><span class="dust">';for(let i=0;i<8;i++)d+=`<i style="right:${Math.random()*60}%;animation-delay:${(i*.75).toFixed(2)}s"></i>`;return d+"</span>";
+}
+
+/* reveal + footsteps + active tab */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add(e.target.classList.contains("sec")?"seen":"in");io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll(".sec,.card").forEach((el,i)=>{if(el.classList.contains("card"))el.style.transitionDelay=(i%2)*90+"ms";io.observe(el)});
+const bar=$(".journey i"),camel=$(".journey b");
+function onScroll(){
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  bar.style.width=(p*100)+"%";camel.style.right=`calc(${p*100}% - 12px)`;
+  let cur=SECTIONS[0].id;SECTIONS.forEach(s=>{const el=document.getElementById(s.id);if(el.getBoundingClientRect().top<180)cur=s.id});
+  document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.id===cur;if(on&&!t.classList.contains("on"))t.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});t.classList.toggle("on",on)});
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* sheet */
+function openSheet(x){
+  $("#media").innerHTML=x.vid?`<video src="${x.vid}" poster="${x.img}" autoplay muted loop playsinline></video>`:`<img src="${x.img}" alt="">`;
+  const meter=(l,v)=>`<div class="meter"><span>${l}</span><div><i data-w="${v*20}"></i></div><b>${v}/5</b></div>`;
+  $("#info").innerHTML=`<div class="org">${x.org}</div><h3>${x.n}</h3><p class="desc">${x.desc}</p>
+   <div class="chips">${x.notes.map(n=>`<span>${n}</span>`).join("")}<span>${MOOD_ICON[x.m]} ${MOODS[x.m]}</span></div>
+   ${x.s==="sweet"?"":`<div class="meters">${meter("الحموضة",x.acid)}${meter("القوام",x.body)}${meter("الحلاوة",x.sweet)}</div>
+   <div class="cupbox"><div class="cup"><i data-h="${x.cup}"></i></div><p><b>حجم الكوب</b>${x.cup<40?"صغير ومركّز":x.cup<70?"وسط":"كبير"} · يتحضّر خلال ${x.s==="filter"?"٤ دقايق":"دقيقتين"}</p></div>`}
+   <div class="buy"><span>اطلب من الكاشير</span><b>${x.p} ر.س</b></div>`;
+  document.body.classList.add("open");$("#sheet").scrollTop=0;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    document.querySelectorAll(".meter i").forEach(i=>i.style.width=i.dataset.w+"%");
+    const c=document.querySelector(".cup i");if(c)c.style.height=c.dataset.h+"%";
+  }));
+}
+function closeSheet(){document.body.classList.remove("open");setTimeout(()=>{const v=$("#media video");if(v)v.pause()},500)}
+$("#close").onclick=closeSheet;$("#veil").onclick=closeSheet;
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 </script>
 </body>
 </html>
